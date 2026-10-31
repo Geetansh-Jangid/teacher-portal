@@ -27,7 +27,7 @@ export async function generateQRCode(data) {
     margin: 0,
     version: 10,
     color: {
-      dark: "#000000",
+      dark: "#ffffff",
       light: "#00000000"
     }
   });
@@ -158,7 +158,7 @@ const emailerBuffer = await fs.readFile(emailerPath);
 
     const qrX = 160;
 
-    const qrY = 330;
+    const qrY = 290;
 
 
     const resizedQr = await sharp(qrBuffer)
@@ -184,7 +184,7 @@ const emailerBuffer = await fs.readFile(emailerPath);
 
 const textX = 225;
 
-ctx.fillStyle = "#000000";
+ctx.fillStyle = "#EE2525";
 ctx.textAlign = "left";
 ctx.textBaseline = "alphabetic";
 
@@ -307,242 +307,140 @@ ctx.fillText(
     // 11. EMAIL
 
     const emailSubject =
-      "🎟️ Your Entry Pass for Navrang '26 | JECRC";
+      "🎟️ Your Entry Pass for Halloween '26 | JECRC";
 
 
 const emailBody = `
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Moonlight Mysteries '26 – Entry Pass</title>
+<style>
+  @media only screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .h1 { font-size: 22px !important; }
+  }
+</style>
 </head>
-
-<body style="margin:0; padding:0; background-color:#f4f4f7; font-family:Arial, Helvetica, sans-serif; color:#292735;">
-
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-    style="background-color:#f4f4f7; padding:24px 10px;">
-
-    <tr>
-      <td align="center">
-
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
-          style="width:100%; max-width:600px; background-color:#ffffff; border:1px solid #e8e5ee; border-radius:12px; overflow:hidden;">
-
-          <!-- HEADER IMAGE -->
-          <tr>
-            <td align="center"
-              style="background-color:#0D5BA9; padding:0;">
-
-<img
-  src="cid:emailer"
-  alt="Navrang '26"
-  width="600"
-  style="display:block; width:100%; max-width:600px; height:auto; border:0;"
-/>
-
-            </td>
-          </tr>
-
-          <!-- INTRODUCTION -->
-          <tr>
-            <td style="padding:32px 30px 18px;">
-
-              <h2 style="margin:0 0 14px; font-size:23px; line-height:1.4; color:#292735;">
-                Greetings from Student Council, JECRC
-              </h2>
-
-              <p style="margin:0; font-size:15px; line-height:1.8; color:#686673;">
-                Thank you for registering for Navrang '26! Your official entry pass
-                is attached to this email. Please present it at the event entrance
-                for scanning.
-              </p>
-
-            </td>
-          </tr>
-
-          <!-- EVENT DETAILS -->
-          <tr>
-            <td style="padding:12px 30px 24px;">
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-                style="background-color:#faf8fd; border:1px solid #e9e3f2; border-radius:10px;">
-
-                <tr>
-                  <td style="padding:17px 18px; border-bottom:1px solid #e9e3f2;">
-
-                    <div style="font-size:12px; font-weight:bold; letter-spacing:1px; color:#858095;">
-                      DATE
-                    </div>
-
-                    <div style="margin-top:6px; font-size:16px; font-weight:bold; color:#34313e;">
-                      Saturday, 17th October 2026
-                    </div>
-
-                  </td>
-                </tr>
-
-                <tr>
-                  <td style="padding:17px 18px; border-bottom:1px solid #e9e3f2;">
-
-                    <div style="font-size:12px; font-weight:bold; letter-spacing:1px; color:#858095;">
-                      VENUE
-                    </div>
-
-                    <div style="margin-top:6px; font-size:16px; font-weight:bold; color:#34313e;">
-                      Central Lawn, JECRC
-                    </div>
-
-                  </td>
-                </tr>
-
-                <tr>
-                  <td style="padding:17px 18px;">
-
-                    <div style="font-size:12px; font-weight:bold; letter-spacing:1px; color:#858095;">
-                      TIME
-                    </div>
-
-                    <div style="margin-top:6px; font-size:16px; font-weight:bold; color:#34313e;">
-                      5:00 PM onwards
-                    </div>
-
-                  </td>
-                </tr>
-
-              </table>
-
-            </td>
-          </tr>
-
-          <!-- IMPORTANT INFORMATION -->
-          <tr>
-            <td style="padding:0 30px 26px;">
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-                style="background-color:#fff7e9; border:1px solid #f4dfb9; border-radius:10px;">
-
-                <tr>
-                  <td style="padding:20px 20px 10px;">
-
-                    <h3 style="margin:0; font-size:18px; line-height:1.5; color:#67471a;">
-                      ⚠ Important information
-                    </h3>
-
-                  </td>
-                </tr>
-
-                <tr>
-                  <td style="padding:0 20px 18px;">
-
-                    <ul style="margin:0; padding-left:20px; font-size:14px; line-height:1.8; color:#625748;">
-
-                      <li style="padding-bottom:10px;">
-                        Entry gates will be closed by 5:00 PM.
-                      </li>
-
-                      <li style="padding-bottom:10px;">
-                        Entry is permitted only on showing both your ID card and this pass.
-                      </li>
-
-                      <li style="padding-bottom:10px;">
-                        This pass is valid for one person only and cannot be transferred.
-                      </li>
-
-                      <li style="padding-bottom:10px;">
-                        Once you exit the college premises, re-entry is not permitted.
-                      </li>
-
-                      <li style="padding-bottom:10px;">
-                       Outside food, drinks and prohibited items are not allowed inside the venue.
-                      </li>
-
-                      <li>
-                        The organizing team reserves the right to remove anyone found creating a disturbance or involved in any act of indiscipline from the college premises. Kindly adhere to the rules and regulations.
-                      </li>
-
-                    </ul>
-
-                  </td>
-                </tr>
-
-              </table>
-
-            </td>
-          </tr>
-
-          <!-- CLOSING -->
-          <tr>
-            <td align="center" style="padding:4px 30px 30px;">
-
-              <p style="margin:12px 0 5px; font-size:15px; color:#686673;">
-                See You on Dance Floor!
-              </p>
-
-              <p style="margin:0; font-size:15px; line-height:1.8; font-weight:bold; color:#34313e;">
-                Student Council, JECRC
-              </p>
-
-            </td>
-          </tr>
-
-          <!-- CONTACT SECTION -->
-          <tr>
-            <td style="padding:0 30px 28px;">
-
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
-                style="background-color:#f7f4fa; border-radius:10px;">
-
-                <tr>
-                  <td align="center" style="padding:22px 15px;">
-
-                    <p style="margin:0 0 15px; font-size:13px; color:#858095;">
-                      Questions? Reach the Student Council:
-                    </p>
-
-                    <p style="margin:0; font-size:14px; line-height:2;">
-
-                      <a href="mailto:studentcouncil@jecrc.ac.in"
-                        style="color:#5c469f; text-decoration:underline;">
-                        studentcouncil@jecrc.ac.in
-                      </a>
-
-                      <br>
-
-                      <a href="tel:+918239022830"
-                        style="color:#5c469f; text-decoration:underline;">
-                        +91 82390 22830
-                      </a>
-
-                    </p>
-
-                  </td>
-                </tr>
-
-              </table>
-
-            </td>
-          </tr>
-
-          <!-- FOOTER -->
-          <tr>
-            <td align="center"
-              style="padding:20px 24px; border-top:1px solid #eeeaf2;">
-
-              <p style="margin:0; font-size:12px; line-height:1.7; color:#9692a0;">
-                You're receiving this email because you registered for Navrang '26.
-              </p>
-
-            </td>
-          </tr>
-
-        </table>
-
-      </td>
-    </tr>
-
-  </table>
-
+<body style="margin:0; padding:0; background-color:#0d0b0a;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d0b0a" style="background-color:#0d0b0a;">
+  <tr>
+    <td align="center" style="padding:28px 12px;">
+
+      <!-- Card -->
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#17120e" style="width:600px; max-width:600px; background-color:#17120e; border-radius:14px; overflow:hidden; border:1px solid #2e231a;">
+
+        <!-- Banner -->
+        <tr>
+          <td style="padding:0; line-height:0; font-size:0;">
+            <img   src="cid:emailer" width="600" alt="Moonlight Mysteries – Ghost Want More Souls" style="display:block; width:100%; max-width:600px; height:auto; border:0;">
+          </td>
+        </tr>
+        <!-- Orange rule under banner -->
+        <tr><td height="4" bgcolor="#f37021" style="height:4px; line-height:4px; font-size:0; background-color:#f37021;">&nbsp;</td></tr>
+
+        <!-- Greeting -->
+        <tr>
+          <td class="px" style="padding:34px 36px 8px 36px; font-family:Arial, Helvetica, sans-serif;">
+            <h1 class="h1" style="margin:0 0 14px 0; font-size:26px; line-height:1.3; color:#f5ece1; font-weight:bold;">Greetings from Student Council, JECRC</h1>
+            <p style="margin:0; font-size:16px; line-height:1.7; color:#b8aa99;">Thank you for registering for <strong style="color:#f37021;">Moonlight Mysteries '26!</strong> Your official entry pass is attached to this email. Please present it at the event entrance for scanning.</p>
+          </td>
+        </tr>
+
+        <!-- Event details -->
+        <tr>
+          <td class="px" style="padding:24px 36px 0 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#211912" style="background-color:#211912; border:1px solid #3a2c20; border-radius:12px; font-family:Arial, Helvetica, sans-serif;">
+              <tr>
+                <td style="padding:16px 20px; border-bottom:1px solid #3a2c20;">
+                  <div style="font-size:12px; letter-spacing:1.5px; color:#f37021; font-weight:bold; text-transform:uppercase;">Date</div>
+                  <div style="font-size:17px; color:#f5ece1; font-weight:bold; padding-top:6px;">Saturday, 31st October 2026</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 20px; border-bottom:1px solid #3a2c20;">
+                  <div style="font-size:12px; letter-spacing:1.5px; color:#f37021; font-weight:bold; text-transform:uppercase;">Venue</div>
+                  <div style="font-size:17px; color:#f5ece1; font-weight:bold; padding-top:6px;">GH Lawn, JECRC</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:16px 20px;">
+                  <div style="font-size:12px; letter-spacing:1.5px; color:#f37021; font-weight:bold; text-transform:uppercase;">Time</div>
+                  <div style="font-size:17px; color:#f5ece1; font-weight:bold; padding-top:6px;">5:30 PM onwards</div>
+                  <div style="font-size:13px; color:#a89a8a; padding-top:4px;">Entry closes at 6:30 PM sharp</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Important information -->
+        <tr>
+          <td class="px" style="padding:24px 36px 0 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#2a1a0e" style="background-color:#2a1a0e; border:1px solid #7a3d12; border-left:4px solid #f37021; border-radius:12px; font-family:Arial, Helvetica, sans-serif;">
+              <tr>
+                <td style="padding:20px 22px 8px 22px;">
+                  <div style="font-size:19px; font-weight:bold; color:#ff8c3a;">&#9888;&#65039; Important information</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:4px 22px 18px 22px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px; line-height:1.6; color:#d9ccbd;">
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">Entry will be permitted strictly between 5:30 PM and 6:30 PM. Entry gates will close at 6:30 PM sharp.</td></tr>
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">Entry is permitted only upon presenting both your College ID Card and this Entry Pass.</td></tr>
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">This pass is valid for one person only and is strictly non-transferable.</td></tr>
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">Once you exit the college premises, re-entry will not be permitted.</td></tr>
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">Outside food, beverages and prohibited items are strictly not allowed inside the venue.</td></tr>
+                    <tr><td width="22" valign="top" style="color:#f37021; padding:6px 0;">&#9679;</td><td style="padding:6px 0;">The organising team reserves the right to remove anyone found creating a disturbance or engaging in any act of indiscipline from the college premises.</td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Closing -->
+        <tr>
+          <td class="px" align="center" style="padding:30px 36px 6px 36px; font-family:Arial, Helvetica, sans-serif;">
+            <p style="margin:0 0 14px 0; font-size:15px; line-height:1.7; color:#b8aa99;">Kindly adhere to all rules and regulations to ensure a safe and enjoyable event.</p>
+            <p style="margin:0 0 18px 0; font-size:16px; line-height:1.7; color:#d9ccbd;">An evening of mystery, chills, thrills and haunting surprises awaits you. Get ready for the spookiest night of the year at JECRC! &#127875;</p>
+            <p style="margin:0 0 18px 0; font-size:18px; font-weight:bold; letter-spacing:1px; color:#e0451f;">&#128376;&#65039; Stay spooky, stay safe! &#128376;&#65039;</p>
+            <p style="margin:0 0 4px 0; font-size:16px; color:#b8aa99;">We look forward to welcoming you.</p>
+            <p style="margin:0; font-size:16px; font-weight:bold; color:#f5ece1;">Student Council, JECRC</p>
+          </td>
+        </tr>
+
+        <!-- Contact box -->
+        <tr>
+          <td class="px" style="padding:26px 36px 28px 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#211912" style="background-color:#211912; border-radius:12px; font-family:Arial, Helvetica, sans-serif;">
+              <tr>
+                <td align="center" style="padding:22px 16px;">
+                  <div style="font-size:14px; color:#a89a8a; padding-bottom:12px;">Questions? Reach the Student Council:</div>
+                  <div style="padding-bottom:8px;"><a href="mailto:studentcouncil@jecrc.ac.in" style="font-size:16px; color:#f37021; text-decoration:underline;">studentcouncil@jecrc.ac.in</a></div>
+                  <div><a href="tel:+918239022830" style="font-size:16px; color:#f37021; text-decoration:underline;">+91 82390 22830</a></div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td align="center" style="padding:18px 20px; border-top:1px solid #2e231a; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#7d7064;">
+            You're receiving this email because you registered for Moonlight Mysteries '26.
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
 </body>
 </html>
 `;
@@ -550,7 +448,7 @@ const emailBody = `
 
 const attachments = [
   {
-    filename: "NavrangPass.png",
+    filename: "HalloweenPass.png",
     content: finalBuffer
   },
   {

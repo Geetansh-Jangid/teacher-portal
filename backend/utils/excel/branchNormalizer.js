@@ -2,6 +2,7 @@ const BRANCH_MAP = {
 
   CSE: [
     "cse",
+    "cs",
     "computer science",
     "computer science engineering",
     "COMPUTER SCIENCE & ENGG"
