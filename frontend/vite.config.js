@@ -6,4 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(),tailwindcss(),],
+  server: {
+    // Allow specific hostnames or wildcard subdomains
+    allowedHosts: ['.trycloudflare.com'] 
+  },
 })

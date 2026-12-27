@@ -38,7 +38,11 @@ function CreateStudent({ onClose, onStudentCreated }) {
         onStudentCreated(response.data?.student);
       }
     } catch (err) {
-      setError(err.response?.data?.msg || 'Failed to create student');
+      setError(
+        err.response?.data?.errors?.[0]?.msg ||
+          err.response?.data?.msg ||
+          'Failed to create student'
+      );
     } finally {
       setLoading(false);
     }

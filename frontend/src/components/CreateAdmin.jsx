@@ -36,7 +36,11 @@ function CreateAdmin({ onClose, onAdminCreated }) {
         onAdminCreated(response.data?.admin);
       }
     } catch (err) {
-      setError(err.response?.data?.msg || 'Failed to create admin');
+      setError(
+        err.response?.data?.errors?.[0]?.msg ||
+          err.response?.data?.msg ||
+          'Failed to create admin'
+      );
     } finally {
       setLoading(false);
     }

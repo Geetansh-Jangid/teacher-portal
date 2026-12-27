@@ -37,7 +37,11 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
         onAppAdminCreated();
       }
     } catch (err) {
-      setError(err.response?.data?.msg || 'Failed to create app admin');
+      setError(
+        err.response?.data?.errors?.[0]?.msg ||
+          err.response?.data?.msg ||
+          'Failed to create app admin'
+      );
     } finally {
       setLoading(false);
     }
