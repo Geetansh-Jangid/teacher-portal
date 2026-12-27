@@ -1,0 +1,33 @@
+[tools]
+node = "22"
+
+[tasks.db]
+description = "Start local MongoDB 7 container"
+run = "docker start sdc-mongo 2>/dev/null || docker run -d --name sdc-mongo -p 27017:27017 --restart unless-stopped mongo:7"
+
+[tasks.setup]
+description = "Install backend and frontend dependencies"
+run = """
+cd backend && npm ci
+cd ../frontend && npm ci
+"""
+
+[tasks.seed]
+description = "Seed initial superadmin from backend/.env"
+run = "cd backend && npm run seed:superadmin"
+
+[tasks.dev-backend]
+description = "Run backend dev server on http://localhost:3000"
+run = "cd backend && npm run dev"
+
+[tasks.dev-frontend]
+description = "Run frontend dev server on http://localhost:5173"
+run = "cd frontend && npm run dev"
+
+[tasks.test]
+description = "Run backend smoke tests"
+run = "cd backend && npm test"
+
+[tasks.build]
+description = "Lint and build frontend for production"
+run = "cd frontend && npm run lint && npm run build"

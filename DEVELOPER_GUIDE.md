@@ -44,7 +44,40 @@ This guide covers architecture, local setup, environment variables, backend API 
 
 ## 3. Local Setup
 
-### Option A: Local MongoDB via Docker
+### Quickstart with `mise` (recommended)
+
+This repo ships a [mise.toml](mise.toml) pinning Node `22` and defining tasks for DB, install, seeding, dev servers, tests, and builds.
+
+1. Install [mise](https://mise.jdx.dev/) and activate it in your shell.
+2. Run:
+   ```bash
+   mise trust
+   mise install        # installs Node 22
+   mise run setup      # runs npm ci in backend/ and frontend/
+   mise run db         # starts local MongoDB 7 Docker container on 27017
+   ```
+3. Create local env files (never commit them — repo is public):
+   ```bash
+   cp backend/.env.example backend/.env
+   cp frontend/.env.example frontend/.env
+   ```
+   Fill in `backend/.env` with your local or shared values. Generate secrets with:
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+4. Seed your local superadmin and run both servers (in two terminals):
+   ```bash
+   mise run seed
+   mise run dev-backend    # http://localhost:3000
+   mise run dev-frontend   # http://localhost:5173
+   ```
+5. Other tasks: `mise run test` (backend smoke tests), `mise run build` (frontend lint + build).
+
+> **Credentials & Public Repo Policy:** No real passwords, API keys, or `.env` files are committed. Ask the project maintainer privately for production/shared credentials, or use your own values in `backend/.env` for local development.
+
+### Manual Setup (without `mise`)
+
+#### Local MongoDB via Docker
 
 ```bash
 docker run -d --name sdc-mongo -p 27017:27017 --restart unless-stopped mongo:7

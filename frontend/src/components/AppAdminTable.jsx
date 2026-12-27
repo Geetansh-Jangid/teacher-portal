@@ -38,65 +38,74 @@ function AppAdminTable({ refreshKey = 0 }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-[2px] border border-[#222226] bg-[#111113] py-14">
-        <Loader size={18} />
+      <div className="flex items-center justify-center rounded-[2px] border border-[#2C303A] bg-[#181A20] py-20">
+        <Loader size={24} color="#E5B84B" />
       </div>
     );
   }
 
   return (
-    <section className="rounded-[2px] border border-[#222226] bg-[#111113]">
+    <section className="rounded-[2px] border border-[#2C303A] bg-[#181A20]">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[13px]">
+        <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
           <thead>
-            <tr className="border-b border-[#222226] bg-[#09090B] text-[11px] font-medium tracking-[0.08em] text-[#71717A] uppercase">
-              <th className="px-3 py-2">Name</th>
-              <th className="px-3 py-2">Email</th>
-              <th className="px-3 py-2 text-center">Status</th>
-              <th className="px-3 py-2">Created</th>
-              <th className="px-3 py-2 text-right">Action</th>
+            <tr className="border-b border-[#2C303A] bg-[#121318] text-[13px] font-semibold tracking-[0.04em] text-[#B0B6C3] uppercase">
+              <th className="px-5 py-3.5">Name</th>
+              <th className="px-5 py-3.5">Email</th>
+              <th className="px-5 py-3.5 text-center">Status</th>
+              <th className="px-5 py-3.5">Created</th>
+              <th className="px-5 py-3.5 text-right">Action</th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#222226]">
+          <tbody className="divide-y divide-[#2C303A]">
             {appAdmins.length === 0 ? (
               <tr>
-                <td colSpan="5" className="px-6 py-12 text-center text-xs text-[#71717A]">
-                  <div className="flex flex-col items-center gap-2">
-                    <FiSmartphone className="h-4 w-4 text-[#71717A]" />
-                    <span>No app admins found</span>
+                <td colSpan="5" className="px-6 py-20 text-center">
+                  <div className="mx-auto flex max-w-sm flex-col items-center">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-[2px] border border-[#2C303A] bg-[#121318] text-[#B0B6C3]">
+                      <FiSmartphone className="h-6 w-6" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-[#F8F9FA]">
+                      No app admins found
+                    </h3>
+                    <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                      Use Create App Admin to add a mobile scanner account.
+                    </p>
                   </div>
                 </td>
               </tr>
             ) : (
               appAdmins.map((appAdmin) => (
-                <tr key={appAdmin._id} className="transition-colors hover:bg-[#16161A]">
-                  <td className="px-3 py-2 font-medium text-[#F4F4F5]">{appAdmin.name}</td>
-                  <td className="px-3 py-2 text-[#71717A]">{appAdmin.email}</td>
-                  <td className="px-3 py-2 text-center">
+                <tr key={appAdmin._id} className="transition-colors hover:bg-[#1F222A]">
+                  <td className="px-5 py-4 font-medium text-[#F8F9FA]">
+                    {appAdmin.name}
+                  </td>
+                  <td className="px-5 py-4 text-[#B0B6C3]">{appAdmin.email}</td>
+                  <td className="px-5 py-4 text-center">
                     {appAdmin.isLoggedIn ? (
-                      <span className="inline-flex rounded-[2px] border border-[#10B981]/30 bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] text-[#10B981] uppercase">
+                      <span className="inline-flex rounded-[2px] border border-[#10B981]/40 bg-[#10B981]/10 px-2.5 py-1 font-mono text-xs font-medium text-[#10B981] uppercase">
                         Active
                       </span>
                     ) : (
-                      <span className="inline-flex rounded-[2px] border border-[#222226] bg-[#09090B] px-1.5 py-0.5 font-mono text-[10px] tracking-[0.06em] text-[#71717A] uppercase">
+                      <span className="inline-flex rounded-[2px] border border-[#2C303A] bg-[#121318] px-2.5 py-1 font-mono text-xs font-medium text-[#B0B6C3] uppercase">
                         Offline
                       </span>
                     )}
                   </td>
-                  <td className="px-3 py-2 font-mono text-xs tabular-nums text-[#71717A]">
+                  <td className="px-5 py-4 font-mono text-sm tabular-nums text-[#B0B6C3]">
                     {appAdmin.createdAt
                       ? new Date(appAdmin.createdAt).toLocaleDateString()
                       : '-'}
                   </td>
-                  <td className="px-3 py-2 text-right">
+                  <td className="px-5 py-4 text-right">
                     <button
                       type="button"
                       onClick={() => handleDelete(appAdmin._id)}
                       title="Delete app admin"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#222226] bg-[#09090B] text-[#71717A] transition-colors hover:border-[#3F3F46] hover:text-[#F4F4F5]"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#2C303A] bg-[#121318] text-[#B0B6C3] transition-colors hover:border-[#D92B4B] hover:text-[#D92B4B]"
                     >
-                      <FiTrash2 className="h-3 w-3" />
+                      <FiTrash2 className="h-4 w-4" />
                     </button>
                   </td>
                 </tr>
@@ -106,7 +115,7 @@ function AppAdminTable({ refreshKey = 0 }) {
         </table>
       </div>
       {appAdmins.length > 0 && (
-        <div className="border-t border-[#222226] px-4 py-2 font-mono text-[11px] tabular-nums text-[#71717A]">
+        <div className="border-t border-[#2C303A] px-5 py-3 font-mono text-xs tabular-nums text-[#B0B6C3]">
           {appAdmins.length} accounts
         </div>
       )}
