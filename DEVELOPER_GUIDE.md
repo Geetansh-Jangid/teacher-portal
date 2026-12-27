@@ -123,6 +123,13 @@ Vite embeds `VITE_*` values at build time; rebuild/redeploy after changing them.
 - `DELETE /admin/deleteStudent` — delete student by `{ id }` (requires `admin` or `superadmin`)
 - `PATCH /admin/send-ticket` — queue ticket email / toggle payment for `{ id }` (requires `admin` or `superadmin`)
 - `POST /admin/uploadExcel` — bulk `.xlsx`/`.xls` upload (`multipart/form-data`, field `file`)
+  - **Parser (`backend/utils/excel/excelNormalizer.js`):** scans the first 20 rows of every sheet and requires all 5 headers (case-insensitive, non-alphanumeric stripped):
+    - `name` (header contains `name`)
+    - `studentId` (header contains `rollno`, `rollnumber`, or `studentid`)
+    - `email` (header contains `email`)
+    - `branch` (header contains `branch` or `dept`, normalized via `branchNormalizer.js`)
+    - `year` (header contains `year` or `class`, parsed with `parseInt`)
+  - Missing values, invalid branch/year, or duplicate `email` / `studentId` rows are skipped and returned in `summary`.
 - `GET /admin/getAdmins` — list admins (requires `superadmin`)
 - `POST /admin/createAdmin` — create admin (requires `superadmin`)
 - `DELETE /admin/deleteAdmin` — delete admin by `{ id }` (requires `superadmin`)

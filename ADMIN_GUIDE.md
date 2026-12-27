@@ -48,6 +48,19 @@ Above the student table, three live counters update automatically whenever stude
    - **Duplicates** skipped because they already exist
 4. The student list refreshes automatically once the alert is dismissed.
 
+#### Required `.xlsx` / `.xls` Columns
+The parser scans the **first 20 rows** of every worksheet and only imports a sheet when **all 5 required columns** are present. Header matching is case-insensitive and ignores spaces/punctuation:
+
+| Field | Accepted header names (contains) | Example | Notes |
+| --- | --- | --- | --- |
+| **Name** | `name` | `Aarav Sharma` | Required |
+| **Student ID** | `rollno`, `rollnumber`, `studentid` | `23CSE001` or `9876543210` | Required; stored as `studentId` and shown under **Phone Number** in the table |
+| **Email** | `email` | `aarav@college.edu` | Required; duplicates skipped |
+| **Branch** | `branch`, `dept` | `CSE` | Required; must match a supported branch |
+| **Year** | `year`, `class` | `1`, `2`, `3`, `4` | Required; parsed as an integer |
+
+Rows missing any of the 5 values, with an invalid branch/year, or with a duplicate Email or Student ID are skipped and reported in the upload summary.
+
 ### Searching and Filtering
 - **Search bar** matches across **Name**, **Email**, **Phone Number**, **Branch**, and **Year** at the same time.
 - **Branch** dropdown narrows the table to a single branch.
