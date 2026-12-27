@@ -4,7 +4,44 @@ import {adminModel} from "../models/admin.model.js";
 import mongoose from "mongoose";
 import Student from "../models/student.model.js";
 import AppAdmin from "../models/app.admin.model.js";
+import BlacklistedToken from "../models/blacklistToken.model.js";
 
+
+export const adminLogout = async (req, res) => {
+  try {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.startsWith("Bearer ") ? authHeader.split(" ")[1] : null;
+
+    if (!token) {
+      return res.status(400).json({
+        success: false,
+        msg: "Token required"
+      });
+    }
+
+    const decoded = jwt.decode(token);
+    const expiresAt = decoded?.exp
+      ? new Date(decoded.exp * 1000)
+      : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+    await BlacklistedToken.updateOne(
+      { token },
+      { $setOnInsert: { token, expiresAt } },
+      { upsert: true }
+    );
+
+    return res.status(200).json({
+      success: true,
+      msg: "Logged out successfully"
+    });
+  } catch (error) {
+    console.error("Admin logout error:", error);
+    return res.status(500).json({
+      success: false,
+      msg: "Internal server error"
+    });
+  }
+};
 
 export const adminLogin = async (req, res) => {
 try {

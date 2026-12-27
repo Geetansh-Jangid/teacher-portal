@@ -1,1 +1,94 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #111216;
+  --color-surface: #181a20;
+  --color-surface-input: #121318;
+  --color-surface-hover: #1f222a;
+  --color-line: #2c303a;
+  --color-line-input: #353a47;
+  --color-ink: #f8f9fa;
+  --color-ink-muted: #b0b6c3;
+  --color-gold: #e5b84b;
+  --color-gold-hover: #f0c75e;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #111216;
+    color: #f8f9fa;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  * {
+    border-color: #2c303a;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.dark-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid #4b5263;
+  background-color: #181a20;
+  cursor: pointer;
+  display: inline-grid;
+  place-content: center;
+  vertical-align: middle;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.dark-checkbox:hover {
+  border-color: #e5b84b;
+}
+
+.dark-checkbox:checked {
+  background-color: #e5b84b;
+  border-color: #e5b84b;
+}
+
+.dark-checkbox:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #111216;
+  border-bottom: 2px solid #111216;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.dark-checkbox:indeterminate {
+  background-color: #e5b84b;
+  border-color: #e5b84b;
+}
+
+.dark-checkbox:indeterminate::before {
+  content: "";
+  width: 9px;
+  height: 2px;
+  background-color: #111216;
+}

@@ -41,9 +41,11 @@ export const validateEnvironment = () => {
     'MONGO_URI',
     'JWT_SECRET',
     'APP_ADMIN_JWT_SECRET',
-    'VERIFIED_FROM_EMAIL',
-    'RESEND_API_KEY',
   ];
+
+  if (process.env.EMAIL_ENABLED === 'true') {
+    required.push('VERIFIED_FROM_EMAIL', 'RESEND_API_KEY');
+  }
 
   if (process.env.NODE_ENV === 'production') {
     required.push('CORS_ORIGINS');

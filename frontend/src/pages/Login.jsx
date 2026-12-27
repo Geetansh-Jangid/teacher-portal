@@ -1,100 +1,119 @@
-import React from 'react'
-import logo from '../assets/logo.png'
-import { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useContext } from 'react';
+import apiClient from '../api/client';
 import { adminDataContext } from '../context/AdminContext';
-import axios from 'axios';
 import Loader from '../components/Loader';
 
-
-const API_URL = import.meta.env.VITE_BACKEND_URL;
-
 function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
+  const { setAdmin } = useContext(adminDataContext);
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
-    const navigate = useNavigate();
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
 
-    const {setAdmin} = useContext(adminDataContext)
-    const [loading, setLoading] = useState(false);
+    try {
+      const res = await apiClient.post('/loginAdmin', {
+        email: email.trim(),
+        password,
+      });
 
-const handleFormSubmit = async (e) => {
-
-e.preventDefault();
-
-const adminData = {
-    email:email.trim(),
-    password:password
-}
-
-setLoading(true);
-
-try {
-    
-const res = await axios.post(`${API_URL}/loginAdmin`, adminData);
-
-console.log(res);
-
-if(res.status === 200){
-
-    const data = res.data
-    console.log(data.admin)
-    setAdmin(data.admin )
-    localStorage.setItem('token', data.token)
-
-setEmail('')
-setPassword('')
-
-    navigate('/dashboard')
-
-}
-
-} catch (error) {
-console.log(error.response);
-} finally {
-    setLoading(false);
-}
+      if (res.status === 200) {
+        const data = res.data;
+        setAdmin(data.admin);
+        localStorage.setItem('token', data.token);
+        setEmail('');
+        setPassword('');
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      setError(
+        err.response?.data?.msg ||
+          err.response?.data?.message ||
+          'Sign in failed. Check credentials and try again.'
+      );
+    } finally {
+      setLoading(false);
     }
+  };
 
-
-return (
-<section className="bg-gray-50 dark:bg-gray-900">
-<div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <img className="size-50 h-60" src={logo} alt="logo"/>
-    <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
-        <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
-                Sign in 
-            </h1>
-
-            <form className="space-y-4 md:space-y-6" onSubmit={(e) => handleFormSubmit(e)} >
-                <div>
-                    <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Your email</label>
-                    <input 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-
-                    type="email" name="email" id="email" className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-[#0D5BA9] focus:border-[#0D5BA9] block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-[#0D5BA9] dark:focus:border-[#0D5BA9]" placeholder="name@company.com" required/>
-                </div>
-                <div>
-                    <label htmlFor="password" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Password</label>
-                    <input 
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    type="password" name="password" id="password" placeholder="••••••••" className="bg-gray-50 border border-gray-300 text-gray-900 rounded-lg focus:ring-[#0D5BA9] focus:border-[#0D5BA9] block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-[#0D5BA9] dark:focus:border-[#0D5BA9]" required/>
-                </div>
-                <button
-                disabled={loading}
-                type="submit" className={`cursor-pointer h-12 w-full text-white hover:bg-[#0D5BA9] font-medium rounded-lg text-sm px-5 py-2.5 text-center ${loading?"bg-blue-300":"bg-blue-700"}`}>{loading ? <Loader/> : 'Sign in'}</button>
-            </form>
-
+  return (
+    <section className="flex min-h-screen items-center justify-center bg-[#111216] px-6 py-12 text-[#F8F9FA]">
+      <div className="w-full max-w-md rounded-[2px] border border-[#2C303A] bg-[#181A20] p-8">
+        <div className="mb-6 border-b border-[#2C303A] pb-5">
+          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+            SDC Ticketing Portal
+          </h1>
+          <p className="mt-1.5 text-[15px] text-[#B0B6C3]">
+            Sign in with your faculty or admin credentials.
+          </p>
         </div>
-    </div>
-</div>
-</section>
-)
+
+        <form className="space-y-5" onSubmit={handleFormSubmit}>
+          {error && (
+            <div
+              role="alert"
+              className="rounded-[2px] border border-[#D92B4B]/50 bg-[#D92B4B]/15 px-4 py-3 text-sm text-[#F8F9FA]"
+            >
+              {error}
+            </div>
+          )}
+
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-1.5 block text-sm font-medium text-[#B0B6C3]"
+            >
+              Email
+            </label>
+            <input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              type="email"
+              name="email"
+              id="email"
+              placeholder="name@college.edu"
+              required
+              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="mb-1.5 block text-sm font-medium text-[#B0B6C3]"
+            >
+              Password
+            </label>
+            <input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              type="password"
+              name="password"
+              id="password"
+              placeholder="Enter password"
+              required
+              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B]"
+            />
+          </div>
+
+          <button
+            disabled={loading}
+            type="submit"
+            className="flex h-12 w-full items-center justify-center rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-6 text-[15px] font-semibold text-[#111216] transition-colors hover:bg-[#F0C75E] disabled:opacity-60"
+          >
+            {loading ? <Loader size={16} color="#111216" /> : 'Sign In'}
+          </button>
+        </form>
+      </div>
+    </section>
+  );
 }
 
-export default Login
+export default Login;

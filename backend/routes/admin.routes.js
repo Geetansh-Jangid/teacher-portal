@@ -1,5 +1,5 @@
 import express from 'express'
-import { adminLogin, adminProfile, createAppAdmin, createStudent, deleteAppAdmin, deleteStudent, getAppAdmins, getStats, getStudents, searchStudents } from '../controllers/admin.controller.js';
+import { adminLogin, adminLogout, adminProfile, createAppAdmin, createStudent, deleteAppAdmin, deleteStudent, getAppAdmins, getStats, getStudents, searchStudents } from '../controllers/admin.controller.js';
 import { validateAdminLogin, validateCreateAdmin } from '../validators/admin.validator.js';
 import { validate } from '../middlewares/validate.middleware.js';
 import { createAdmin, getAdmins, deleteAdmin } from '../controllers/admin.controller.js';
@@ -19,6 +19,11 @@ router.post("/loginAdmin",
   validateAdminLogin,
   validate,
   adminLogin
+);
+
+router.post("/logout",
+  authAdminMiddleware,
+  adminLogout
 );
 
 

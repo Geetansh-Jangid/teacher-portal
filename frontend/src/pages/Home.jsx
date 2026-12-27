@@ -1,11 +1,8 @@
-import { Navigate } from "react-router-dom";
+import { Navigate } from 'react-router-dom';
 
 function Home() {
-  return (
-<div>
-  Home
-</div>
-  );
+  const token = localStorage.getItem('token');
+  return <Navigate to={token ? '/dashboard' : '/login'} replace />;
 }
 
 export default Home;

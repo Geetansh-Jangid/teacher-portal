@@ -1,64 +1,124 @@
-# SDC Portal deployment
+# SDC Portal
 
-The application is split into two deployable projects:
+Event registration and ticket management portal split into two deployable projects:
 
-| Component | Host | Project directory |
-| --- | --- | --- |
-| React/Vite admin frontend | Vercel | `frontend` |
-| Express/MongoDB API | Render | `backend` |
+| Component | Stack | Host | Directory |
+| --- | --- | --- | --- |
+| Admin frontend | React 19, Vite 8, Tailwind CSS v4, React Router v7 | Vercel | `frontend/` |
+| API backend | Express 5, MongoDB (Mongoose), Resend, Multer, ExcelJS | Render | `backend/` |
 
-## Before deploying
+## Documentation
 
-1. Push this repository to GitHub. Real `.env` files are ignored; never commit them.
-2. Create a MongoDB Atlas database and allow the Render service to connect. Use a dedicated database user with a strong password, and URL-encode special characters in that password.
-3. Verify the sender address in Resend before using it as `VERIFIED_FROM_EMAIL`.
-4. Generate two different long random values for `JWT_SECRET` and `APP_ADMIN_JWT_SECRET`.
+- [Admin Guide](ADMIN_GUIDE.md) — complete user guide for teachers, HODs, admins, and super admins.
+- [Developer Guide](DEVELOPER_GUIDE.md) — architecture, local/Docker setup, env vars, API reference, testing, CI, and deployment.
 
-## Deploy the API to Render
+## Project structure
 
-The included [render.yaml](./render.yaml) creates the service with the correct `backend` root directory, `npm ci` build command, `npm start` command, and `/health` health check.
+```text
+.
+├── backend/
+│   ├── config/          # Environment loading
+│   ├── controllers/     # Request handlers (admin, app, excel, ticket)
+│   ├── db/              # MongoDB connection
+│   ├── middlewares/     # Auth, role checks, upload, validation
+│   ├── models/          # Mongoose schemas
+│   ├── routes/          # Express route definitions
+│   ├── scripts/         # One-off scripts (seedSuperAdmin.js)
+│   ├── services/        # Ticket generation service
+│   ├── utils/           # Excel normalizers and email queue
+│   ├── validators/      # express-validator rules
+│   ├── app.js           # Express app setup
+│   └── server.js        # Server entrypoint
+├── frontend/
+│   ├── public/          # Static public assets
+│   ├── src/
+│   │   ├── assets/      # Images and SVGs
+│   │   ├── components/  # Tables, forms, Excel upload, route guard
+│   │   ├── context/     # Admin auth context
+│   │   ├── pages/       # Home, Login, Dashboard
+│   │   ├── App.jsx      # Route configuration
+│   │   └── main.jsx     # App entrypoint
+│   └── vercel.json      # SPA rewrite rules
+└── render.yaml          # Render Blueprint for backend
+```
 
-In Render, choose **New > Blueprint**, select this repository, and enter these secret environment variables when prompted:
+## Prerequisites
 
-| Variable | Value |
-| --- | --- |
-| `MONGO_URI` | Your MongoDB Atlas connection string |
-| `JWT_SECRET` | Long random secret for admin login tokens |
-| `APP_ADMIN_JWT_SECRET` | A different long random secret for app-admin tokens |
-| `VERIFIED_FROM_EMAIL` | A Resend-verified sender email address |
-| `RESEND_API_KEY` | Your Resend API key |
-| `CORS_ORIGINS` | Exact frontend origin(s), comma-separated; for example `https://your-project.vercel.app` |
+- Node.js `22.x`
+- MongoDB Atlas database (or local MongoDB instance)
+- Resend account with a verified sender email (`VERIFIED_FROM_EMAIL`)
 
-`NODE_ENV=production` is supplied by the Blueprint. Render supplies `PORT`; do not set it yourself. Once the deploy finishes, open `https://<your-render-service>.onrender.com/health`. It must return HTTP 200 with `"status":"ok"`.
+## Local development
 
-If you add a custom Vercel domain later, append it to `CORS_ORIGINS` and redeploy the Render service. Origins must include `https://`, have no path, and be comma-separated.
-
-## Deploy the frontend to Vercel
-
-Create a Vercel project from the same repository and set **Root Directory** to `frontend`. Vercel will detect Vite; its build command is `npm run build` and its output directory is `dist`. The included [frontend/vercel.json](./frontend/vercel.json) keeps React Router routes working on a direct page refresh.
-
-Add this Vercel environment variable for Production (and Preview only if you have also added that preview origin to `CORS_ORIGINS` on Render):
-
-| Variable | Value |
-| --- | --- |
-| `VITE_BACKEND_URL` | `https://<your-render-service>.onrender.com/admin` |
-
-The `/admin` suffix is required because the dashboard calls the admin API routes. Do not add a trailing slash. Redeploy Vercel after setting or changing this variable because Vite embeds `VITE_*` values at build time.
-
-## Initial superadmin
-
-There are no deployment credentials in source control. To create the first admin against the production database, set the three `SUPERADMIN_*` values from [backend/.env.example](./backend/.env.example) in a local `backend/.env`, then run:
+### 1. Backend
 
 ```bash
 cd backend
+cp .env.example .env
+npm ci
+npm run dev
+```
+
+Fill in `backend/.env`:
+- `MONGO_URI` — MongoDB connection string
+- `JWT_SECRET` — long random string for admin JWTs
+- `APP_ADMIN_JWT_SECRET` — a different long random string for app-admin JWTs
+- `VERIFIED_FROM_EMAIL` — Resend-verified sender email
+- `RESEND_API_KEY` — Resend API key
+- `CORS_ORIGINS` — `http://localhost:5173`
+
+Optional: create the initial superadmin after setting `SUPERADMIN_NAME`, `SUPERADMIN_EMAIL`, and `SUPERADMIN_PASSWORD` in `backend/.env`:
+
+```bash
 npm run seed:superadmin
 ```
 
-The script is safe to rerun: it does not create a second admin with the same email and never prints the password.
+The script is idempotent: it will not create a duplicate admin for the same email.
 
-## Release checklist
+### 2. Frontend
+
+```bash
+cd frontend
+cp .env.example .env
+npm ci
+npm run dev
+```
+
+Keep `VITE_BACKEND_URL=http://localhost:3000/admin` (no trailing slash). The dev server runs at `http://localhost:5173`.
+
+## Frontend routes
+
+- `/` — Home page
+- `/login` — Admin login (stores JWT in `localStorage` under `token`)
+- `/dashboard` — Protected admin dashboard (students, admins, app admins, `.xlsx` upload)
+
+## Deployment
+
+### Backend on Render
+
+`render.yaml` configures the `backend` root directory, `npm ci` build command, `npm start` start command, and `/health` health check.
+
+1. Push this repository to GitHub (never commit `.env`).
+2. In Render, select **New > Blueprint** and pick this repository.
+3. Provide these secret environment variables: `MONGO_URI`, `JWT_SECRET`, `APP_ADMIN_JWT_SECRET`, `VERIFIED_FROM_EMAIL`, `RESEND_API_KEY`, and `CORS_ORIGINS`.
+4. Confirm `https://<your-render-service>.onrender.com/health` returns HTTP 200 with `"status":"ok"`.
+
+### Frontend on Vercel
+
+1. Create a Vercel project from this repository with **Root Directory** set to `frontend`.
+2. Build command: `npm run build`. Output directory: `dist`. (`frontend/vercel.json` keeps React Router routes working on refresh.)
+3. Add environment variable:
+
+   ```text
+   VITE_BACKEND_URL=https://<your-render-service>.onrender.com/admin
+   ```
+
+   Keep the `/admin` suffix and omit a trailing slash. Redeploy Vercel after changing this variable because Vite embeds `VITE_*` values at build time.
+4. Add the Vercel origin (`https://<your-project>.vercel.app`, no path) to `CORS_ORIGINS` on Render and redeploy the backend.
+
+## Verification checklist
 
 - `https://<render-service>.onrender.com/health` returns 200.
-- Visiting the Vercel URL and refreshing `/login` or `/dashboard` still loads the frontend.
-- An admin can sign in and load students without a browser CORS error.
-- Upload a small `.xlsx` test file and send one test ticket to confirm MongoDB, temporary upload storage, and Resend are all configured correctly.
+- Refreshing `/login` or `/dashboard` on Vercel loads the app cleanly.
+- Admin login and student list load without CORS errors.
+- Uploading a small `.xlsx` file and sending one test ticket succeeds.

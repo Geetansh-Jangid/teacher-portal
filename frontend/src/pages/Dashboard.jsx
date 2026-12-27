@@ -1,390 +1,456 @@
-import React, { useContext, useRef, useState } from 'react';
-import axios from 'axios';
-import './dashboard.css';
+import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  FiBarChart2,
+  FiLogOut,
+  FiPlus,
+  FiShield,
+  FiSmartphone,
+  FiUpload,
+  FiUsers,
+} from 'react-icons/fi';
+import apiClient from '../api/client';
+import { adminDataContext } from '../context/AdminContext';
 import StudentTable from '../components/StudentTable';
 import AdminTable from '../components/AdminTable';
+import AppAdminTable from '../components/AppAdminTable';
 import CreateStudent from '../components/CreateStudent';
 import CreateAdmin from '../components/CreateAdmin';
-import AppAdminTable from '../components/AppAdminTable';
 import CreateAppAdmin from '../components/CreateAppAdmin';
 import Loader from '../components/Loader';
 
-import { IoStatsChartSharp } from "react-icons/io5";
-import { GrUserAdmin } from "react-icons/gr";
-import { RiFileExcel2Fill } from "react-icons/ri";
-import { IoPersonAddSharp } from "react-icons/io5";
-import { PiStudentBold } from "react-icons/pi";
-import { GiCloudRing } from "react-icons/gi";
-import { PiApplePodcastsLogoFill } from "react-icons/pi";
-import { IoIosCreate } from "react-icons/io";
-
-
-import { adminDataContext } from '../context/AdminContext';
-
-
-
-
-const API_URL = import.meta.env.VITE_BACKEND_URL;
-
 function Dashboard() {
-
-const [showStatsModal, setShowStatsModal] = useState(false);
-const [stats, setStats] = useState(null);
-const [statsLoading, setStatsLoading] = useState(false);
-
-const [showCreateAppAdmin, setShowCreateAppAdmin] = useState(false);
-const [appAdminRefreshKey, setAppAdminRefreshKey] = useState(0);
-
-  const { admin } = useContext(adminDataContext);
+  const navigate = useNavigate();
+  const { admin, setAdmin } = useContext(adminDataContext);
+  const isSuperAdmin = admin?.role === 'superadmin';
+  const roleLabel = isSuperAdmin ? 'Super Admin' : 'Admin';
+  const rawName = (admin?.name || '').trim();
+  const showSeparateName =
+    rawName.length > 0 && rawName.toLowerCase() !== roleLabel.toLowerCase() && rawName.toLowerCase() !== (admin?.role || '').toLowerCase();
 
   const [activeSection, setActiveSection] = useState('students');
+  const [studentStats, setStudentStats] = useState({ total: 0, sent: 0, pending: 0 });
+  const [studentRefreshKey, setStudentRefreshKey] = useState(0);
+  const [adminRefreshKey, setAdminRefreshKey] = useState(0);
+  const [appAdminRefreshKey, setAppAdminRefreshKey] = useState(0);
 
   const [showCreateStudent, setShowCreateStudent] = useState(false);
   const [showCreateAdmin, setShowCreateAdmin] = useState(false);
+  const [showCreateAppAdmin, setShowCreateAppAdmin] = useState(false);
 
   const [uploadingExcel, setUploadingExcel] = useState(false);
-
   const fileInputRef = useRef(null);
 
-  const isSuperAdmin = admin?.role === "superadmin";
+  const [stats, setStats] = useState(null);
+  const [statsLoading, setStatsLoading] = useState(false);
+  const [statsError, setStatsError] = useState('');
 
-  // --------------------------------
-  // Excel upload
-  // --------------------------------
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleStatsChange = useCallback((nextStats) => {
+    setStudentStats(nextStats);
+  }, []);
+
+  const fetchOverviewStats = useCallback(async () => {
+    if (!isSuperAdmin) return;
+    setStatsLoading(true);
+    setStatsError('');
+    try {
+      const response = await apiClient.get('/stats');
+      setStats(response.data?.stats || null);
+    } catch (error) {
+      setStatsError(error.response?.data?.msg || 'Failed to load statistics.');
+    } finally {
+      setStatsLoading(false);
+    }
+  }, [isSuperAdmin]);
+
+  useEffect(() => {
+    if (activeSection === 'stats' && isSuperAdmin) {
+      fetchOverviewStats();
+    }
+  }, [activeSection, isSuperAdmin, fetchOverviewStats]);
 
   const handleExcelButtonClick = () => {
     if (uploadingExcel) return;
-
     fileInputRef.current?.click();
   };
 
   const handleExcelUpload = async (e) => {
-
     const file = e.target.files?.[0];
-
-    // Allows selecting the same file again
     e.target.value = '';
-
     if (!file) return;
 
     setUploadingExcel(true);
-
     try {
-
-      const token = localStorage.getItem('token');
-
       const formData = new FormData();
-
       formData.append('file', file);
 
-      const response = await axios.post(
-        `${API_URL}/uploadExcel`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+      const response = await apiClient.post('/uploadExcel', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
 
-      console.log("Excel upload response:", response.data);
-
-      const summary = response.data.summary;
-
+      const summary = response.data?.summary;
       alert(
         `Excel uploaded successfully!\n\n` +
-        `Total rows: ${summary?.totalRows ?? 0}\n` +
-        `Inserted: ${summary?.inserted ?? 0}\n` +
-        `Skipped: ${summary?.skipped ?? 0}\n` +
-        `Duplicates: ${summary?.duplicateSkipped ?? 0}`
+          `Total rows: ${summary?.totalRows ?? 0}\n` +
+          `Inserted: ${summary?.inserted ?? 0}\n` +
+          `Skipped: ${summary?.skipped ?? 0}\n` +
+          `Duplicates: ${summary?.duplicateSkipped ?? 0}`
       );
 
-      // StudentTable fetches its own data.
-      // Reloading the page ensures the newly inserted students appear.
-      window.location.reload();
-
+      setStudentRefreshKey((prev) => prev + 1);
     } catch (error) {
-
-      console.error(
-        "Excel upload failed:",
-        error.response?.data || error.message
-      );
-
-      alert(
-        error.response?.data?.msg ||
-        "Excel upload failed"
-      );
-
+      console.error('Excel upload failed:', error.response?.data || error.message);
+      alert(error.response?.data?.msg || 'Excel upload failed');
     } finally {
       setUploadingExcel(false);
     }
   };
 
-  // --------------------------------
-  // Student created
-  // --------------------------------
-
   const handleStudentCreated = () => {
     setShowCreateStudent(false);
-
-    // StudentTable currently owns its own state,
-    // so reload to display the newly created student.
-    window.location.reload();
+    setStudentRefreshKey((prev) => prev + 1);
   };
-
-  // --------------------------------
-  // Admin created
-  // --------------------------------
 
   const handleAdminCreated = () => {
     setShowCreateAdmin(false);
-
-    window.location.reload();
+    setAdminRefreshKey((prev) => prev + 1);
   };
 
-const handleAppAdminCreated = () => {
-  setShowCreateAppAdmin(false);
+  const handleAppAdminCreated = () => {
+    setShowCreateAppAdmin(false);
+    setAppAdminRefreshKey((prev) => prev + 1);
+  };
 
-  setAppAdminRefreshKey(prev => prev + 1);
-};
+  const handleLogout = async () => {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await apiClient.post('/logout');
+    } catch {
+      // Clear local session regardless of server response
+    } finally {
+      localStorage.removeItem('token');
+      setAdmin({ email: '', name: '', role: '' });
+      navigate('/login');
+    }
+  };
 
-  // --------------------------------
-  // Total stats jo bhi hai
-  // --------------------------------
-const fetchStats = async () => {
-  try {
-    setStatsLoading(true);
-
-    const token = localStorage.getItem("token");
-
-    const response = await axios.get(
-      `${API_URL}/stats`,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      }
-    );
-
-    setStats(response.data.stats);
-    setShowStatsModal(true);
-
-  } catch (error) {
-    console.error(
-      "Failed to fetch stats:",
-      error.response?.data || error.message
-    );
-
-    alert(
-      error.response?.data?.msg ||
-      "Failed to fetch statistics"
-    );
-
-  } finally {
-    setStatsLoading(false);
-  }
-};
-
+  const tabs = isSuperAdmin
+    ? [
+        { id: 'students', label: 'Students', icon: FiUsers },
+        { id: 'admins', label: 'Admins', icon: FiShield },
+        { id: 'appAdmins', label: 'App Admins', icon: FiSmartphone },
+        { id: 'stats', label: 'Stats / Overview', icon: FiBarChart2 },
+      ]
+    : [{ id: 'students', label: 'Students', icon: FiUsers }];
 
   return (
-    <div className="dashboard">
+    <div className="min-h-screen bg-[#111216] text-[#F8F9FA]">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".xlsx,.xls"
+        onChange={handleExcelUpload}
+        className="hidden"
+      />
 
-      {/* --------------------------------
-          Header
-      -------------------------------- */}
-
-      <header className="bg-white border-b">
-
-        <div className="max-w-7xl mx-auto px- py-4">
-
-          <div className="flex items-center justify-between">
-
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Dashboard
-              </h1>
-            </div>
-
-            <div className="text-right">
-
-              <p className="text-sm font-medium text-gray-900">
-                {admin?.name}
-              </p>
-
-              <p className="text-xs text-gray-500 capitalize">
-                {admin?.role}
-              </p>
-
-            </div>
-
+      {/* Header */}
+      <header className="border-b border-[#2C303A] bg-[#181A20]">
+        <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-8 py-4">
+          <div className="flex items-baseline gap-3.5">
+            <h1 className="text-lg font-bold tracking-[-0.02em] text-[#F8F9FA]">
+              SDC Ticketing Portal
+            </h1>
           </div>
 
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-2.5 sm:flex">
+              {showSeparateName ? (
+                <>
+                  <span className="text-[15px] font-medium text-[#F8F9FA]">
+                    {rawName}
+                  </span>
+                  <span className="rounded-[2px] border border-[#2C303A] bg-[#111216] px-2.5 py-1 font-mono text-xs font-medium text-[#B0B6C3]">
+                    {roleLabel}
+                  </span>
+                </>
+              ) : (
+                <span className="rounded-[2px] border border-[#2C303A] bg-[#111216] px-2.5 py-1 text-sm font-medium text-[#F8F9FA]">
+                  {roleLabel}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#2C303A] bg-[#111216] px-4 text-sm font-medium text-[#F8F9FA] transition-colors hover:border-[#4B5263] hover:bg-[#1F222A] disabled:opacity-50"
+            >
+              <FiLogOut className="h-4 w-4 text-[#B0B6C3]" />
+              <span>Logout</span>
+            </button>
+          </div>
         </div>
 
+        {/* Navigation Tabs (Super Admin only) */}
+        {isSuperAdmin && (
+          <nav className="border-t border-[#2C303A] bg-[#111216]">
+            <div className="mx-auto flex w-full max-w-[1400px] items-center gap-2 overflow-x-auto px-8">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                const active = activeSection === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveSection(tab.id)}
+                    className={`inline-flex h-12 shrink-0 items-center gap-2 border-b-2 px-4 text-[15px] font-medium transition-colors ${
+                      active
+                        ? 'border-[#E5B84B] text-[#F8F9FA]'
+                        : 'border-transparent text-[#B0B6C3] hover:text-[#F8F9FA]'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        )}
       </header>
 
+      {/* Main */}
+      <main className="mx-auto w-full max-w-[1400px] px-8 py-8">
+        {/* STUDENTS */}
+        {activeSection === 'students' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                  Students
+                </h2>
+                <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                  Select rows with checkboxes to send or resend tickets.
+                </p>
+              </div>
 
-      {/* --------------------------------
-          Main
-      -------------------------------- */}
-
-      <main className="max-w-7xl mx-auto px- py-8">
-
-        {/* --------------------------------
-            Controls
-        -------------------------------- */}
-
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-
-          {/* Section buttons */}
-
-          <div className="flex gap-2">
-
-            <button
-              onClick={() => setActiveSection('students')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
-                activeSection === 'students'
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-              }`}
-            >
-              Students
-              <span><PiStudentBold size={18} /></span>
-            </button>
-
-            {isSuperAdmin && (
-              <button
-                onClick={() => setActiveSection('admins')}
-                className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
-                  activeSection === 'admins'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-                }`}
-              >
-                Admins
-                <span><GiCloudRing size={18} /></span>
-              </button>
-            )}
-
-{isSuperAdmin && (
-  <button
-    onClick={() => setActiveSection('appAdmins')}
-    className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
-      activeSection === 'appAdmins'
-        ? 'bg-blue-600 text-white'
-        : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
-    }`}
-  >
-    App Admins
-    <span><PiApplePodcastsLogoFill size={20} /></span>
-  </button>
-)}
-
-{admin?.role === "superadmin" && (
-  <button
-    onClick={fetchStats}
-    className="px-5 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 cursor-pointer flex items-center"
-  >
-    View Stats
-    <span className='ml-2'><IoStatsChartSharp /></span>
-  </button>
-)}
-
-          </div>
-
-
-          {/* Action buttons */}
-
-          <div className="flex flex-wrap gap-2">
-
-            {/* Add Student */}
-
-            <button
-              onClick={() => setShowCreateStudent(true)}
-              className="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm cursor-pointer font-medium hover:bg-blue-700 flex items-center gap-2"
-            >
-              <span><IoPersonAddSharp /></span>
-              Add Student
-            </button>
-
-
-            {/* Create Admin */}
-
-            {isSuperAdmin && (
-              <button
-                onClick={() => setShowCreateAdmin(true)}
-                className="px-4 py-2 bg-[#EAC100] text-white rounded-lg text-sm font-medium cursor-pointer flex items-center gap-2 hover:bg-[#ddb502]"
-              >
-                <span><GrUserAdmin /></span>
-                Create Admin
-              </button>
-            )}
-
-{isSuperAdmin && (
-  <button
-    onClick={() => setShowCreateAppAdmin(true)}
-    className="px-4 py-2 bg-[#4379F2] text-white rounded-lg text-sm font-medium hover:bg-[#3066db] cursor-pointer flex items-center gap-2"
-  >
-    <span><IoIosCreate size={16} /></span>
-    Create App Admin
-  </button>
-)}
-            {/* Upload Excel */}
-
-            {isSuperAdmin && (
-              <>
+              <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={handleExcelButtonClick}
                   disabled={uploadingExcel}
-                  className="px-4 py-2 cursor-pointer bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700 disabled:opacity-50 flex items-center gap-2"
+                  className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 text-[15px] font-medium text-[#F8F9FA] transition-colors hover:border-[#4B5263] hover:bg-[#1F222A] disabled:opacity-50"
                 >
-                  {uploadingExcel && <Loader />}
-<span><RiFileExcel2Fill /></span>
-                  {uploadingExcel
-                    ? "Uploading..."
-                    : "Upload Excel"
-                  }
+                  {uploadingExcel ? <Loader size={14} /> : <FiUpload className="h-4 w-4" />}
+                  {uploadingExcel ? 'Uploading...' : 'Upload Excel'}
                 </button>
 
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".xlsx,.xls"
-                  onChange={handleExcelUpload}
-                  className="hidden"
-                />
-              </>
-            )}
+                <button
+                  type="button"
+                  onClick={() => setShowCreateStudent(true)}
+                  className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+                >
+                  <FiPlus className="h-4 w-4" />
+                  Add Student
+                </button>
+              </div>
+            </div>
 
+            {/* Single Horizontal KPI Strip */}
+            <div className="grid grid-cols-1 divide-y divide-[#2C303A] rounded-[2px] border border-[#2C303A] bg-[#181A20] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <div className="px-6 py-4">
+                <p className="text-sm font-medium text-[#B0B6C3]">
+                  Total Students
+                </p>
+                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                  {studentStats.total.toLocaleString()}
+                </p>
+              </div>
+              <div className="px-6 py-4">
+                <p className="text-sm font-medium text-[#B0B6C3]">
+                  Tickets Sent
+                </p>
+                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                  {studentStats.sent.toLocaleString()}
+                </p>
+              </div>
+              <div className="px-6 py-4">
+                <p className="text-sm font-medium text-[#B0B6C3]">
+                  Pending Tickets
+                </p>
+                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                  {studentStats.pending.toLocaleString()}
+                </p>
+              </div>
+            </div>
+
+            <StudentTable
+              refreshKey={studentRefreshKey}
+              onStatsChange={handleStatsChange}
+              onAddStudent={() => setShowCreateStudent(true)}
+              onUploadExcel={handleExcelButtonClick}
+              uploadingExcel={uploadingExcel}
+            />
           </div>
+        )}
 
-        </div>
+        {/* ADMINS (Super Admin only) */}
+        {activeSection === 'admins' && isSuperAdmin && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                  Admins
+                </h2>
+                <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                  Teacher, HOD, and super admin portal accounts.
+                </p>
+              </div>
 
+              <button
+                type="button"
+                onClick={() => setShowCreateAdmin(true)}
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+              >
+                <FiPlus className="h-4 w-4" />
+                Create Admin
+              </button>
+            </div>
 
-        {/* --------------------------------
-            Content
-        -------------------------------- */}
+            <AdminTable refreshKey={adminRefreshKey} />
+          </div>
+        )}
 
-{activeSection === 'students' && (
-  <StudentTable />
-)}
+        {/* APP ADMINS (Super Admin only) */}
+        {activeSection === 'appAdmins' && isSuperAdmin && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                  App Admins
+                </h2>
+                <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                  Mobile scanner app accounts.
+                </p>
+              </div>
 
-{activeSection === 'admins' && isSuperAdmin && (
-  <AdminTable />
-)}
+              <button
+                type="button"
+                onClick={() => setShowCreateAppAdmin(true)}
+                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+              >
+                <FiPlus className="h-4 w-4" />
+                Create App Admin
+              </button>
+            </div>
 
-{activeSection === 'appAdmins' && isSuperAdmin && (
-  <AppAdminTable
-    refreshKey={appAdminRefreshKey}
-  />
-)}
+            <AppAdminTable refreshKey={appAdminRefreshKey} />
+          </div>
+        )}
 
+        {/* STATS / OVERVIEW (Super Admin only) */}
+        {activeSection === 'stats' && isSuperAdmin && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                  Stats / Overview
+                </h2>
+                <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                  Live ticketing and gate check-in counts.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={fetchOverviewStats}
+                disabled={statsLoading}
+                className="inline-flex h-11 items-center rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 text-[15px] font-medium text-[#F8F9FA] transition-colors hover:bg-[#1F222A] disabled:opacity-50"
+              >
+                Refresh
+              </button>
+            </div>
+
+            {statsLoading ? (
+              <div className="flex justify-center rounded-[2px] border border-[#2C303A] bg-[#181A20] py-20">
+                <Loader size={24} />
+              </div>
+            ) : statsError ? (
+              <div className="rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 py-4 text-[15px] text-[#F8F9FA]">
+                {statsError}
+              </div>
+            ) : stats ? (
+              <div className="divide-y divide-[#2C303A] rounded-[2px] border border-[#2C303A] bg-[#181A20]">
+                <div className="grid grid-cols-1 divide-y divide-[#2C303A] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Total Students
+                    </p>
+                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.totalStudents?.toLocaleString() ?? '0'}
+                    </p>
+                  </div>
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Passes Sent
+                    </p>
+                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.passesSent?.toLocaleString() ?? '0'}
+                    </p>
+                  </div>
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Unpaid / Pending
+                    </p>
+                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.unpaid?.toLocaleString() ?? '0'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 divide-y divide-[#2C303A] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Tickets Scanned
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
+                    </p>
+                  </div>
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Yet To Enter
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.yetToEnter?.toLocaleString() ?? '0'}
+                    </p>
+                  </div>
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Entry Rate
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.entryRate ?? 0}%
+                    </p>
+                  </div>
+                  <div className="px-6 py-5">
+                    <p className="text-sm font-medium text-[#B0B6C3]">
+                      Active Scanners
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
+                      {stats.activeScanners ?? 0}/{stats.totalScanners ?? 0}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        )}
       </main>
-
-
-      {/* --------------------------------
-          Create Student Popup
-      -------------------------------- */}
 
       {showCreateStudent && (
         <CreateStudent
@@ -393,11 +459,6 @@ const fetchStats = async () => {
         />
       )}
 
-
-      {/* --------------------------------
-          Create Admin Popup
-      -------------------------------- */}
-
       {showCreateAdmin && isSuperAdmin && (
         <CreateAdmin
           onClose={() => setShowCreateAdmin(false)}
@@ -405,171 +466,12 @@ const fetchStats = async () => {
         />
       )}
 
-{showCreateAppAdmin && isSuperAdmin && (
-  <CreateAppAdmin
-    onClose={() => setShowCreateAppAdmin(false)}
-    onAppAdminCreated={handleAppAdminCreated}
-  />
-)}
-
-{showStatsModal && (
-  <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-
-    <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl p-6">
-
-      {/* HEADER */}
-
-      <div className="flex items-center justify-between mb-6">
-
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">
-            Event Statistics
-          </h2>
-
-          <p className="text-sm text-gray-500 mt-1">
-            Freshers 2026
-          </p>
-        </div>
-
-        <button
-          onClick={() => setShowStatsModal(false)}
-          className="text-gray-500 hover:text-gray-900 text-2xl"
-        >
-          ×
-        </button>
-
-      </div>
-
-
-      {statsLoading ? (
-
-        <div className="flex justify-center py-12">
-          <Loader />
-        </div>
-
-      ) : stats ? (
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-          {/* TOTAL STUDENTS */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Total Students
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.totalStudents.toLocaleString()}
-            </p>
-          </div>
-
-
-          {/* PASSES SENT */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Passes Sent
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.passesSent.toLocaleString()}
-            </p>
-          </div>
-
-
-          {/* UNPAID */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Unpaid
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.unpaid.toLocaleString()}
-            </p>
-          </div>
-
-
-          {/* SCANNED */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Total Tickets Scanned
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.totalTicketsScanned.toLocaleString()}
-            </p>
-          </div>
-
-
-          {/* YET TO ENTER */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Yet To Enter
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.yetToEnter.toLocaleString()}
-            </p>
-          </div>
-
-
-          {/* ENTRY RATE */}
-
-          <div className="border rounded-xl p-5">
-            <p className="text-sm text-gray-500">
-              Entry Rate
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.entryRate}%
-            </p>
-          </div>
-
-
-          {/* ACTIVE SCANNERS */}
-
-          <div className="border rounded-xl p-5 sm:col-span-2">
-
-            <p className="text-sm text-gray-500">
-              Active Scanners
-            </p>
-
-            <p className="text-3xl font-bold text-gray-900 mt-2">
-              {stats.activeScanners}/{stats.totalScanners}
-            </p>
-
-            <p className="text-sm text-gray-500 mt-1">
-              Currently active
-            </p>
-
-          </div>
-
-        </div>
-
-      ) : null}
-
-
-      {/* CLOSE */}
-
-      <div className="flex justify-end mt-6">
-
-        <button
-          onClick={() => setShowStatsModal(false)}
-          className="px-5 py-2 rounded-lg bg-gray-900 text-white hover:bg-gray-800"
-        >
-          Close
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-)}
-
+      {showCreateAppAdmin && isSuperAdmin && (
+        <CreateAppAdmin
+          onClose={() => setShowCreateAppAdmin(false)}
+          onAppAdminCreated={handleAppAdminCreated}
+        />
+      )}
     </div>
   );
 }
