@@ -10,7 +10,7 @@ const router = express.Router();
 
 router.post('/uploadExcel', 
     authAdminMiddleware, 
-    checkRole("superadmin"),
+    checkRole("admin", "superadmin"),
     uploadMiddleware.single("file"),
     uploadExcel
 )
