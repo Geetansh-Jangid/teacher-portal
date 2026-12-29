@@ -9,6 +9,7 @@ Event registration and ticket management portal split into two deployable projec
 
 ## Documentation
 
+- [Features](FEATURES.md) — complete inventory of everything the codebase does, from startup to API endpoints and frontend features.
 - [Admin Guide](ADMIN_GUIDE.md) — complete user guide for teachers, HODs, admins, and super admins.
 - [Developer Guide](DEVELOPER_GUIDE.md) — architecture, local/Docker setup, env vars, API reference, testing, CI, and deployment.
 
