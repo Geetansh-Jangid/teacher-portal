@@ -1,0 +1,700 @@
+
+/* =====================================
+   BASE
+===================================== */
+
+body {
+    margin: 0;
+}
+
+.login-page,
+.login-page * {
+    box-sizing: border-box;
+}
+
+.login-page {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    padding: 1.5vh 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    isolation: isolate;
+    background: linear-gradient(145deg, #040b1a 0%, #08183a 50%, #050d21 100%);
+    font-family: Inter, system-ui, sans-serif;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 410px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.login-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.aurora {
+    position: absolute;
+    width: 55vmax;
+    height: 55vmax;
+    border-radius: 50%;
+    animation: float 16s ease-in-out infinite alternate;
+}
+
+.aurora-blue {
+    top: -25vmax;
+    left: -15vmax;
+    background: radial-gradient(circle, rgba(0, 174, 255, 0.38), transparent 65%);
+}
+
+.aurora-gold {
+    right: -22vmax;
+    bottom: -28vmax;
+    background: radial-gradient(circle, rgba(255, 184, 28, 0.28), transparent 65%);
+    animation-delay: -6s;
+}
+
+.aurora-violet {
+    top: 10vh;
+    right: -25vmax;
+    background: radial-gradient(circle, rgba(112, 80, 255, 0.28), transparent 65%);
+    animation-delay: -11s;
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(140, 190, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 190, 255, 0.08) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(circle at center, black, transparent 75%);
+    mask-image: radial-gradient(circle at center, black, transparent 75%);
+}
+
+@keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(7vw, 6vh) scale(1.15); }
+}
+
+/* =====================================
+   LOGO
+===================================== */
+
+.login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.6vh;
+    text-align: center;
+}
+
+.logo-wrap {
+    --size: clamp(78px, 15vh, 128px);
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.8vh;
+    cursor: pointer;
+    isolation: isolate;
+}
+
+.rays {
+    position: absolute;
+    inset: -14%;
+    z-index: -1;
+    opacity: 0.75;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.ray-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    -webkit-mask-image: radial-gradient(circle, transparent 36%, black 46%, transparent 70%);
+    mask-image: radial-gradient(circle, transparent 36%, black 46%, transparent 70%);
+}
+
+.ray-layer-one {
+    background: repeating-conic-gradient(rgba(255, 193, 7, 0.95) 0deg 5deg, transparent 5deg 25deg);
+    animation: spin 30s linear infinite;
+}
+
+.ray-layer-two {
+    background: repeating-conic-gradient(from 12deg, rgba(255, 228, 140, 0.8) 0deg 3deg, transparent 3deg 36deg);
+    animation: spin 45s linear infinite reverse;
+}
+
+.ray-glow {
+    position: absolute;
+    inset: 8%;
+    z-index: -1;
+    border-radius: 50%;
+    background: rgba(255, 190, 40, 0.35);
+    filter: blur(24px);
+    animation: pulse 3.5s ease-in-out infinite;
+}
+
+.logo-ring {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(255, 215, 110, 0.7);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.login-logo {
+    position: relative;
+    z-index: 1;
+    width: 74%;
+    height: 74%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+}
+
+.logo-wrap:hover .login-logo {
+    transform: scale(1.14) rotate(-4deg);
+    filter: drop-shadow(0 0 18px rgba(255, 200, 60, 0.85));
+}
+
+.logo-wrap:hover .rays {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+.logo-wrap:hover .logo-ring {
+    opacity: 1;
+    transform: scale(1.05) rotate(90deg);
+}
+
+.brand-tag {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #ffd36b;
+}
+
+.brand-title {
+    margin: 4px 0 0;
+    font-size: clamp(16px, 2.6vh, 21px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* =====================================
+   CARD
+===================================== */
+
+.login-card {
+    --x: 50%;
+    --y: 0%;
+    width: 100%;
+    padding: 1.5px;
+    border-radius: 22px;
+    background: linear-gradient(140deg,
+        rgba(255, 210, 100, 0.65),
+        rgba(255, 255, 255, 0.10) 45%,
+        rgba(0, 190, 255, 0.55));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.login-card:hover,
+.login-card:focus-within {
+    box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.55),
+        0 0 34px rgba(255, 193, 7, 0.28);
+}
+
+@media (hover: hover) {
+    .login-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.login-card-content {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(14px, 2.6vh, 26px) 28px;
+    border-radius: 21px;
+    background: rgba(9, 25, 54, 0.94);
+}
+
+.login-card-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(260px circle at var(--x) var(--y),
+        rgba(86, 180, 255, 0.18), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.login-card:hover .login-card-content::before {
+    opacity: 1;
+}
+
+.login-card-content > * {
+    position: relative;
+}
+
+/* =====================================
+   HEADING
+===================================== */
+
+.login-heading {
+    margin-bottom: clamp(10px, 2vh, 20px);
+}
+
+.login-eyebrow {
+    display: inline-block;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 205, 90, 0.35);
+    border-radius: 20px;
+    background: rgba(255, 193, 7, 0.12);
+    color: #ffd36b;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.login-heading h1 {
+    margin: 1vh 0 0;
+    color: #ffffff;
+    font-size: clamp(21px, 3.5vh, 28px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.login-heading h1 span {
+    color: #ffc233;
+}
+
+.login-heading p {
+    margin: 4px 0 0;
+    color: #a9bdd9;
+    font-size: 13px;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.8vh, 16px);
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #dbe7f8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #7f98bb;
+    stroke-width: 1.8;
+    pointer-events: none;
+    transition: stroke 0.25s ease;
+}
+
+.input-box:focus-within .input-icon {
+    stroke: #ffc233;
+}
+
+.input-box input {
+    width: 100%;
+    height: clamp(40px, 6vh, 47px);
+    padding: 0 14px 0 42px;
+    border: 1px solid rgba(150, 185, 235, 0.22);
+    border-radius: 11px;
+    outline: none;
+    background: #10284c;
+    color: #ffffff;
+    font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input-box input[name="password"] {
+    padding-right: 64px;
+}
+
+.input-box input::placeholder {
+    color: #7891b3;
+}
+
+.input-box input:hover {
+    border-color: rgba(150, 195, 255, 0.55);
+}
+
+.input-box input:focus {
+    border-color: #ffc233;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.18);
+}
+
+.input-box input:-webkit-autofill {
+    -webkit-text-fill-color: #ffffff;
+    -webkit-box-shadow: 0 0 0 40px #10284c inset;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 8px;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #ffd36b;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: rgba(255, 193, 7, 0.14);
+}
+
+.password-toggle:focus-visible,
+.login-submit:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.login-error {
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 100, 110, 0.4);
+    border-radius: 8px;
+    background: rgba(255, 70, 85, 0.13);
+    color: #ffb3b8;
+    font-size: 12px;
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.login-submit {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: clamp(40px, 6vh, 46px);
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #ffb91f, #ffd766);
+    color: #0b2244;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 185, 31, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-submit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.login-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(255, 185, 31, 0.45);
+}
+
+.login-submit:hover:not(:disabled)::after {
+    left: 130%;
+}
+
+.login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.login-arrow {
+    font-size: 18px;
+    transition: transform 0.25s ease;
+}
+
+.login-submit:hover:not(:disabled) .login-arrow {
+    transform: translateX(5px);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: clamp(10px, 1.8vh, 18px);
+    color: #7f98bb;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+}
+
+.footer-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(150, 185, 235, 0.18);
+}
+
+.login-bottom-text {
+    margin: 1.4vh 0 0;
+    color: #8ea5c6;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 480px) {
+    .login-card-content {
+        padding-left: 19px;
+        padding-right: 19px;
+    }
+}
+
+@media (max-height: 660px) {
+    .logo-wrap {
+        --size: 68px;
+    }
+
+    .login-eyebrow,
+    .login-heading p,
+    .login-footer,
+    .login-bottom-text {
+        display: none;
+    }
+
+    .login-heading h1 {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =====================================
+   UPDATES: LOGO, GAP AND BUTTON
+===================================== */
+
+/* लोगो को थोड़ा ऊपर */
+.login-page {
+    padding-top: 1vh;
+    padding-bottom: 1vh;
+}
+
+.login-container {
+    margin: 0 auto;
+}
+
+/* लोगो और box के बीच gap */
+.login-brand {
+    margin-bottom: clamp(18px, 3vh, 32px);
+}
+
+/* बड़ा लोगो */
+.logo-wrap {
+    --size: clamp(108px, 20vh, 165px);
+    cursor: default;
+}
+
+.login-logo {
+    width: 72%;
+    height: 72%;
+    transition: filter 0.3s ease;
+}
+
+/* लोगो के पीछे सफ़ेद circle, ताकि वह साफ़ दिखे */
+.ray-glow {
+    inset: 8%;
+    background: #ffffff;
+    filter: none;
+    animation: none;
+    box-shadow: 0 0 28px rgba(255, 205, 90, 0.55);
+    transition: box-shadow 0.3s ease;
+}
+
+/* Hover: कोई घूमना या हिलना नहीं, सिर्फ़ glow */
+.logo-wrap:hover .login-logo {
+    transform: none;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.logo-wrap:hover .rays {
+    transform: none;
+}
+
+.logo-wrap:hover .ray-glow {
+    box-shadow: 0 0 45px rgba(255, 205, 90, 0.95);
+}
+
+.logo-ring {
+    display: none;
+}
+
+.ray-layer {
+    animation: none;
+}
+
+/* छोटा, modern Sign In button */
+.login-submit {
+    align-self: center;
+    width: 170px;
+    height: 40px;
+    margin-top: 4px;
+    border-radius: 50px;
+    background: linear-gradient(110deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+}
+
+.login-submit:hover:not(:disabled) {
+    background: linear-gradient(110deg, #0891b2, #4f46e5);
+    box-shadow: 0 10px 26px rgba(56, 130, 246, 0.6);
+}
+
+/* छोटी screen के लिए */
+@media (max-height: 660px) {
+    .logo-wrap {
+        --size: 90px;
+    }
+
+    .login-brand {
+        margin-bottom: 14px;
+    }
+}
+
+/* =====================================
+   LOGO: GLASS ORBIT DESIGN
+===================================== */
+
+/* पुरानी किरणें हटाएँ */
+.rays {
+    display: none;
+}
+
+/* Glass circle */
+.ray-glow {
+    inset: 7%;
+    background: radial-gradient(circle at 50% 40%,
+        rgba(125, 170, 255, 0.34),
+        rgba(20, 40, 85, 0.75) 72%);
+    border: 1px solid rgba(180, 210, 255, 0.25);
+    box-shadow:
+        0 0 35px rgba(79, 110, 255, 0.35),
+        inset 0 1px 12px rgba(255, 255, 255, 0.12);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* घूमती हुई पतली light ring */
+.logo-ring {
+    display: block;
+    inset: 0;
+    border: none;
+    opacity: 0.85;
+    transform: none;
+    background: conic-gradient(
+        transparent 0deg,
+        #22d3ee 70deg,
+        #6366f1 130deg,
+        transparent 190deg,
+        transparent 250deg,
+        #a855f7 320deg,
+        transparent 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side,
+        transparent calc(100% - 3px), #000 calc(100% - 2px));
+    mask: radial-gradient(farthest-side,
+        transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: spin 8s linear infinite;
+    transition: opacity 0.35s ease;
+}
+
+/* Hover: सिर्फ़ glow, लोगो स्थिर */
+.logo-wrap:hover .logo-ring {
+    opacity: 1;
+    transform: none;
+}
+
+.logo-wrap:hover .ray-glow {
+    border-color: rgba(180, 210, 255, 0.6);
+    box-shadow:
+        0 0 55px rgba(99, 102, 241, 0.7),
+        inset 0 1px 16px rgba(255, 255, 255, 0.2);
+}
+
+.login-logo {
+    width: 76%;
+    height: 76%;
+}
