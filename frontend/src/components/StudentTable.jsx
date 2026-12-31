@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
 import {
   FiMail,
   FiPlus,
@@ -73,6 +73,7 @@ function StudentTable({
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
+  const deferredSearch = useDeferredValue(search);
   const [branchFilter, setBranchFilter] = useState('all');
   const [yearFilter, setYearFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -119,14 +120,16 @@ function StudentTable({
     let sent = 0;
     let failed = 0;
     let processing = 0;
+    let pendingOnly = 0;
     for (const s of students) {
       const st = getTicketState(s);
       if (st === 'sent') sent += 1;
       else if (st === 'failed') failed += 1;
       else if (st === 'processing') processing += 1;
+      else pendingOnly += 1;
     }
     const pending = students.length - sent;
-    return { total: students.length, sent, pending, failed, processing };
+    return { total: students.length, sent, pending, pendingOnly, failed, processing };
   }, [students]);
 
   useEffect(() => {
@@ -164,7 +167,7 @@ function StudentTable({
   }, [students]);
 
   const filteredStudents = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = deferredSearch.trim().toLowerCase();
 
     return students.filter((student) => {
       if (query) {
@@ -188,9 +191,12 @@ function StudentTable({
 
       return true;
     });
-  }, [students, search, branchFilter, yearFilter, statusFilter]);
+  }, [students, deferredSearch, branchFilter, yearFilter, statusFilter]);
 
-  const visibleIds = filteredStudents.map((s) => s._id);
+  const visibleIds = useMemo(
+    () => filteredStudents.map((s) => s._id),
+    [filteredStudents]
+  );
   const allVisibleSelected =
     visibleIds.length > 0 && visibleIds.every((id) => validSelectedIds.has(id));
   const someVisibleSelected =
@@ -313,11 +319,7 @@ function StudentTable({
   const statusPills = [
     { id: 'all', label: 'All', count: counts.total },
     { id: 'sent', label: 'Sent', count: counts.sent },
-    {
-      id: 'pending',
-      label: 'Pending',
-      count: students.filter((s) => getTicketState(s) === 'pending').length,
-    },
+    { id: 'pending', label: 'Pending', count: counts.pendingOnly },
     { id: 'failed', label: 'Failed', count: counts.failed },
   ];
 

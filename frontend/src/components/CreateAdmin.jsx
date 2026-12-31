@@ -56,7 +56,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/75 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/80 p-4 md:backdrop-blur-[4px]">
       <div
         role="dialog"
         aria-modal="true"

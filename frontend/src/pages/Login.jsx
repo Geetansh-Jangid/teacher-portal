@@ -6,7 +6,8 @@ import { adminDataContext } from '../context/AdminContext';
 import { updateReveal } from '../utils/revealPointer';
 import Loader from '../components/Loader';
 
-const RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+const INNER_RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+const OUTER_RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
 
 function SunburstArch() {
   return (
@@ -17,29 +18,51 @@ function SunburstArch() {
       aria-hidden="true"
       className="pointer-events-none absolute -top-12 left-1/2 hidden h-[540px] w-[500px] -translate-x-1/2 select-none lg:block"
     >
-      {/* Slowly rotating radial Art Deco sunburst behind crest */}
+      {/* Primary clockwise rotating 12-ray sunburst */}
       <g className="sunburst-spin">
-        {RAYS.map((deg) => (
+        {INNER_RAYS.map((deg, idx) => (
           <line
             key={deg}
             x1="250"
-            y1="82"
+            y1={idx % 2 === 0 ? '68' : '82'}
             x2="250"
-            y2="24"
-            stroke="#C9A96E"
-            strokeOpacity="0.14"
-            strokeWidth="0.9"
+            y2={idx % 2 === 0 ? '14' : '30'}
+            stroke="#D1AD62"
+            strokeOpacity={idx % 2 === 0 ? '0.28' : '0.18'}
+            strokeWidth={idx % 2 === 0 ? '1.2' : '0.9'}
             transform={`rotate(${deg} 250 146)`}
           />
         ))}
         <circle
           cx="250"
           cy="146"
-          r="92"
+          r="94"
+          stroke="#D1AD62"
+          strokeOpacity="0.18"
+          strokeWidth="0.9"
+          strokeDasharray="6 10"
+        />
+      </g>
+
+      {/* Counter-rotating outer marquee ring */}
+      <g className="sunburst-spin-reverse">
+        {OUTER_RAYS.map((deg) => (
+          <polygon
+            key={deg}
+            points="250,12 254,18 250,24 246,18"
+            fill="#C9A96E"
+            fillOpacity="0.28"
+            transform={`rotate(${deg} 250 146)`}
+          />
+        ))}
+        <circle
+          cx="250"
+          cy="146"
+          r="134"
           stroke="#C9A96E"
-          strokeOpacity="0.09"
-          strokeWidth="0.75"
-          strokeDasharray="4 10"
+          strokeOpacity="0.14"
+          strokeWidth="0.85"
+          strokeDasharray="3 12"
         />
       </g>
 
@@ -47,9 +70,9 @@ function SunburstArch() {
       <circle
         cx="250"
         cy="146"
-        r="62"
-        stroke="#C9A96E"
-        strokeWidth="1"
+        r="64"
+        stroke="#D1AD62"
+        strokeWidth="1.2"
         className="sunburst-halo"
       />
       <circle
@@ -57,46 +80,46 @@ function SunburstArch() {
         cy="146"
         r="116"
         stroke="#C9A96E"
-        strokeWidth="0.8"
+        strokeWidth="1"
         className="sunburst-halo"
-        style={{ animationDelay: '1.8s' }}
+        style={{ animationDelay: '1.6s' }}
       />
 
-      {/* Stepped cathedral arch frame with smooth draw-in motion */}
+      {/* Stepped cathedral arch frame */}
       <path
         pathLength="1"
         d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
         stroke="#D1AD62"
-        strokeOpacity="0.22"
-        strokeWidth="1"
+        strokeOpacity="0.34"
+        strokeWidth="1.2"
         className="arch-stroke-draw"
       />
       <path
         pathLength="1"
         d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
         stroke="#D1AD62"
-        strokeOpacity="0.12"
-        strokeWidth="0.9"
+        strokeOpacity="0.2"
+        strokeWidth="1"
         className="arch-stroke-draw-delay"
       />
 
-      {/* Subtle twinkling diamond glints on arch keystone & shoulders */}
+      {/* Brighter twinkling diamond glints on apex & shoulders */}
       <polygon
-        points="250,18 255,24 250,30 245,24"
-        fill="#D1AD62"
+        points="250,16 257,24 250,32 243,24"
+        fill="#E5CE98"
         className="arch-glint"
       />
       <polygon
-        points="24,220 28,224 24,228 20,224"
-        fill="#D1AD62"
+        points="24,218 30,224 24,230 18,224"
+        fill="#E5CE98"
         className="arch-glint"
-        style={{ animationDelay: '1.2s' }}
+        style={{ animationDelay: '0.9s' }}
       />
       <polygon
-        points="476,220 480,224 476,228 472,224"
-        fill="#D1AD62"
+        points="476,218 482,224 476,230 470,224"
+        fill="#E5CE98"
         className="arch-glint"
-        style={{ animationDelay: '2.4s' }}
+        style={{ animationDelay: '1.8s' }}
       />
 
       {/* Bottom anchor rule */}
@@ -107,8 +130,8 @@ function SunburstArch() {
         x2="490"
         y2="524"
         stroke="#D1AD62"
-        strokeOpacity="0.2"
-        strokeWidth="1"
+        strokeOpacity="0.3"
+        strokeWidth="1.1"
         className="arch-stroke-draw-delay"
       />
     </svg>
@@ -157,26 +180,31 @@ function Login() {
 
   return (
     <main className="deco-salon-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-5 py-10 sm:px-8 lg:py-14">
+      {/* Isolated oversized drifting fan pattern (compositor translate3d only) */}
       <div
-        className="deco-fan-pattern deco-fan-animated pointer-events-none fixed inset-0"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+        style={{ contain: 'strict' }}
         aria-hidden="true"
-      />
+      >
+        <div className="deco-fan-pattern deco-fan-animated absolute" />
+      </div>
 
       <div
-        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/45"
+        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/55"
         aria-hidden="true"
       />
 
       <div className="relative z-10 grid w-full max-w-[1020px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
         {/* Left Brand Stage */}
-        <section className="relative flex flex-col items-center text-center lg:py-10">
+        <section className="animate-login-enter relative flex flex-col items-center text-center lg:py-10">
           <SunburstArch />
 
           <div className="relative z-10 flex max-w-[440px] flex-col items-center">
             <img
               src="/logo-f.png"
               alt="JECRC Student Council"
-              className="h-24 w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)] sm:h-28"
+              decoding="async"
+              className="h-24 w-auto object-contain sm:h-28"
             />
 
             <h1 className="mt-5 font-serif text-[44px] leading-[1.02] font-semibold tracking-[-0.015em] text-[#F3EFE6] sm:text-[54px] lg:text-[62px]">
@@ -194,8 +222,8 @@ function Login() {
           </div>
         </section>
 
-        {/* Right Sign-In Panel (matches Dashboard glassmorphic dark-emerald system) */}
-        <section className="mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
+        {/* Right Sign-In Panel */}
+        <section className="animate-login-enter mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end" style={{ animationDelay: '0.1s' }}>
           <div
             onPointerMove={updateReveal}
             className="glass-panel rounded-none px-8 py-9 sm:px-10 sm:py-10"

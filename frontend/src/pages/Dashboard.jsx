@@ -17,6 +17,7 @@ import AppAdminTable from '../components/AppAdminTable';
 import CreateStudent from '../components/CreateStudent';
 import CreateAdmin from '../components/CreateAdmin';
 import CreateAppAdmin from '../components/CreateAppAdmin';
+import CasinoMark from '../components/CasinoMark';
 import Loader from '../components/Loader';
 import PokerChipMark from '../components/PokerChipMark';
 import SalonBackdrop from '../components/SalonBackdrop';
@@ -209,7 +210,7 @@ function Dashboard() {
       />
 
       {/* Unified Sticky Top Bar (64px) */}
-      <header className="sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)] bg-[#08130F]/72 backdrop-blur-md">
+      <header className="glass-chrome sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)]">
         <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
           {/* Left: Brand */}
           <div className="flex min-w-0 items-baseline gap-2.5 truncate">
@@ -382,9 +383,10 @@ function Dashboard() {
                 onPointerMove={updateReveal}
                 className="glass-panel overflow-hidden rounded-none p-5"
               >
-                <PokerChipMark
-                  variant="emerald"
-                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[18deg] opacity-[0.26]"
+                <CasinoMark
+                  variant="spade"
+                  tone="gold"
+                  className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[14deg] opacity-[0.14]"
                 />
                 <div className="relative z-[1]">
                   <p className="text-[13px] font-medium text-[#8FA399]">
@@ -415,9 +417,10 @@ function Dashboard() {
                 onPointerMove={updateReveal}
                 className="glass-panel overflow-hidden rounded-none p-5"
               >
-                <PokerChipMark
-                  variant="burgundy"
-                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-22deg] opacity-[0.22]"
+                <CasinoMark
+                  variant="heart"
+                  tone="burgundy"
+                  className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[-16deg] opacity-[0.22]"
                 />
                 <div className="relative z-[1]">
                   <p className="text-[13px] font-medium text-[#8FA399]">
@@ -552,9 +555,10 @@ function Dashboard() {
                     onPointerMove={updateReveal}
                     className="glass-panel overflow-hidden rounded-none p-5"
                   >
-                    <PokerChipMark
-                      variant="gold"
-                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-12deg] opacity-[0.14]"
+                    <CasinoMark
+                      variant="card"
+                      tone="ivory"
+                      className="pointer-events-none absolute -right-2 -bottom-4 h-20 w-20 opacity-[0.14]"
                     />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
@@ -588,9 +592,10 @@ function Dashboard() {
                     onPointerMove={updateReveal}
                     className="glass-panel overflow-hidden rounded-none p-5"
                   >
-                    <PokerChipMark
-                      variant="burgundy"
-                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-20deg] opacity-[0.22]"
+                    <CasinoMark
+                      variant="diamond"
+                      tone="burgundy"
+                      className="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rotate-[12deg] opacity-[0.24]"
                     />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
@@ -610,8 +615,13 @@ function Dashboard() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel rounded-none p-5"
+                    className="glass-panel overflow-hidden rounded-none p-5"
                   >
+                    <CasinoMark
+                      variant="spade"
+                      tone="sage"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[12deg] opacity-[0.12]"
+                    />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
                         Tickets Scanned
@@ -624,8 +634,13 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel rounded-none p-5"
+                    className="glass-panel overflow-hidden rounded-none p-5"
                   >
+                    <CasinoMark
+                      variant="club"
+                      tone="gold"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-10deg] opacity-[0.11]"
+                    />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
                         Yet To Enter
@@ -638,8 +653,12 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel rounded-none p-5"
+                    className="glass-panel overflow-hidden rounded-none p-5"
                   >
+                    <PokerChipMark
+                      variant="gold"
+                      className="pointer-events-none absolute -right-3 -bottom-4 h-16 w-16 rotate-[18deg] opacity-[0.11]"
+                    />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
                         Entry Rate
@@ -660,8 +679,13 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel rounded-none p-5"
+                    className="glass-panel overflow-hidden rounded-none p-5"
                   >
+                    <CasinoMark
+                      variant="heart"
+                      tone="burgundy"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-14deg] opacity-[0.16]"
+                    />
                     <div className="relative z-[1]">
                       <p className="text-[13px] font-medium text-[#8FA399]">
                         Active Scanners
@@ -692,7 +716,7 @@ function Dashboard() {
       </main>
 
       {/* Footer with Student Council logo */}
-      <footer className="relative z-10 border-t border-[rgba(214,186,124,0.12)] bg-[#08130F]/65 backdrop-blur-md">
+      <footer className="glass-chrome relative z-10 border-t border-[rgba(214,186,124,0.12)]">
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <img

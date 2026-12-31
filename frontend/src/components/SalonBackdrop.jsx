@@ -53,6 +53,7 @@ function SalonBackdrop() {
   return (
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      style={{ contain: 'strict', transform: 'translateZ(0)' }}
       aria-hidden="true"
     >
       {/* Subtle overhead pendant table lamp pool */}
