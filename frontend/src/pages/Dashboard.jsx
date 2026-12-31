@@ -213,12 +213,9 @@ function Dashboard() {
       <header className="glass-chrome sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)]">
         <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
           {/* Left: Brand */}
-          <div className="flex min-w-0 items-baseline gap-2.5 truncate">
+          <div className="flex min-w-0 items-baseline truncate">
             <span className="font-serif text-[21px] leading-none font-semibold tracking-[-0.01em] text-[#F3EFE6]">
               Renaissance <span className="text-[#C9A96E] italic">&rsquo;27</span>
-            </span>
-            <span className="hidden text-[12.5px] font-normal text-[#5E746A] xl:inline">
-              SDC Ticketing
             </span>
           </div>
 
@@ -717,7 +714,7 @@ function Dashboard() {
 
       {/* Footer with Student Council logo */}
       <footer className="glass-chrome relative z-10 border-t border-[rgba(214,186,124,0.12)]">
-        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <img
               src="/logo-f.png"
@@ -728,9 +725,6 @@ function Dashboard() {
               The house always delivers.
             </span>
           </div>
-          <span className="hidden text-[12px] text-[#5E746A] sm:inline">
-            SDC &middot; Renaissance &rsquo;27
-          </span>
         </div>
       </footer>
 
