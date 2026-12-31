@@ -1,20 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-felt: #0f5132;
-  --color-felt-deep: #0b3c25;
-  --color-felt-bright: #16653f;
-  --color-ink: #0b0d0c;
-  --color-ivory: #fff8e7;
-  --color-ivory-soft: #f5ebd1;
-  --color-gold: #ffc93c;
-  --color-gold-hover: #ffd666;
-  --color-crimson: #e63946;
-  --color-crimson-deep: #c1121f;
-  --color-emerald-pop: #22c55e;
-  --color-slate-ink: #37413c;
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* Quiet Luxury Dark-Emerald Surface System */
+  --color-canvas: #08130f;
+  --color-surface: #0f1f19;
+  --color-elevated: #152922;
+  --color-border-hairline: rgba(214, 186, 124, 0.12);
+  --color-border-focus: rgba(214, 186, 124, 0.24);
+  --color-ivory: #f3efe6;
+  --color-ivory-hover: #e5dec9;
+  --color-sage: #8fa399;
+  --color-meta: #5e746a;
+  --color-gold-accent: #c9a96e;
+
+  /* Preserved Login Salon Palette */
+  --color-emerald-deep: #102d23;
+  --color-forest: #183b2d;
+  --color-burgundy: #6d2929;
+  --color-gold: #d1ad62;
+  --color-gold-brass: #8a6c2e;
+  --color-ink: #191a17;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-login-sans: "Jost", "Futura", "Century Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 @layer base {
@@ -22,21 +34,30 @@
   body,
   #root {
     min-height: 100%;
-    color: #0b0d0c;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 15px;
+    background-color: #08130f;
+    color: #f3efe6;
+    font-family: var(--font-sans);
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.025em;
+  body {
+    font-size: 14px;
+  }
+
+  .font-display,
+  .font-serif {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .font-login-sans {
+    font-family: var(--font-login-sans);
   }
 
   .font-mono {
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
 
@@ -45,272 +66,329 @@
   }
 }
 
-/* Emerald baize casino felt with crisp geometric diamond lattice */
-.casino-felt-bg {
-  background-color: #0f5132;
-  background-image:
-    radial-gradient(circle at 20% 10%, rgba(255, 201, 60, 0.14) 0%, transparent 40%),
-    radial-gradient(circle at 85% 90%, rgba(230, 57, 70, 0.14) 0%, transparent 42%),
-    linear-gradient(135deg, rgba(11, 13, 12, 0.22) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(11, 13, 12, 0.22) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(11, 13, 12, 0.14) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(11, 13, 12, 0.14) 25%, #0f5132 25%);
-  background-position: 0 0, 0 0, 22px 0, 22px 0, 0 0, 0 0;
-  background-size: auto, auto, 44px 44px, 44px 44px, 44px 44px, 44px 44px;
-}
-
-/* Neobrutalist hard offset card shadows */
-.neo-card {
-  border: 3px solid #0b0d0c;
-  box-shadow: 6px 6px 0 #0b0d0c;
-}
-
-.neo-card-sm {
-  border: 2.5px solid #0b0d0c;
-  box-shadow: 4px 4px 0 #0b0d0c;
-}
-
-/* Framed deep-baize mat layer behind dashboard elements */
-.casino-table-layer {
-  position: relative;
-  background-color: #0b3c25;
-  background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 201, 60, 0.08) 0%, transparent 55%),
-    radial-gradient(circle at 50% 100%, rgba(11, 13, 12, 0.25) 0%, transparent 60%);
-  border: 3px solid #0b0d0c;
-  box-shadow: 8px 8px 0 #0b0d0c;
-}
-
-.casino-table-layer::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border: 1.5px dashed rgba(255, 201, 60, 0.26);
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-/* Tactile pressable button */
-.neo-btn {
-  border: 2.5px solid #0b0d0c;
-  box-shadow: 4px 4px 0 #0b0d0c;
-  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
-  cursor: pointer;
-}
-
-.neo-btn:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #0b0d0c;
-}
-
-.neo-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #0b0d0c;
-}
-
-.neo-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.neo-btn-sm {
-  border: 2px solid #0b0d0c;
-  box-shadow: 2.5px 2.5px 0 #0b0d0c;
-  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
-  cursor: pointer;
-}
-
-.neo-btn-sm:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 3.5px 3.5px 0 #0b0d0c;
-}
-
-.neo-btn-sm:active:not(:disabled) {
-  transform: translate(1.5px, 1.5px);
-  box-shadow: 1px 1px 0 #0b0d0c;
-}
-
-.neo-btn-sm:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* Liftable KPI playing-card tile */
-.neo-tile {
-  border: 3px solid #0b0d0c;
-  box-shadow: 5px 5px 0 #0b0d0c;
-  transition: transform 140ms ease, box-shadow 140ms ease;
-}
-
-.neo-tile:hover {
-  transform: translate(-2px, -3px) rotate(-0.4deg);
-  box-shadow: 8px 8px 0 #0b0d0c;
-}
-
-/* Neobrutalist input / select focus lift */
-.neo-input {
-  border: 2.5px solid #0b0d0c;
-  background-color: #ffffff;
-  color: #0b0d0c;
-  box-shadow: 2px 2px 0 #0b0d0c;
-  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
-}
-
-.neo-input:focus {
-  outline: none;
-  background-color: #fffdf5;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 #0b0d0c;
-}
-
-/* Bold top casino racing stripe */
-.casino-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #e63946,
-    #e63946 14px,
-    #ffc93c 14px,
-    #ffc93c 28px,
-    #0b0d0c 28px,
-    #0b0d0c 34px
+/* Dashboard obsidian-emerald canvas: one restrained top ambient glow, zero tiled patterns */
+.obsidian-canvas {
+  background-color: #08130f;
+  background-image: radial-gradient(
+    ellipse 75% 42% at 50% 0%,
+    rgba(24, 58, 44, 0.35) 0%,
+    rgba(8, 19, 15, 0) 70%
   );
+  background-repeat: no-repeat;
 }
 
-/* Animated striped ticket progress meter */
-@keyframes casino-stripes {
-  from {
-    background-position: 0 0;
+@layer components {
+  /* Quiet-luxury primary ivory button */
+  .ql-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: #f3efe6;
+    color: #08130f;
+    border-radius: 0.5rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 140ms ease, transform 120ms ease;
+    cursor: pointer;
   }
-  to {
-    background-position: 36px 0;
+
+  .ql-btn-primary:hover:not(:disabled) {
+    background-color: #e5dec9;
+  }
+
+  .ql-btn-primary:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .ql-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Quiet-luxury secondary translucent button */
+  .ql-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #f3efe6;
+    border: 1px solid rgba(243, 239, 230, 0.16);
+    border-radius: 0.5rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ql-btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(243, 239, 230, 0.28);
+  }
+
+  .ql-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Quiet-luxury elevated dark inputs & selects */
+  .ql-input {
+    width: 100%;
+    background-color: #152922;
+    color: #f3efe6;
+    border: 1px solid rgba(214, 186, 124, 0.12);
+    border-radius: 0.5rem;
+    font-size: 13.5px;
+    transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .ql-input::placeholder {
+    color: #5e746a;
+  }
+
+  .ql-input:hover:not(:disabled) {
+    border-color: rgba(214, 186, 124, 0.24);
+  }
+
+  .ql-input:focus {
+    outline: none;
+    border-color: rgba(201, 169, 110, 0.55);
+    box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.15);
+  }
+
+  .ql-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ql-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238FA399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    padding-right: 2rem;
+  }
+
+  .ql-select option {
+    background-color: #0f1f19;
+    color: #f3efe6;
   }
 }
 
-.progress-stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #22c55e,
-    #22c55e 9px,
-    #16a34a 9px,
-    #16a34a 18px
-  );
-  background-size: 36px 36px;
-}
-
-.progress-stripes-active {
-  animation: casino-stripes 0.9s linear infinite;
-}
-
-/* Chunky custom casino checkbox */
-.casino-checkbox {
+/* Quiet-luxury square checkbox */
+.ql-checkbox {
   appearance: none;
   -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 2px;
-  border: 2.5px solid #0b0d0c;
-  background-color: #fff8e7;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid rgba(214, 186, 124, 0.28);
+  background-color: transparent;
   cursor: pointer;
   display: inline-grid;
   place-content: center;
   vertical-align: middle;
-  box-shadow: 2px 2px 0 #0b0d0c;
-  transition: transform 90ms ease, background-color 90ms ease, box-shadow 90ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease;
 }
 
-.casino-checkbox:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 #0b0d0c;
-  background-color: #ffe8a3;
+.ql-checkbox:hover {
+  border-color: rgba(201, 169, 110, 0.65);
 }
 
-.casino-checkbox:checked {
-  background-color: #ffc93c;
-  transform: translate(0, 0);
+.ql-checkbox:checked,
+.ql-checkbox:indeterminate {
+  background-color: #c9a96e;
+  border-color: #c9a96e;
 }
 
-.casino-checkbox:checked::before {
+.ql-checkbox:checked::before {
   content: "";
-  width: 11px;
-  height: 6px;
-  border-left: 3px solid #0b0d0c;
-  border-bottom: 3px solid #0b0d0c;
-  transform: rotate(-45deg) translate(1px, -1px);
+  width: 8px;
+  height: 4.5px;
+  border-left: 1.75px solid #08130f;
+  border-bottom: 1.75px solid #08130f;
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
 }
 
-.casino-checkbox:indeterminate {
-  background-color: #ffc93c;
-}
-
-.casino-checkbox:indeterminate::before {
+.ql-checkbox:indeterminate::before {
   content: "";
-  width: 10px;
-  height: 3px;
-  background-color: #0b0d0c;
+  width: 7px;
+  height: 1.75px;
+  background-color: #08130f;
 }
 
-/* Poker chip emblem */
-.poker-chip {
+/* =========================================================
+   Preserved Login Page Salon Utilities (keep Login intact)
+   ========================================================= */
+.deco-salon-bg {
+  background-color: #102d23;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(24, 59, 45, 0.92) 0%, rgba(16, 45, 35, 0.96) 65%, #0c221b 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='60' viewBox='0 0 96 60'%3E%3Cg fill='none' stroke='%23D1AD62' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M0 60 A48 48 0 0 1 96 60'/%3E%3Cpath d='M10 60 A38 38 0 0 1 86 60'/%3E%3Cpath d='M20 60 A28 28 0 0 1 76 60'/%3E%3Cpath d='M30 60 A18 18 0 0 1 66 60'/%3E%3Cline x1='48' y1='12' x2='48' y2='60'/%3E%3Cpath d='M-48 30 A48 48 0 0 1 48 30'/%3E%3Cpath d='M48 30 A48 48 0 0 1 144 30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 96px 60px;
+}
+
+.deco-fan-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'%3E%3Cg fill='none' stroke='%23D1AD62' stroke-opacity='0.075' stroke-width='0.85'%3E%3Cpath d='M0 64 A48 48 0 0 1 96 64'/%3E%3Cpath d='M12 64 A36 36 0 0 1 84 64'/%3E%3Cpath d='M24 64 A24 24 0 0 1 72 64'/%3E%3Cline x1='48' y1='16' x2='48' y2='64'/%3E%3Cpath d='M-48 32 A48 48 0 0 1 48 32'/%3E%3Cpath d='M48 32 A48 48 0 0 1 144 32'/%3E%3Cpath d='M-36 32 A36 36 0 0 1 36 32'/%3E%3Cpath d='M60 32 A36 36 0 0 1 132 32'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 64px;
+}
+
+.deco-corners {
   position: relative;
-  border: 3px solid #0b0d0c;
-  border-radius: 9999px;
-  box-shadow: 3px 3px 0 #0b0d0c;
-  transition: transform 300ms ease;
 }
 
-.poker-chip:hover {
-  transform: rotate(90deg);
+.deco-corners::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(#8a6c2e, #8a6c2e) top left / 14px 1px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) top left / 1px 14px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) top right / 14px 1px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) top right / 1px 14px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) bottom left / 14px 1px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) bottom left / 1px 14px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) bottom right / 14px 1px no-repeat,
+    linear-gradient(#8a6c2e, #8a6c2e) bottom right / 1px 14px no-repeat;
+  opacity: 0.62;
 }
 
-/* Toast entrance */
-@keyframes toast-pop {
-  0% {
+.deco-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.deco-rule::before,
+.deco-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: rgba(209, 173, 98, 0.35);
+}
+
+.deco-rule-ink::before,
+.deco-rule-ink::after {
+  background-color: rgba(25, 26, 23, 0.16);
+}
+
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background-color: #102d23;
+  color: #f3ebd9;
+  border: 1px solid #102d23;
+  border-radius: 2px;
+  font-family: var(--font-login-sans);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  box-shadow: inset 0 0 0 3px #102d23, inset 0 0 0 4px rgba(209, 173, 98, 0.42);
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+  cursor: pointer;
+}
+
+.btn-emerald:hover:not(:disabled) {
+  background-color: #183b2d;
+  box-shadow: inset 0 0 0 3px #183b2d, inset 0 0 0 4px rgba(209, 173, 98, 0.72);
+}
+
+.btn-emerald:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-emerald:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.ivory-input {
+  width: 100%;
+  background-color: #f8f2e4;
+  color: #191a17;
+  border: 1px solid rgba(25, 26, 23, 0.24);
+  border-radius: 2px;
+  font-family: var(--font-login-sans);
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.ivory-input::placeholder {
+  color: #706b5f;
+}
+
+.ivory-input:hover:not(:disabled) {
+  border-color: rgba(25, 26, 23, 0.44);
+}
+
+.ivory-input:focus {
+  outline: none;
+  background-color: #fdfaf2;
+  border-color: #102d23;
+  box-shadow: 0 0 0 2px rgba(209, 173, 98, 0.45);
+}
+
+.ivory-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@keyframes toast-enter {
+  from {
     opacity: 0;
-    transform: translateY(16px) scale(0.96);
+    transform: translateY(8px);
   }
-  100% {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-enter {
+  animation: toast-enter 180ms ease-out forwards;
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-.animate-toast-pop {
-  animation: toast-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.animate-modal-enter {
+  animation: modal-enter 160ms ease-out forwards;
 }
 
-/* Subtle floating suits on Login page */
-@keyframes suit-drift {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--suit-rot, 0deg));
-  }
-  50% {
-    transform: translateY(-10px) rotate(calc(var(--suit-rot, 0deg) + 6deg));
-  }
-}
-
-.suit-float {
-  animation: suit-drift 6s ease-in-out infinite;
-}
-
-/* Visible keyboard focus across interactive elements */
 :focus-visible {
-  outline: 3px solid #ffc93c;
+  outline: 2px solid #c9a96e;
   outline-offset: 2px;
 }
 
+.ivory-surface :focus-visible {
+  outline-color: #8a6c2e;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .progress-stripes-active,
-  .suit-float,
-  .animate-toast-pop {
+  .animate-toast-enter,
+  .animate-modal-enter {
     animation: none !important;
   }
-  .neo-btn,
-  .neo-btn-sm,
-  .neo-tile,
-  .neo-input,
-  .poker-chip,
-  .casino-checkbox {
+  .ql-btn-primary,
+  .ql-btn-secondary,
+  .ql-input,
+  .ql-checkbox,
+  .btn-emerald,
+  .ivory-input {
     transition: none !important;
   }
 }

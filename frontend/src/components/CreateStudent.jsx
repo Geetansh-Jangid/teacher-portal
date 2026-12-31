@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FiAlertCircle, FiX } from 'react-icons/fi';
 import apiClient from '../api/client';
 import Loader from './Loader';
@@ -13,6 +13,14 @@ function CreateStudent({ onClose, onStudentCreated }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && !loading) onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [loading, onClose]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -49,147 +57,180 @@ function CreateStudent({ onClose, onStudentCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D0C]/75 p-4 backdrop-blur-[2px]">
-      <div className="w-full max-w-lg overflow-hidden rounded-[4px] border-[3px] border-[#0B0D0C] bg-[#FFF8E7] shadow-[8px_8px_0_#0B0D0C]">
-        <div className="casino-stripe h-2.5 w-full border-b-[3px] border-[#0B0D0C]" />
-        <div className="p-6 sm:p-8">
-          <div className="mb-6 flex items-start justify-between border-b-[2.5px] border-[#0B0D0C] pb-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/75 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-student-title"
+        className="animate-modal-enter w-full max-w-[460px] overflow-hidden rounded-xl border border-[rgba(214,186,124,0.16)] bg-[#0F1F19] shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-[rgba(214,186,124,0.08)] px-6 py-5">
+          <div>
+            <h2
+              id="create-student-title"
+              className="font-serif text-[24px] leading-tight font-semibold text-[#F3EFE6]"
+            >
+              Add Student
+            </h2>
+            <p className="mt-1 text-[13px] text-[#8FA399]">
+              Register a student record for event ticketing.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={loading}
+            aria-label="Close"
+            className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
+          >
+            <FiX className="h-4 w-4" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
+          <div>
+            <label
+              htmlFor="student-name"
+              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+            >
+              Name
+            </label>
+            <input
+              id="student-name"
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              required
+              disabled={loading}
+              placeholder="Student full name"
+              className="ql-input h-10 px-3.5"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="student-phone"
+              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+            >
+              Phone Number
+            </label>
+            <input
+              id="student-phone"
+              type="text"
+              name="studentId"
+              value={formData.studentId}
+              onChange={handleChange}
+              required
+              disabled={loading}
+              placeholder="10-digit phone number"
+              className="ql-input h-10 px-3.5 tabular-nums"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="student-email"
+              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+            >
+              Email
+            </label>
+            <input
+              id="student-email"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              disabled={loading}
+              placeholder="student@college.edu"
+              className="ql-input h-10 px-3.5"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <h2 className="text-2xl font-extrabold text-[#0B0D0C]">Add Student</h2>
-              <p className="mt-1 text-sm font-medium text-[#37413C]">
-                Register a student record for event ticketing.
-              </p>
+              <label
+                htmlFor="student-branch"
+                className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              >
+                Branch
+              </label>
+              <select
+                id="student-branch"
+                name="branch"
+                value={formData.branch}
+                onChange={handleChange}
+                required
+                disabled={loading}
+                className="ql-input ql-select h-10 pl-3.5"
+              >
+                <option value="">Select branch</option>
+                <option value="CSE">CSE</option>
+                <option value="CSAI">CSAI</option>
+                <option value="AIDS">AIDS</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="EE">EE</option>
+                <option value="ME">ME</option>
+                <option value="CE">CE</option>
+              </select>
             </div>
+
+            <div>
+              <label
+                htmlFor="student-year"
+                className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              >
+                Year
+              </label>
+              <select
+                id="student-year"
+                name="Year"
+                value={formData.Year}
+                onChange={handleChange}
+                required
+                disabled={loading}
+                className="ql-input ql-select h-10 pl-3.5"
+              >
+                <option value="">Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+          </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
+            >
+              <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <div className="flex justify-end gap-2.5 border-t border-[rgba(214,186,124,0.08)] pt-4">
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close"
-              className="neo-btn-sm flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#F5EBD1] text-[#0B0D0C] hover:bg-[#FFC93C]"
+              disabled={loading}
+              className="ql-btn-secondary h-9.5 px-4"
             >
-              <FiX className="h-4 w-4 stroke-[2.5]" />
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={loading}
+              className="ql-btn-primary h-9.5 px-4"
+            >
+              {loading && <Loader size={13} color="#08130F" />}
+              <span>{loading ? 'Adding...' : 'Add Student'}</span>
             </button>
           </div>
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
-                Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                placeholder="Student full name"
-                className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium placeholder:text-[#6B726E]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
-                Phone Number
-              </label>
-              <input
-                type="text"
-                name="studentId"
-                value={formData.studentId}
-                onChange={handleChange}
-                required
-                placeholder="10-digit phone number"
-                className="neo-input h-12 w-full rounded-[2px] px-4 font-mono text-[15px] font-medium tabular-nums placeholder:text-[#6B726E]"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
-                Email
-              </label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                placeholder="student@college.edu"
-                className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium placeholder:text-[#6B726E]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
-                  Branch
-                </label>
-                <select
-                  name="branch"
-                  value={formData.branch}
-                  onChange={handleChange}
-                  required
-                  className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium"
-                >
-                  <option value="">Select branch</option>
-                  <option value="CSE">CSE</option>
-                  <option value="CSAI">CSAI</option>
-                  <option value="AIDS">AIDS</option>
-                  <option value="IT">IT</option>
-                  <option value="ECE">ECE</option>
-                  <option value="EE">EE</option>
-                  <option value="ME">ME</option>
-                  <option value="CE">CE</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
-                  Year
-                </label>
-                <select
-                  name="Year"
-                  value={formData.Year}
-                  onChange={handleChange}
-                  required
-                  className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium"
-                >
-                  <option value="">Select year</option>
-                  <option value="1">1st Year</option>
-                  <option value="2">2nd Year</option>
-                  <option value="3">3rd Year</option>
-                  <option value="4">4th Year</option>
-                </select>
-              </div>
-            </div>
-
-            {error && (
-              <div
-                role="alert"
-                className="flex items-start gap-2.5 rounded-[2px] border-[2.5px] border-[#0B0D0C] bg-[#E63946] px-4 py-3 text-sm font-bold text-[#FFF8E7] shadow-[3px_3px_0_#0B0D0C]"
-              >
-                <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
-                <span>{error}</span>
-              </div>
-            )}
-
-            <div className="flex justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={onClose}
-                disabled={loading}
-                className="neo-btn h-11 rounded-[2px] bg-[#F5EBD1] px-5 text-sm font-bold text-[#0B0D0C] uppercase hover:bg-[#FFF8E7]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                disabled={loading}
-                className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-6 text-sm font-extrabold text-[#0B0D0C] uppercase hover:bg-[#FFD666]"
-              >
-                {loading && <Loader size={14} color="#0B0D0C" />}
-                {loading ? 'Adding...' : 'Add Student'}
-              </button>
-            </div>
-          </form>
-        </div>
+        </form>
       </div>
     </div>
   );

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
-  FiCheck,
   FiMail,
   FiPlus,
   FiSearch,
@@ -29,33 +28,35 @@ function TicketBadge({ student }) {
 
   if (state === 'processing') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFC93C] px-2.5 py-1 font-mono text-xs font-bold text-[#0B0D0C] shadow-[2px_2px_0_#0B0D0C]">
-        <Loader size={11} color="#0B0D0C" />
-        SENDING
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(201,169,110,0.14)] px-2.5 py-0.5 text-[12px] font-medium text-[#C9A96E]">
+        <Loader size={10} color="#C9A96E" />
+        <span>Sending</span>
       </span>
     );
   }
 
   if (state === 'sent') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[2px] border-2 border-[#0B0D0C] bg-[#4ADE80] px-2.5 py-1 font-mono text-xs font-bold text-[#0B0D0C] shadow-[2px_2px_0_#0B0D0C]">
-        <FiCheck className="h-3.5 w-3.5 stroke-[3]" />
-        SENT
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7]" aria-hidden="true" />
+        <span>Sent</span>
       </span>
     );
   }
 
   if (state === 'failed') {
     return (
-      <span className="inline-flex items-center rounded-[2px] border-2 border-[#0B0D0C] bg-[#E63946] px-2.5 py-1 font-mono text-xs font-bold text-[#FFF8E7] shadow-[2px_2px_0_#0B0D0C]">
-        FAILED
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" aria-hidden="true" />
+        <span>Failed</span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center rounded-[2px] border-2 border-[#0B0D0C] bg-[#F5EBD1] px-2.5 py-1 font-mono text-xs font-bold text-[#0B0D0C] shadow-[2px_2px_0_#0B0D0C]">
-      PENDING
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(229,181,103,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#E5B567]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#E5B567]" aria-hidden="true" />
+      <span>Pending</span>
     </span>
   );
 }
@@ -282,7 +283,10 @@ function StudentTable({
         await sendTicketForStudent(student);
       }
       setSelectedIds(new Set());
-      notify(`Queued tickets for ${targets.length} student${targets.length === 1 ? '' : 's'}.`, 'success');
+      notify(
+        `Queued tickets for ${targets.length} student${targets.length === 1 ? '' : 's'}.`,
+        'success'
+      );
     } catch (error) {
       console.error('Bulk ticket error:', error.response?.data || error.message);
       notify(error.response?.data?.msg || 'Some tickets failed to queue', 'error');
@@ -306,145 +310,53 @@ function StudentTable({
   };
 
   const statusPills = [
-    { id: 'all', label: 'All', count: counts.total, activeBg: 'bg-[#0B0D0C] text-[#FFF8E7]' },
-    { id: 'sent', label: 'Sent', count: counts.sent, activeBg: 'bg-[#4ADE80] text-[#0B0D0C]' },
+    { id: 'all', label: 'All', count: counts.total },
+    { id: 'sent', label: 'Sent', count: counts.sent },
     {
       id: 'pending',
       label: 'Pending',
       count: students.filter((s) => getTicketState(s) === 'pending').length,
-      activeBg: 'bg-[#FFC93C] text-[#0B0D0C]',
     },
-    { id: 'failed', label: 'Failed', count: counts.failed, activeBg: 'bg-[#E63946] text-[#FFF8E7]' },
+    { id: 'failed', label: 'Failed', count: counts.failed },
   ];
 
   if (loading) {
     return (
-      <div className="neo-card flex items-center justify-center rounded-[2px] bg-[#FFF8E7] py-20">
-        <Loader size={28} color="#0B0D0C" />
+      <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] py-20 text-[13.5px] text-[#8FA399]">
+        <Loader size={18} color="#C9A96E" />
+        <span>Loading students...</span>
       </div>
     );
   }
 
   return (
-    <section className="neo-card overflow-hidden rounded-[2px] bg-[#FFF8E7]">
-      {/* Filter Bar */}
-      <div className="space-y-4 border-b-[3px] border-[#0B0D0C] bg-[#F5EBD1] px-5 py-4">
-        <div className="flex flex-col gap-3.5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="w-full flex-1 lg:max-w-md">
-            <label
-              htmlFor="student-search"
-              className="mb-1.5 block text-xs font-bold tracking-[0.06em] text-[#0B0D0C] uppercase"
-            >
-              Search Roster
-            </label>
-            <div className="relative">
-              <FiSearch className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#0B0D0C]" />
-              <input
-                id="student-search"
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Name, email, phone, branch, year"
-                className="neo-input h-11 w-full rounded-[2px] pr-4 pl-10 text-[15px] font-medium placeholder-[#37413C]/65"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-end gap-3">
-            <div>
-              <label
-                htmlFor="filter-branch"
-                className="mb-1.5 block text-xs font-bold tracking-[0.06em] text-[#0B0D0C] uppercase"
-              >
-                Branch
-              </label>
-              <select
-                id="filter-branch"
-                value={branchFilter}
-                onChange={(e) => setBranchFilter(e.target.value)}
-                className="neo-input h-11 min-w-[130px] rounded-[2px] px-3.5 text-[15px] font-medium"
-              >
-                <option value="all">All</option>
-                {branchOptions.map((branch) => (
-                  <option key={branch} value={branch}>
-                    {branch}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-year"
-                className="mb-1.5 block text-xs font-bold tracking-[0.06em] text-[#0B0D0C] uppercase"
-              >
-                Year
-              </label>
-              <select
-                id="filter-year"
-                value={yearFilter}
-                onChange={(e) => setYearFilter(e.target.value)}
-                className="neo-input h-11 min-w-[130px] rounded-[2px] px-3.5 text-[15px] font-medium"
-              >
-                <option value="all">All</option>
-                {yearOptions.map((year) => (
-                  <option key={year} value={String(year)}>
-                    Year {year}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="filter-status"
-                className="mb-1.5 block text-xs font-bold tracking-[0.06em] text-[#0B0D0C] uppercase"
-              >
-                Ticket Status
-              </label>
-              <select
-                id="filter-status"
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="neo-input h-11 min-w-[140px] rounded-[2px] px-3.5 text-[15px] font-medium"
-              >
-                <option value="all">All</option>
-                <option value="sent">Sent</option>
-                <option value="pending">Pending</option>
-                <option value="failed">Failed</option>
-              </select>
-            </div>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="neo-btn-sm inline-flex h-11 items-center gap-1.5 rounded-[2px] bg-[#E63946] px-4 text-sm font-bold text-[#FFF8E7] hover:bg-[#C1121F]"
-              >
-                <FiX className="h-4 w-4" />
-                Reset
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Interactive Status Quick-Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 pt-0.5">
+    <section className="overflow-hidden rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19]">
+      {/* Unified Filter & Search Toolbar */}
+      <div className="flex flex-col gap-2 border-b border-[rgba(214,186,124,0.08)] px-4 py-2.5 lg:flex-row lg:items-center lg:justify-between">
+        {/* Inline Segmented Status Filter Pills */}
+        <div
+          role="group"
+          aria-label="Filter by ticket status"
+          className="flex shrink-0 flex-nowrap items-center gap-0.5 overflow-x-auto rounded-lg bg-white/[0.03] p-0.5"
+        >
           {statusPills.map((pill) => {
             const active = statusFilter === pill.id;
             return (
               <button
                 key={pill.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setStatusFilter(pill.id)}
-                className={`neo-btn-sm inline-flex h-9 items-center gap-2 rounded-[2px] px-3 text-xs font-bold uppercase ${
-                  active ? pill.activeBg : 'bg-[#FFF8E7] text-[#0B0D0C] hover:bg-[#FFE8A3]'
+                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap transition-colors ${
+                  active
+                    ? 'bg-[#152922] text-[#F3EFE6] shadow-[0_1px_2px_rgba(0,0,0,0.3)]'
+                    : 'text-[#8FA399] hover:text-[#F3EFE6]'
                 }`}
               >
                 <span>{pill.label}</span>
                 <span
-                  className={`rounded-[2px] border border-[#0B0D0C]/40 px-1.5 py-0.5 font-mono text-[11px] tabular-nums leading-none ${
-                    active ? 'bg-black/15' : 'bg-[#F5EBD1]'
+                  className={`text-[11.5px] tabular-nums ${
+                    active ? 'text-[#C9A96E]' : 'text-[#5E746A]'
                   }`}
                 >
                   {pill.count}
@@ -453,23 +365,77 @@ function StudentTable({
             );
           })}
         </div>
+
+        {/* Search + Branch & Year Selects */}
+        <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+          <div className="relative min-w-[180px] flex-1 lg:w-[220px] lg:flex-initial">
+            <FiSearch className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#5E746A]" />
+            <input
+              id="student-search"
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Search students"
+              placeholder="Search name, email, phone..."
+              className="ql-input h-8 pr-2.5 pl-8 text-[13px]"
+            />
+          </div>
+
+          <select
+            id="filter-branch"
+            aria-label="Filter by branch"
+            value={branchFilter}
+            onChange={(e) => setBranchFilter(e.target.value)}
+            className="ql-input ql-select h-8 w-auto min-w-[112px] pl-2.5 text-[13px]"
+          >
+            <option value="all">All branches</option>
+            {branchOptions.map((branch) => (
+              <option key={branch} value={branch}>
+                {branch}
+              </option>
+            ))}
+          </select>
+
+          <select
+            id="filter-year"
+            aria-label="Filter by year"
+            value={yearFilter}
+            onChange={(e) => setYearFilter(e.target.value)}
+            className="ql-input ql-select h-8 w-auto min-w-[98px] pl-2.5 text-[13px]"
+          >
+            <option value="all">All years</option>
+            {yearOptions.map((year) => (
+              <option key={year} value={String(year)}>
+                Year {year}
+              </option>
+            ))}
+          </select>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2 text-[12.5px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6]"
+            >
+              <FiX className="h-3.5 w-3.5" />
+              <span>Reset</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Contextual Bulk Action Bar */}
       {validSelectedIds.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-[#0B0D0C] bg-[#FFC93C] px-5 py-3.5">
-          <p className="text-[15px] font-bold text-[#0B0D0C]">
-            <span className="rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFF8E7] px-2 py-0.5 font-mono font-bold tabular-nums">
-              {validSelectedIds.size}
-            </span>{' '}
-            selected — Send Tickets
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(214,186,124,0.14)] bg-[#152922] px-4 py-2.5">
+          <p className="text-[13px] font-medium text-[#F3EFE6] tabular-nums">
+            <span className="text-[#C9A96E]">{validSelectedIds.size}</span> selected
           </p>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSelectedIds(new Set())}
               disabled={bulkSending}
-              className="neo-btn-sm h-10 rounded-[2px] bg-[#FFF8E7] px-4 text-sm font-bold text-[#0B0D0C] hover:bg-[#F5EBD1]"
+              className="ql-btn-secondary h-8 px-3 text-[12.5px]"
             >
               Clear
             </button>
@@ -477,21 +443,25 @@ function StudentTable({
               type="button"
               onClick={handleBulkSendTickets}
               disabled={bulkSending}
-              className="neo-btn-sm inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#0B0D0C] px-5 text-sm font-bold text-[#FFC93C] hover:bg-[#1E2421]"
+              className="ql-btn-primary h-8 px-3.5 text-[12.5px]"
             >
-              {bulkSending ? <Loader size={14} color="#FFC93C" /> : <FiMail className="h-4 w-4" />}
-              {bulkSending ? 'Sending...' : `Send Tickets (${validSelectedIds.size})`}
+              {bulkSending ? (
+                <Loader size={12} color="#08130F" />
+              ) : (
+                <FiMail className="h-3.5 w-3.5" />
+              )}
+              <span>{bulkSending ? 'Sending...' : 'Issue Selected Passes'}</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Table */}
+      {/* Dark, Breathable Data Table */}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[860px] border-collapse text-left text-[15px]">
+        <table className="w-full min-w-[820px] border-collapse text-left">
           <thead>
-            <tr className="border-b-[3px] border-[#0B0D0C] bg-[#141816] text-[13px] font-bold tracking-[0.06em] text-[#FFF8E7] uppercase">
-              <th className="w-14 px-5 py-4 text-center">
+            <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#7A9085]">
+              <th className="w-11 px-4 py-3 text-center">
                 <input
                   type="checkbox"
                   aria-label="Select all visible students"
@@ -500,55 +470,54 @@ function StudentTable({
                     if (el) el.indeterminate = someVisibleSelected;
                   }}
                   onChange={toggleSelectAll}
-                  className="casino-checkbox"
+                  className="ql-checkbox"
                 />
               </th>
-              <th className="px-4 py-4">Name</th>
-              <th className="px-4 py-4">Email</th>
-              <th className="px-4 py-4">Phone Number</th>
-              <th className="px-4 py-4">Branch</th>
-              <th className="px-4 py-4">Year</th>
-              <th className="px-4 py-4 text-center">Ticket</th>
-              <th className="px-5 py-4 text-right">Action</th>
+              <th className="px-4 py-3 font-medium">Name</th>
+              <th className="px-4 py-3 font-medium">Email</th>
+              <th className="px-4 py-3 font-medium">Phone</th>
+              <th className="px-4 py-3 font-medium">Branch</th>
+              <th className="px-4 py-3 font-medium">Year</th>
+              <th className="px-4 py-3 font-medium">Ticket</th>
+              <th className="px-4 py-3 text-right font-medium">Actions</th>
             </tr>
           </thead>
 
-          <tbody className="divide-y-2 divide-[#0B0D0C]/15">
+          <tbody className="divide-y divide-[rgba(214,186,124,0.07)]">
             {filteredStudents.length === 0 ? (
               <tr>
-                <td colSpan="8" className="px-6 py-20 text-center">
-                  <div className="mx-auto flex max-w-md flex-col items-center">
-                    <div className="neo-card-sm mb-4 flex h-16 w-16 items-center justify-center rounded-[2px] bg-[#FFC93C] text-3xl font-bold text-[#0B0D0C]">
-                      ♠
-                    </div>
-                    <h3 className="text-xl font-bold text-[#0B0D0C]">
-                      {students.length === 0 ? 'No students on the table yet' : 'No matching students'}
-                    </h3>
-                    <p className="mt-1.5 text-[15px] text-[#37413C]">
+                <td colSpan="8" className="px-6 py-16 text-center">
+                  <div className="mx-auto flex max-w-sm flex-col items-center">
+                    <h3 className="text-[16px] font-semibold text-[#F3EFE6]">
                       {students.length === 0
-                        ? 'Upload an Excel spreadsheet or add a student to start issuing tickets.'
-                        : 'Clear your active filters or try a different search term.'}
+                        ? 'No students yet'
+                        : 'No matching students'}
+                    </h3>
+                    <p className="mt-1 text-[13.5px] text-[#8FA399]">
+                      {students.length === 0
+                        ? 'Upload an Excel file or add a student to begin issuing passes.'
+                        : 'Clear your filters or try a different search term.'}
                     </p>
-                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
                       {onUploadExcel && (
                         <button
                           type="button"
                           onClick={onUploadExcel}
                           disabled={uploadingExcel}
-                          className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFF8E7] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#F5EBD1]"
+                          className="ql-btn-secondary h-9 px-3.5 text-[13px]"
                         >
-                          <FiUpload className="h-4 w-4" />
-                          Upload Excel
+                          <FiUpload className="h-3.5 w-3.5 text-[#8FA399]" />
+                          <span>Upload Excel</span>
                         </button>
                       )}
                       {onAddStudent && (
                         <button
                           type="button"
                           onClick={onAddStudent}
-                          className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#FFD666]"
+                          className="ql-btn-primary h-9 px-3.5 text-[13px]"
                         >
-                          <FiPlus className="h-4 w-4 stroke-[3]" />
-                          Add Student
+                          <FiPlus className="h-3.5 w-3.5" />
+                          <span>Add Student</span>
                         </button>
                       )}
                     </div>
@@ -565,44 +534,55 @@ function StudentTable({
                   <tr
                     key={student._id}
                     className={`transition-colors ${
-                      isSelected ? 'bg-[#FFE8A3]' : 'hover:bg-[#FFF0C2]'
+                      isSelected
+                        ? 'bg-[#152922] shadow-[inset_2px_0_0_#C9A96E]'
+                        : 'hover:bg-[#152922]/80'
                     }`}
                   >
-                    <td className="px-5 py-4 text-center">
+                    <td className="px-4 py-4 text-center">
                       <input
                         type="checkbox"
                         aria-label={`Select ${student.name}`}
                         checked={isSelected}
                         onChange={() => toggleRow(student._id)}
-                        className="casino-checkbox"
+                        className="ql-checkbox"
                       />
                     </td>
-                    <td className="px-4 py-4 font-bold text-[#0B0D0C]">
+                    <td className="px-4 py-4 text-[14.5px] font-medium text-[#F3EFE6]">
                       {student.name}
                     </td>
-                    <td className="px-4 py-4 text-[#37413C]">{student.email}</td>
-                    <td className="px-4 py-4 font-mono text-sm font-medium tabular-nums text-[#0B0D0C]">
+                    <td className="px-4 py-4 text-[13.5px] text-[#8FA399]">
+                      {student.email}
+                    </td>
+                    <td className="px-4 py-4 text-[13.5px] text-[#8FA399] tabular-nums">
                       {student.studentId}
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-block rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFFFFF] px-2 py-0.5 font-mono text-xs font-bold text-[#0B0D0C]">
+                      <span className="inline-block rounded-md bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB]">
                         {student.branch}
                       </span>
                     </td>
-                    <td className="px-4 py-4 font-mono text-sm font-bold tabular-nums text-[#0B0D0C]">
-                      {student.Year}
+                    <td className="px-4 py-4">
+                      <span className="inline-block rounded-md bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB] tabular-nums">
+                        {student.Year}
+                      </span>
                     </td>
-                    <td className="px-4 py-4 text-center">
+                    <td className="px-4 py-4">
                       <TicketBadge student={student} />
                     </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-end gap-2">
+                    <td className="px-4 py-4">
+                      <div className="flex items-center justify-end gap-1">
                         <button
                           type="button"
                           onClick={() => handleSingleTicket(student)}
                           disabled={isProcessing}
                           title={state === 'sent' ? 'Resend / toggle ticket' : 'Send ticket'}
-                          className="neo-btn-sm inline-flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#FFC93C] text-[#0B0D0C] hover:bg-[#FFD666]"
+                          aria-label={
+                            state === 'sent'
+                              ? `Resend or toggle ticket for ${student.name}`
+                              : `Send ticket to ${student.name}`
+                          }
+                          className="cursor-pointer rounded-lg p-2 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <FiMail className="h-4 w-4" />
                         </button>
@@ -610,7 +590,8 @@ function StudentTable({
                           type="button"
                           onClick={() => handleDelete(student._id)}
                           title="Delete student"
-                          className="neo-btn-sm inline-flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#FFF8E7] text-[#0B0D0C] hover:bg-[#E63946] hover:text-[#FFF8E7]"
+                          aria-label={`Delete ${student.name}`}
+                          className="cursor-pointer rounded-lg p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
                         >
                           <FiTrash2 className="h-4 w-4" />
                         </button>
@@ -625,13 +606,8 @@ function StudentTable({
       </div>
 
       {filteredStudents.length > 0 && (
-        <div className="flex items-center justify-between border-t-[3px] border-[#0B0D0C] bg-[#F5EBD1] px-5 py-3 font-mono text-xs font-bold tabular-nums text-[#0B0D0C]">
-          <span>
-            SHOWING {filteredStudents.length} OF {students.length} STUDENTS
-          </span>
-          <span aria-hidden="true" className="tracking-widest">
-            ♠ <span className="text-[#E63946]">♥</span> ♦ ♣
-          </span>
+        <div className="border-t border-[rgba(214,186,124,0.08)] px-4 py-3 text-[12.5px] text-[#5E746A] tabular-nums">
+          Showing {filteredStudents.length} of {students.length} students
         </div>
       )}
     </section>

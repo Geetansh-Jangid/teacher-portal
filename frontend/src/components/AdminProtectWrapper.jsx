@@ -32,10 +32,15 @@ export default function AdminProtectWrapper({ children }) {
 
   if (isLoading) {
     return (
-      <div className="casino-felt-bg flex min-h-screen items-center justify-center p-4">
-        <div className="neo-card flex items-center gap-3 rounded-[4px] bg-[#FFF8E7] px-6 py-4 text-[15px] font-bold text-[#0B0D0C]">
-          <Loader size={18} color="#0B0D0C" />
-          <span>Dealing your table...</span>
+      <div className="obsidian-canvas flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-[#F3EFE6]">
+        <img
+          src="/logo-f.png"
+          alt="Student Council"
+          className="h-16 w-auto object-contain opacity-95"
+        />
+        <div className="flex items-center gap-2.5 text-[13px] text-[#8FA399]">
+          <Loader size={15} color="#C9A96E" />
+          <span>Loading portal...</span>
         </div>
       </div>
     );

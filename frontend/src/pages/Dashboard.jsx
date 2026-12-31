@@ -1,16 +1,12 @@
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FiBarChart2,
-  FiCheckCircle,
   FiAlertTriangle,
+  FiCheckCircle,
   FiLogOut,
   FiPlus,
   FiRefreshCw,
-  FiShield,
-  FiSmartphone,
   FiUpload,
-  FiUsers,
   FiX,
 } from 'react-icons/fi';
 import apiClient from '../api/client';
@@ -154,7 +150,7 @@ function Dashboard() {
   const handleStudentCreated = () => {
     setShowCreateStudent(false);
     setStudentRefreshKey((prev) => prev + 1);
-    showToast('Student added to the roster.', 'success');
+    showToast('Student added.', 'success');
   };
 
   const handleAdminCreated = () => {
@@ -185,12 +181,12 @@ function Dashboard() {
 
   const tabs = isSuperAdmin
     ? [
-        { id: 'students', label: 'Students', icon: FiUsers, suit: '♠' },
-        { id: 'admins', label: 'Admins', icon: FiShield, suit: '♦' },
-        { id: 'appAdmins', label: 'App Admins', icon: FiSmartphone, suit: '♣' },
-        { id: 'stats', label: 'Stats / Overview', icon: FiBarChart2, suit: '♥' },
+        { id: 'students', label: 'Students' },
+        { id: 'admins', label: 'Admins' },
+        { id: 'appAdmins', label: 'App Admins' },
+        { id: 'stats', label: 'Stats' },
       ]
-    : [{ id: 'students', label: 'Students', icon: FiUsers, suit: '♠' }];
+    : [];
 
   const sentPct =
     studentStats.total > 0
@@ -198,33 +194,7 @@ function Dashboard() {
       : 0;
 
   return (
-    <div className="casino-felt-bg relative min-h-screen overflow-x-clip text-[#0B0D0C]">
-      {/* Flanking decorative suit marks beside dashboard on wide screens */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none fixed top-44 left-5 hidden -rotate-12 select-none text-6xl font-black text-[#0B0D0C]/25 2xl:block"
-      >
-        ♠
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none fixed bottom-24 left-6 hidden rotate-12 select-none text-6xl font-black text-[#FFC93C]/25 2xl:block"
-      >
-        ♦
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none fixed top-52 right-5 hidden rotate-12 select-none text-6xl font-black text-[#E63946]/30 2xl:block"
-      >
-        ♥
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none fixed right-6 bottom-20 hidden -rotate-12 select-none text-6xl font-black text-[#0B0D0C]/25 2xl:block"
-      >
-        ♣
-      </span>
-
+    <div className="obsidian-canvas flex min-h-screen flex-col text-[#F3EFE6]">
       <input
         ref={fileInputRef}
         type="file"
@@ -233,223 +203,208 @@ function Dashboard() {
         className="hidden"
       />
 
-      {/* Top Racing Stripe */}
-      <div className="casino-stripe h-2 w-full border-b-2 border-[#0B0D0C]" />
-
-      {/* Header */}
-      <header className="border-b-[3px] border-[#0B0D0C] bg-[#FFF8E7]">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <div className="flex items-center gap-3.5">
-            <div
-              className="poker-chip flex h-11 w-11 shrink-0 items-center justify-center bg-[#E63946] text-[#FFF8E7]"
-              aria-hidden="true"
-            >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-dashed border-[#FFC93C] text-base leading-none font-bold">
-                ♠
-              </span>
-            </div>
-            <div>
-              <h1 className="text-xl font-bold tracking-[-0.03em] text-[#0B0D0C] sm:text-2xl">
-                SDC Ticketing Portal
-              </h1>
-            </div>
+      {/* Unified Sticky Top Bar (64px) */}
+      <header className="sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)] bg-[#08130F]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
+          {/* Left: Brand */}
+          <div className="flex min-w-0 items-baseline gap-2.5 truncate">
+            <span className="font-serif text-[21px] leading-none font-semibold tracking-[-0.01em] text-[#F3EFE6]">
+              Renaissance <span className="text-[#C9A96E] italic">&rsquo;27</span>
+            </span>
+            <span className="hidden text-[12.5px] font-normal text-[#5E746A] xl:inline">
+              SDC Ticketing
+            </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden items-center gap-2.5 sm:flex">
-              {showSeparateName ? (
-                <>
-                  <span className="text-[15px] font-bold text-[#0B0D0C]">
-                    {rawName}
-                  </span>
-                  <span className="rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFC93C] px-2.5 py-1 font-mono text-xs font-bold text-[#0B0D0C] uppercase shadow-[2px_2px_0_#0B0D0C]">
-                    {roleLabel}
-                  </span>
-                </>
-              ) : (
-                <span className="rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFC93C] px-3 py-1 font-mono text-xs font-bold text-[#0B0D0C] uppercase shadow-[2px_2px_0_#0B0D0C]">
-                  {roleLabel}
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="neo-btn inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#FFF8E7] px-4 text-sm font-bold text-[#0B0D0C] hover:bg-[#E63946] hover:text-[#FFF8E7]"
+          {/* Center: Navigation (Super Admin only, desktop) */}
+          {isSuperAdmin && (
+            <nav
+              aria-label="Portal sections"
+              className="hidden h-full items-center gap-7 md:flex"
             >
-              <FiLogOut className="h-4 w-4" />
-              <span>Logout</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Navigation Tabs (Super Admin only) */}
-        {isSuperAdmin && (
-          <nav className="border-t-[3px] border-[#0B0D0C] bg-[#0B3C25]">
-            <div className="mx-auto flex w-full max-w-[1400px] items-center gap-2.5 overflow-x-auto px-5 py-3 sm:px-8">
               {tabs.map((tab) => {
-                const Icon = tab.icon;
                 const active = activeSection === tab.id;
-                const suitColor =
-                  tab.suit === '♦' || tab.suit === '♥'
-                    ? active
-                      ? 'text-[#E63946]'
-                      : 'text-[#FFC93C]'
-                    : active
-                      ? 'text-[#0B0D0C]'
-                      : 'text-[#4ADE80]';
                 return (
                   <button
                     key={tab.id}
                     type="button"
+                    aria-current={active ? 'page' : undefined}
                     onClick={() => {
                       if (tab.id === 'stats' && !stats) setStatsLoading(true);
                       setActiveSection(tab.id);
                     }}
-                    className={`neo-btn inline-flex h-11 shrink-0 items-center gap-2 rounded-[2px] px-4 text-[15px] font-bold ${
+                    className={`relative flex h-full cursor-pointer items-center text-[14px] font-medium transition-colors ${
                       active
-                        ? 'bg-[#FFC93C] text-[#0B0D0C]'
-                        : 'bg-[#FFF8E7] text-[#0B0D0C] hover:bg-[#FFE8A3]'
+                        ? 'text-[#F3EFE6]'
+                        : 'text-[#8FA399] hover:text-[#F3EFE6]'
                     }`}
                   >
-                    <span className={`text-sm leading-none ${suitColor}`} aria-hidden="true">
-                      {tab.suit}
-                    </span>
-                    <Icon className="h-4 w-4" />
                     {tab.label}
+                    {active && (
+                      <span
+                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}
-            </div>
+            </nav>
+          )}
+
+          {/* Right: Identity & Logout */}
+          <div className="flex shrink-0 items-center gap-3">
+            {showSeparateName && (
+              <span className="hidden text-[13px] text-[#8FA399] lg:inline">
+                {rawName}
+              </span>
+            )}
+            <span className="hidden rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
+              {roleLabel}
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6] disabled:opacity-50"
+            >
+              <FiLogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Strip (Super Admin only) */}
+        {isSuperAdmin && (
+          <nav
+            aria-label="Portal sections"
+            className="flex items-center gap-5 overflow-x-auto border-t border-[rgba(214,186,124,0.08)] px-5 md:hidden"
+          >
+            {tabs.map((tab) => {
+              const active = activeSection === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => {
+                    if (tab.id === 'stats' && !stats) setStatsLoading(true);
+                    setActiveSection(tab.id);
+                  }}
+                  className={`relative shrink-0 cursor-pointer py-2.5 text-[13.5px] font-medium transition-colors ${
+                    active
+                      ? 'text-[#F3EFE6]'
+                      : 'text-[#8FA399] hover:text-[#F3EFE6]'
+                  }`}
+                >
+                  {tab.label}
+                  {active && (
+                    <span
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </nav>
         )}
       </header>
 
-      {/* Main */}
-      <main className="relative z-10 mx-auto w-full max-w-[1400px] px-4 py-6 sm:px-8 sm:py-8">
-        <div className="casino-table-layer rounded-[6px] p-5 sm:p-8">
-          {/* STUDENTS */}
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-[1320px] flex-1 px-5 py-8 sm:px-8">
+        {/* STUDENTS */}
         {activeSection === 'students' && (
           <div className="space-y-6">
-            {/* Section Header + Actions */}
+            {/* Compact Page Header */}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#FFF8E7] drop-shadow-[2px_2px_0_#0B0D0C] sm:text-4xl">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
                   Students
-                </h2>
-                <p className="mt-1 text-[15px] font-medium text-[#FFF8E7]/90">
-                  Check rows to deal and dispatch event tickets individually or in bulk.
+                </h1>
+                <p className="mt-1 text-[14px] text-[#8FA399]">
+                  Select students to issue or resend passes individually or in bulk.
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleExcelButtonClick}
                   disabled={uploadingExcel}
-                  className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFF8E7] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#F5EBD1]"
+                  className="ql-btn-secondary h-9.5 px-4"
                 >
-                  {uploadingExcel ? <Loader size={15} /> : <FiUpload className="h-4 w-4" />}
-                  {uploadingExcel ? 'Uploading...' : 'Upload Excel'}
+                  {uploadingExcel ? (
+                    <Loader size={14} color="#F3EFE6" />
+                  ) : (
+                    <FiUpload className="h-3.5 w-3.5 text-[#8FA399]" />
+                  )}
+                  <span>{uploadingExcel ? 'Uploading...' : 'Upload Excel'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setShowCreateStudent(true)}
-                  className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#FFD666]"
+                  className="ql-btn-primary h-9.5 px-4"
                 >
-                  <FiPlus className="h-4 w-4 stroke-[3]" />
-                  Add Student
+                  <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                  <span>Add Student</span>
                 </button>
               </div>
             </div>
 
-            {/* Playing-Card KPI Deck */}
+            {/* Quiet High-Density KPI Strip */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="neo-tile relative overflow-hidden rounded-[2px] bg-[#FFC93C] px-6 py-5 text-[#0B0D0C]">
-                <span
-                  className="pointer-events-none absolute top-3 right-4 font-serif text-3xl leading-none font-bold text-[#0B0D0C]/20"
-                  aria-hidden="true"
-                >
-                  ♠
-                </span>
-                <p className="text-xs font-bold tracking-[0.08em] text-[#0B0D0C]/80 uppercase">
+              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                <p className="text-[13px] font-medium text-[#8FA399]">
                   Total Students
                 </p>
-                <p className="mt-1.5 font-mono text-4xl font-bold tabular-nums text-[#0B0D0C]">
+                <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                   {studentStats.total.toLocaleString()}
                 </p>
               </div>
 
-              <div className="neo-tile relative overflow-hidden rounded-[2px] bg-[#4ADE80] px-6 py-5 text-[#0B0D0C]">
-                <span
-                  className="pointer-events-none absolute top-3 right-4 font-serif text-3xl leading-none font-bold text-[#0B0D0C]/20"
-                  aria-hidden="true"
-                >
-                  ♣
-                </span>
-                <p className="text-xs font-bold tracking-[0.08em] text-[#0B0D0C]/80 uppercase">
+              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                <p className="text-[13px] font-medium text-[#8FA399]">
                   Tickets Sent
                 </p>
-                <p className="mt-1.5 font-mono text-4xl font-bold tabular-nums text-[#0B0D0C]">
+                <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                   {studentStats.sent.toLocaleString()}
                 </p>
+                <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
+                  <div
+                    className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
+                    style={{ width: `${sentPct}%` }}
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#5E746A] tabular-nums">
+                  <span>{sentPct}% dispatched</span>
+                  {studentStats.processing > 0 && (
+                    <span className="inline-flex items-center gap-1.5 text-[#C9A96E]">
+                      <Loader size={10} color="#C9A96E" />
+                      <span>{studentStats.processing} sending</span>
+                    </span>
+                  )}
+                </div>
               </div>
 
-              <div className="neo-tile relative overflow-hidden rounded-[2px] bg-[#FFF8E7] px-6 py-5 text-[#0B0D0C]">
-                <span
-                  className="pointer-events-none absolute top-3 right-4 font-serif text-3xl leading-none font-bold text-[#E63946]/35"
-                  aria-hidden="true"
-                >
-                  ♥
-                </span>
-                <p className="text-xs font-bold tracking-[0.08em] text-[#37413C] uppercase">
+              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                <p className="text-[13px] font-medium text-[#8FA399]">
                   Pending Tickets
                 </p>
-                <div className="mt-1.5 flex items-baseline gap-3">
-                  <p className="font-mono text-4xl font-bold tabular-nums text-[#E63946]">
+                <div className="mt-2 flex items-baseline gap-3">
+                  <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                     {studentStats.pending.toLocaleString()}
                   </p>
                   {studentStats.failed > 0 && (
-                    <span className="rounded-[2px] border-2 border-[#0B0D0C] bg-[#E63946] px-2 py-0.5 font-mono text-[11px] font-bold text-[#FFF8E7]">
-                      {studentStats.failed} FAILED
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" aria-hidden="true" />
+                      <span>{studentStats.failed} failed</span>
                     </span>
                   )}
                 </div>
               </div>
             </div>
-
-            {/* Live Ticket Dispatch Progress Bar */}
-            {studentStats.total > 0 && (
-              <div className="neo-card-sm rounded-[2px] bg-[#FFF8E7] px-5 py-3.5">
-                <div className="mb-2 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold tracking-[0.08em] text-[#0B0D0C] uppercase">
-                      Dispatch Progress
-                    </span>
-                    {studentStats.processing > 0 && (
-                      <span className="inline-flex items-center gap-1.5 rounded-[2px] border-2 border-[#0B0D0C] bg-[#FFC93C] px-2 py-0.5 font-mono text-[11px] font-bold text-[#0B0D0C]">
-                        <Loader size={10} />
-                        {studentStats.processing} SENDING
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-mono text-sm font-bold tabular-nums text-[#0B0D0C]">
-                    {sentPct}% ({studentStats.sent}/{studentStats.total})
-                  </span>
-                </div>
-                <div className="h-4 w-full overflow-hidden rounded-[2px] border-2 border-[#0B0D0C] bg-[#141816]">
-                  <div
-                    className={`progress-stripes h-full border-r-2 border-[#0B0D0C] transition-[width] duration-300 ${
-                      studentStats.processing > 0 ? 'progress-stripes-active' : ''
-                    }`}
-                    style={{ width: `${sentPct}%` }}
-                  />
-                </div>
-              </div>
-            )}
 
             <StudentTable
               refreshKey={studentRefreshKey}
@@ -467,10 +422,10 @@ function Dashboard() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#FFF8E7] drop-shadow-[2px_2px_0_#0B0D0C] sm:text-4xl">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
                   Admins
-                </h2>
-                <p className="mt-1 text-[15px] font-medium text-[#FFF8E7]/90">
+                </h1>
+                <p className="mt-1 text-[14px] text-[#8FA399]">
                   Teacher, HOD, and super admin portal accounts.
                 </p>
               </div>
@@ -478,10 +433,10 @@ function Dashboard() {
               <button
                 type="button"
                 onClick={() => setShowCreateAdmin(true)}
-                className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#FFD666]"
+                className="ql-btn-primary h-9.5 px-4"
               >
-                <FiPlus className="h-4 w-4 stroke-[3]" />
-                Create Admin
+                <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                <span>Create Admin</span>
               </button>
             </div>
 
@@ -494,21 +449,21 @@ function Dashboard() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#FFF8E7] drop-shadow-[2px_2px_0_#0B0D0C] sm:text-4xl">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
                   App Admins
-                </h2>
-                <p className="mt-1 text-[15px] font-medium text-[#FFF8E7]/90">
-                  Mobile QR scanner app accounts.
+                </h1>
+                <p className="mt-1 text-[14px] text-[#8FA399]">
+                  Mobile QR scanner accounts for gate check-in.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setShowCreateAppAdmin(true)}
-                className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#FFD666]"
+                className="ql-btn-primary h-9.5 px-4"
               >
-                <FiPlus className="h-4 w-4 stroke-[3]" />
-                Create App Admin
+                <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                <span>Create App Admin</span>
               </button>
             </div>
 
@@ -516,16 +471,16 @@ function Dashboard() {
           </div>
         )}
 
-        {/* STATS / OVERVIEW (Super Admin only) */}
+        {/* STATS (Super Admin only) */}
         {activeSection === 'stats' && isSuperAdmin && (
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#FFF8E7] drop-shadow-[2px_2px_0_#0B0D0C] sm:text-4xl">
-                  Stats / Overview
-                </h2>
-                <p className="mt-1 text-[15px] font-medium text-[#FFF8E7]/90">
-                  Live ticketing and gate check-in counts.
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
+                  Stats
+                </h1>
+                <p className="mt-1 text-[14px] text-[#8FA399]">
+                  Live ticketing dispatch and gate check-in counts.
                 </p>
               </div>
 
@@ -533,104 +488,117 @@ function Dashboard() {
                 type="button"
                 onClick={fetchOverviewStats}
                 disabled={statsLoading}
-                className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFF8E7] px-5 text-[15px] font-bold text-[#0B0D0C] hover:bg-[#FFC93C]"
+                className="ql-btn-secondary h-9.5 px-4"
               >
-                <FiRefreshCw className={`h-4 w-4 ${statsLoading ? 'animate-spin' : ''}`} />
-                Refresh
+                <FiRefreshCw
+                  className={`h-3.5 w-3.5 text-[#8FA399] ${statsLoading ? 'animate-spin' : ''}`}
+                />
+                <span>Refresh</span>
               </button>
             </div>
 
             {statsLoading ? (
-              <div className="neo-card flex justify-center rounded-[2px] bg-[#FFF8E7] py-20">
-                <Loader size={26} color="#0B0D0C" />
+              <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] py-20 text-[13.5px] text-[#8FA399]">
+                <Loader size={18} color="#C9A96E" />
+                <span>Loading statistics...</span>
               </div>
             ) : statsError ? (
-              <div className="neo-card rounded-[2px] bg-[#E63946] px-6 py-4 text-[15px] font-bold text-[#FFF8E7]">
-                {statsError}
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
+              >
+                <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{statsError}</span>
               </div>
             ) : stats ? (
-              <div className="space-y-5">
+              <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="neo-tile relative rounded-[2px] bg-[#FFC93C] px-6 py-5">
-                    <span className="pointer-events-none absolute top-3 right-4 font-serif text-3xl font-bold text-[#0B0D0C]/20" aria-hidden="true">♠</span>
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#0B0D0C]/80 uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Total Students
                     </p>
-                    <p className="mt-2 font-mono text-4xl font-bold tabular-nums text-[#0B0D0C]">
+                    <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                       {stats.totalStudents?.toLocaleString() ?? '0'}
                     </p>
                   </div>
 
-                  <div className="neo-tile relative rounded-[2px] bg-[#4ADE80] px-6 py-5">
-                    <span className="pointer-events-none absolute top-3 right-4 font-serif text-3xl font-bold text-[#0B0D0C]/20" aria-hidden="true">♣</span>
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#0B0D0C]/80 uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Passes Sent
                     </p>
-                    <p className="mt-2 font-mono text-4xl font-bold tabular-nums text-[#0B0D0C]">
+                    <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#6EE7B7] tabular-nums">
                       {stats.passesSent?.toLocaleString() ?? '0'}
                     </p>
                   </div>
 
-                  <div className="neo-tile relative rounded-[2px] bg-[#E63946] px-6 py-5 text-[#FFF8E7]">
-                    <span className="pointer-events-none absolute top-3 right-4 font-serif text-3xl font-bold text-[#FFF8E7]/25" aria-hidden="true">♥</span>
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#FFF8E7]/90 uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Unpaid / Pending
                     </p>
-                    <p className="mt-2 font-mono text-4xl font-bold tabular-nums text-[#FFF8E7]">
+                    <p
+                      className={`mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums ${
+                        (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#F3EFE6]'
+                      }`}
+                    >
                       {stats.unpaid?.toLocaleString() ?? '0'}
                     </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="neo-tile rounded-[2px] bg-[#FFF8E7] px-6 py-5">
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#37413C] uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Tickets Scanned
                     </p>
-                    <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#0B0D0C]">
+                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                       {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
                     </p>
                   </div>
 
-                  <div className="neo-tile rounded-[2px] bg-[#FFF8E7] px-6 py-5">
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#37413C] uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Yet To Enter
                     </p>
-                    <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#0B0D0C]">
+                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                       {stats.yetToEnter?.toLocaleString() ?? '0'}
                     </p>
                   </div>
 
-                  <div className="neo-tile rounded-[2px] bg-[#FFF8E7] px-6 py-5">
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#37413C] uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Entry Rate
                     </p>
-                    <p className="mt-2 font-mono text-3xl font-bold tabular-nums text-[#0B0D0C]">
+                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                       {stats.entryRate ?? 0}%
                     </p>
-                    <div className="mt-3 h-3 w-full overflow-hidden rounded-[2px] border-2 border-[#0B0D0C] bg-[#141816]">
+                    <div className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
                       <div
-                        className="progress-stripes h-full"
-                        style={{ width: `${Math.min(100, Number(stats.entryRate) || 0)}%` }}
+                        className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
+                        style={{
+                          width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
+                        }}
                       />
                     </div>
                   </div>
 
-                  <div className="neo-tile rounded-[2px] bg-[#FFF8E7] px-6 py-5">
-                    <p className="text-xs font-bold tracking-[0.08em] text-[#37413C] uppercase">
+                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
+                    <p className="text-[13px] font-medium text-[#8FA399]">
                       Active Scanners
                     </p>
                     <div className="mt-2 flex items-center gap-2.5">
                       <span
-                        className={`h-3.5 w-3.5 rounded-full border-2 border-[#0B0D0C] ${
+                        className={`h-2 w-2 rounded-full ${
                           (stats.activeScanners ?? 0) > 0
-                            ? 'bg-[#22C55E]'
-                            : 'bg-[#E63946]'
+                            ? 'bg-[#6EE7B7]'
+                            : 'bg-[#F87171]'
                         }`}
                         aria-hidden="true"
                       />
-                      <p className="font-mono text-3xl font-bold tabular-nums text-[#0B0D0C]">
-                        {stats.activeScanners ?? 0}/{stats.totalScanners ?? 0}
+                      <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        {stats.activeScanners ?? 0}
+                        <span className="text-[#5E746A]">
+                          /{stats.totalScanners ?? 0}
+                        </span>
                       </p>
                     </div>
                   </div>
@@ -639,33 +607,53 @@ function Dashboard() {
             ) : null}
           </div>
         )}
-        </div>
       </main>
 
-      {/* Neobrutalist Toast */}
+      {/* Footer with Student Council logo */}
+      <footer className="border-t border-[rgba(214,186,124,0.12)] bg-[#08130F]/70">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-f.png"
+              alt="JECRC Student Council"
+              className="h-9 w-auto shrink-0 object-contain"
+            />
+            <span className="text-[13px] text-[#8FA399]">
+              The house always delivers.
+            </span>
+          </div>
+          <span className="hidden text-[12px] text-[#5E746A] sm:inline">
+            SDC &middot; Renaissance &rsquo;27
+          </span>
+        </div>
+      </footer>
+
+      {/* Quiet Toast Notification */}
       {toast && (
         <div
           key={toast.id}
           role="status"
-          className={`animate-toast-pop neo-card-sm fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-3 rounded-[2px] px-4 py-3 text-sm font-bold ${
+          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-2.5 rounded-xl border px-4 py-3 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
             toast.type === 'error'
-              ? 'bg-[#E63946] text-[#FFF8E7]'
+              ? 'border-[rgba(248,113,113,0.28)] bg-[#1A1313] text-[#F87171]'
               : toast.type === 'warn'
-                ? 'bg-[#FFC93C] text-[#0B0D0C]'
-                : 'bg-[#4ADE80] text-[#0B0D0C]'
+                ? 'border-[rgba(229,181,103,0.28)] bg-[#161B15] text-[#E5B567]'
+                : 'border-[rgba(110,231,183,0.24)] bg-[#0F1F19] text-[#F3EFE6]'
           }`}
         >
-          {toast.type === 'error' || toast.type === 'warn' ? (
-            <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          {toast.type === 'error' ? (
+            <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" />
+          ) : toast.type === 'warn' ? (
+            <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B567]" />
           ) : (
-            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0" />
+            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE7B7]" />
           )}
           <span className="flex-1 leading-snug">{toast.message}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="shrink-0 opacity-80 transition-opacity hover:opacity-100"
+            className="shrink-0 cursor-pointer text-[#8FA399] transition-colors hover:text-[#F3EFE6]"
           >
             <FiX className="h-4 w-4" />
           </button>
