@@ -18,6 +18,9 @@ import CreateStudent from '../components/CreateStudent';
 import CreateAdmin from '../components/CreateAdmin';
 import CreateAppAdmin from '../components/CreateAppAdmin';
 import Loader from '../components/Loader';
+import PokerChipMark from '../components/PokerChipMark';
+import SalonBackdrop from '../components/SalonBackdrop';
+import { updateReveal } from '../utils/revealPointer';
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -194,7 +197,9 @@ function Dashboard() {
       : 0;
 
   return (
-    <div className="obsidian-canvas flex min-h-screen flex-col text-[#F3EFE6]">
+    <div className="obsidian-canvas relative flex min-h-screen flex-col text-[#F3EFE6]">
+      <SalonBackdrop />
+
       <input
         ref={fileInputRef}
         type="file"
@@ -204,7 +209,7 @@ function Dashboard() {
       />
 
       {/* Unified Sticky Top Bar (64px) */}
-      <header className="sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)] bg-[#08130F]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)] bg-[#08130F]/72 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
           {/* Left: Brand */}
           <div className="flex min-w-0 items-baseline gap-2.5 truncate">
@@ -259,14 +264,14 @@ function Dashboard() {
                 {rawName}
               </span>
             )}
-            <span className="hidden rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
+            <span className="hidden rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
               {roleLabel}
             </span>
             <button
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[13px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6] disabled:opacity-50"
             >
               <FiLogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -312,7 +317,7 @@ function Dashboard() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-[1320px] flex-1 px-5 py-8 sm:px-8">
+      <main className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 px-5 py-8 sm:px-8">
         {/* STUDENTS */}
         {activeSection === 'students' && (
           <div className="space-y-6">
@@ -353,55 +358,82 @@ function Dashboard() {
               </div>
             </div>
 
-            {/* Quiet High-Density KPI Strip */}
+            {/* Quiet High-Density Glass KPI Strip */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                <p className="text-[13px] font-medium text-[#8FA399]">
-                  Total Students
-                </p>
-                <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                  {studentStats.total.toLocaleString()}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                <p className="text-[13px] font-medium text-[#8FA399]">
-                  Tickets Sent
-                </p>
-                <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                  {studentStats.sent.toLocaleString()}
-                </p>
-                <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
-                  <div
-                    className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
-                    style={{ width: `${sentPct}%` }}
-                  />
-                </div>
-                <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#5E746A] tabular-nums">
-                  <span>{sentPct}% dispatched</span>
-                  {studentStats.processing > 0 && (
-                    <span className="inline-flex items-center gap-1.5 text-[#C9A96E]">
-                      <Loader size={10} color="#C9A96E" />
-                      <span>{studentStats.processing} sending</span>
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                <p className="text-[13px] font-medium text-[#8FA399]">
-                  Pending Tickets
-                </p>
-                <div className="mt-2 flex items-baseline gap-3">
-                  <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                    {studentStats.pending.toLocaleString()}
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <PokerChipMark
+                  variant="gold"
+                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-14deg] opacity-[0.14]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#8FA399]">
+                    Total Students
                   </p>
-                  {studentStats.failed > 0 && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" aria-hidden="true" />
-                      <span>{studentStats.failed} failed</span>
-                    </span>
-                  )}
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                    {studentStats.total.toLocaleString()}
+                  </p>
+                </div>
+              </div>
+
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <PokerChipMark
+                  variant="emerald"
+                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[18deg] opacity-[0.26]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#8FA399]">
+                    Tickets Sent
+                  </p>
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                    {studentStats.sent.toLocaleString()}
+                  </p>
+                  <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                    <div
+                      className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                      style={{ width: `${sentPct}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#5E746A] tabular-nums">
+                    <span>{sentPct}% dispatched</span>
+                    {studentStats.processing > 0 && (
+                      <span className="inline-flex items-center gap-1.5 text-[#C9A96E]">
+                        <Loader size={10} color="#C9A96E" />
+                        <span>{studentStats.processing} sending</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <PokerChipMark
+                  variant="burgundy"
+                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-22deg] opacity-[0.22]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#8FA399]">
+                    Pending Tickets
+                  </p>
+                  <div className="mt-2 flex items-baseline gap-3">
+                    <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                      {studentStats.pending.toLocaleString()}
+                    </p>
+                    {studentStats.failed > 0 && (
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#F87171]" aria-hidden="true" />
+                        <span>{studentStats.failed} failed</span>
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -498,14 +530,17 @@ function Dashboard() {
             </div>
 
             {statsLoading ? (
-              <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] py-20 text-[13.5px] text-[#8FA399]">
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+              >
                 <Loader size={18} color="#C9A96E" />
                 <span>Loading statistics...</span>
               </div>
             ) : statsError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
+                className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
               >
                 <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{statsError}</span>
@@ -513,93 +548,140 @@ function Dashboard() {
             ) : stats ? (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Total Students
-                    </p>
-                    <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                      {stats.totalStudents?.toLocaleString() ?? '0'}
-                    </p>
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <PokerChipMark
+                      variant="gold"
+                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-12deg] opacity-[0.14]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Total Students
+                      </p>
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        {stats.totalStudents?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Passes Sent
-                    </p>
-                    <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#6EE7B7] tabular-nums">
-                      {stats.passesSent?.toLocaleString() ?? '0'}
-                    </p>
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <PokerChipMark
+                      variant="emerald"
+                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[16deg] opacity-[0.26]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Passes Sent
+                      </p>
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#6EE7B7] tabular-nums">
+                        {stats.passesSent?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Unpaid / Pending
-                    </p>
-                    <p
-                      className={`mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums ${
-                        (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#F3EFE6]'
-                      }`}
-                    >
-                      {stats.unpaid?.toLocaleString() ?? '0'}
-                    </p>
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <PokerChipMark
+                      variant="burgundy"
+                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-20deg] opacity-[0.22]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Unpaid / Pending
+                      </p>
+                      <p
+                        className={`mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums ${
+                          (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#F3EFE6]'
+                        }`}
+                      >
+                        {stats.unpaid?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Tickets Scanned
-                    </p>
-                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                      {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Yet To Enter
-                    </p>
-                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                      {stats.yetToEnter?.toLocaleString() ?? '0'}
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Entry Rate
-                    </p>
-                    <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                      {stats.entryRate ?? 0}%
-                    </p>
-                    <div className="mt-3 h-[3px] w-full overflow-hidden rounded-full bg-white/[0.06]">
-                      <div
-                        className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
-                        style={{
-                          width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
-                        }}
-                      />
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel rounded-none p-5"
+                  >
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Tickets Scanned
+                      </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
+                      </p>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] p-5">
-                    <p className="text-[13px] font-medium text-[#8FA399]">
-                      Active Scanners
-                    </p>
-                    <div className="mt-2 flex items-center gap-2.5">
-                      <span
-                        className={`h-2 w-2 rounded-full ${
-                          (stats.activeScanners ?? 0) > 0
-                            ? 'bg-[#6EE7B7]'
-                            : 'bg-[#F87171]'
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
-                        {stats.activeScanners ?? 0}
-                        <span className="text-[#5E746A]">
-                          /{stats.totalScanners ?? 0}
-                        </span>
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel rounded-none p-5"
+                  >
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Yet To Enter
                       </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        {stats.yetToEnter?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel rounded-none p-5"
+                  >
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Entry Rate
+                      </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        {stats.entryRate ?? 0}%
+                      </p>
+                      <div className="mt-3 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                        <div
+                          className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                          style={{
+                            width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel rounded-none p-5"
+                  >
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#8FA399]">
+                        Active Scanners
+                      </p>
+                      <div className="mt-2 flex items-center gap-2.5">
+                        <span
+                          className={`h-2 w-2 rounded-none ${
+                            (stats.activeScanners ?? 0) > 0
+                              ? 'bg-[#6EE7B7]'
+                              : 'bg-[#F87171]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                          {stats.activeScanners ?? 0}
+                          <span className="text-[#5E746A]">
+                            /{stats.totalScanners ?? 0}
+                          </span>
+                        </p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -610,7 +692,7 @@ function Dashboard() {
       </main>
 
       {/* Footer with Student Council logo */}
-      <footer className="border-t border-[rgba(214,186,124,0.12)] bg-[#08130F]/70">
+      <footer className="relative z-10 border-t border-[rgba(214,186,124,0.12)] bg-[#08130F]/65 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
             <img
@@ -633,7 +715,7 @@ function Dashboard() {
         <div
           key={toast.id}
           role="status"
-          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-2.5 rounded-xl border px-4 py-3 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
+          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-2.5 rounded-none border px-4 py-3 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
             toast.type === 'error'
               ? 'border-[rgba(248,113,113,0.28)] bg-[#1A1313] text-[#F87171]'
               : toast.type === 'warn'

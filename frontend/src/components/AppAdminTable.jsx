@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiTrash2 } from 'react-icons/fi';
 import apiClient from '../api/client';
+import { updateReveal } from '../utils/revealPointer';
 import Loader from './Loader';
 
 function AppAdminTable({ refreshKey = 0, onNotify }) {
@@ -43,7 +44,10 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center gap-2.5 rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19] py-20 text-[13.5px] text-[#8FA399]">
+      <div
+        onPointerMove={updateReveal}
+        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+      >
         <Loader size={18} color="#C9A96E" />
         <span>Loading app admins...</span>
       </div>
@@ -51,8 +55,11 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
   }
 
   return (
-    <section className="overflow-hidden rounded-xl border border-[rgba(214,186,124,0.12)] bg-[#0F1F19]">
-      <div className="overflow-x-auto">
+    <section
+      onPointerMove={updateReveal}
+      className="glass-panel overflow-hidden rounded-none"
+    >
+      <div className="relative z-[1] overflow-x-auto">
         <table className="w-full min-w-[680px] border-collapse text-left">
           <thead>
             <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#7A9085]">
@@ -90,13 +97,13 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
                   </td>
                   <td className="px-5 py-4">
                     {appAdmin.isLoggedIn ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#6EE7B7]" aria-hidden="true" />
                         <span>Active</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#8FA399]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#5E746A]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#8FA399]">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#5E746A]" aria-hidden="true" />
                         <span>Offline</span>
                       </span>
                     )}
@@ -112,7 +119,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
                       onClick={() => handleDelete(appAdmin._id)}
                       title="Delete app admin"
                       aria-label={`Delete ${appAdmin.name}`}
-                      className="cursor-pointer rounded-lg p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
+                      className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
                     >
                       <FiTrash2 className="h-4 w-4" />
                     </button>
@@ -125,7 +132,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
       </div>
 
       {appAdmins.length > 0 && (
-        <div className="border-t border-[rgba(214,186,124,0.08)] px-5 py-3 text-[12.5px] text-[#5E746A] tabular-nums">
+        <div className="relative z-[1] border-t border-[rgba(214,186,124,0.08)] px-5 py-3 text-[12.5px] text-[#5E746A] tabular-nums">
           {appAdmins.length} {appAdmins.length === 1 ? 'account' : 'accounts'}
         </div>
       )}

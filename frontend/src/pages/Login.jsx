@@ -3,7 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { FiAlertCircle, FiArrowRight } from 'react-icons/fi';
 import apiClient from '../api/client';
 import { adminDataContext } from '../context/AdminContext';
+import { updateReveal } from '../utils/revealPointer';
 import Loader from '../components/Loader';
+
+const RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 
 function SunburstArch() {
   return (
@@ -14,45 +17,99 @@ function SunburstArch() {
       aria-hidden="true"
       className="pointer-events-none absolute -top-12 left-1/2 hidden h-[540px] w-[500px] -translate-x-1/2 select-none lg:block"
     >
-      <path
-        d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
-        stroke="#D1AD62"
-        strokeOpacity="0.16"
-        strokeWidth="1"
-      />
-      <path
-        d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
-        stroke="#D1AD62"
-        strokeOpacity="0.1"
-        strokeWidth="0.9"
-      />
-      <g stroke="#D1AD62" strokeOpacity="0.09" strokeWidth="0.8">
-        <line x1="250" y1="146" x2="250" y2="26" />
-        <line x1="250" y1="146" x2="184" y2="42" />
-        <line x1="250" y1="146" x2="316" y2="42" />
-        <line x1="250" y1="146" x2="128" y2="76" />
-        <line x1="250" y1="146" x2="372" y2="76" />
-        <line x1="250" y1="146" x2="86" y2="124" />
-        <line x1="250" y1="146" x2="414" y2="124" />
-        <line x1="250" y1="146" x2="64" y2="182" />
-        <line x1="250" y1="146" x2="436" y2="182" />
+      {/* Slowly rotating radial Art Deco sunburst behind crest */}
+      <g className="sunburst-spin">
+        {RAYS.map((deg) => (
+          <line
+            key={deg}
+            x1="250"
+            y1="82"
+            x2="250"
+            y2="24"
+            stroke="#C9A96E"
+            strokeOpacity="0.14"
+            strokeWidth="0.9"
+            transform={`rotate(${deg} 250 146)`}
+          />
+        ))}
+        <circle
+          cx="250"
+          cy="146"
+          r="92"
+          stroke="#C9A96E"
+          strokeOpacity="0.09"
+          strokeWidth="0.75"
+          strokeDasharray="4 10"
+        />
       </g>
+
+      {/* Breathing concentric halo rings */}
       <circle
         cx="250"
         cy="146"
-        r="60"
+        r="62"
+        stroke="#C9A96E"
+        strokeWidth="1"
+        className="sunburst-halo"
+      />
+      <circle
+        cx="250"
+        cy="146"
+        r="116"
+        stroke="#C9A96E"
+        strokeWidth="0.8"
+        className="sunburst-halo"
+        style={{ animationDelay: '1.8s' }}
+      />
+
+      {/* Stepped cathedral arch frame with smooth draw-in motion */}
+      <path
+        pathLength="1"
+        d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
+        stroke="#D1AD62"
+        strokeOpacity="0.22"
+        strokeWidth="1"
+        className="arch-stroke-draw"
+      />
+      <path
+        pathLength="1"
+        d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
         stroke="#D1AD62"
         strokeOpacity="0.12"
         strokeWidth="0.9"
+        className="arch-stroke-draw-delay"
       />
+
+      {/* Subtle twinkling diamond glints on arch keystone & shoulders */}
+      <polygon
+        points="250,18 255,24 250,30 245,24"
+        fill="#D1AD62"
+        className="arch-glint"
+      />
+      <polygon
+        points="24,220 28,224 24,228 20,224"
+        fill="#D1AD62"
+        className="arch-glint"
+        style={{ animationDelay: '1.2s' }}
+      />
+      <polygon
+        points="476,220 480,224 476,228 472,224"
+        fill="#D1AD62"
+        className="arch-glint"
+        style={{ animationDelay: '2.4s' }}
+      />
+
+      {/* Bottom anchor rule */}
       <line
+        pathLength="1"
         x1="10"
         y1="524"
         x2="490"
         y2="524"
         stroke="#D1AD62"
-        strokeOpacity="0.18"
+        strokeOpacity="0.2"
         strokeWidth="1"
+        className="arch-stroke-draw-delay"
       />
     </svg>
   );
@@ -99,14 +156,14 @@ function Login() {
   };
 
   return (
-    <main className="deco-salon-bg font-login-sans relative flex min-h-screen items-center justify-center overflow-x-clip px-5 py-10 sm:px-8 lg:py-14">
+    <main className="deco-salon-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-5 py-10 sm:px-8 lg:py-14">
       <div
-        className="deco-fan-pattern pointer-events-none fixed inset-0"
+        className="deco-fan-pattern deco-fan-animated pointer-events-none fixed inset-0"
         aria-hidden="true"
       />
 
       <div
-        className="pointer-events-none fixed top-0 right-0 left-0 h-[2px] bg-[#D1AD62]/65"
+        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/45"
         aria-hidden="true"
       />
 
@@ -122,48 +179,44 @@ function Login() {
               className="h-24 w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)] sm:h-28"
             />
 
-            <h1 className="mt-5 font-serif text-[46px] leading-[0.94] font-semibold tracking-[-0.01em] text-[#F3EFE6] sm:text-[58px] lg:text-[66px]">
+            <h1 className="mt-5 font-serif text-[44px] leading-[1.02] font-semibold tracking-[-0.015em] text-[#F3EFE6] sm:text-[54px] lg:text-[62px]">
               Renaissance{' '}
-              <span className="block text-[#D1AD62] italic lg:mt-1">&rsquo;27</span>
+              <span className="block text-[#C9A96E] italic lg:mt-1">&rsquo;27</span>
             </h1>
 
-            <div className="deco-rule my-6 w-full max-w-[260px]" aria-hidden="true">
-              <span className="inline-block h-2.5 w-2.5 rotate-45 border border-[#D1AD62] bg-[#6D2929]" />
+            <div className="deco-rule my-6 w-full max-w-[220px]" aria-hidden="true">
+              <span className="inline-block h-2 w-2 rotate-45 border border-[#C9A96E]/80 bg-[#0F1F19]" />
             </div>
 
-            <p className="text-[14.5px] leading-relaxed text-[#F3EFE6]/78 sm:text-[15.5px]">
+            <p className="text-[14.5px] leading-relaxed text-[#8FA399] sm:text-[15px]">
               Ticketing portal for pass issuance, roster dispatch, and gate verification.
             </p>
           </div>
         </section>
 
-        {/* Right Sign-In Card */}
-        <section className="ivory-surface mx-auto w-full max-w-[430px] lg:mx-0 lg:justify-self-end">
-          <div className="overflow-hidden rounded-[2px] border border-[#D1AD62]/55 bg-[#F3EBD9] shadow-[0_28px_72px_rgba(0,0,0,0.48)]">
-            <div className="h-[5px] w-full bg-[#6D2929]" aria-hidden="true" />
-            <div className="h-[1px] w-full bg-[#D1AD62]/70" aria-hidden="true" />
-
-            <div className="deco-corners relative z-10 px-8 py-9 sm:px-10 sm:py-11">
-              <div className="text-center">
-                <h2 className="font-serif text-[32px] leading-none font-bold text-[#102D23]">
+        {/* Right Sign-In Panel (matches Dashboard glassmorphic dark-emerald system) */}
+        <section className="mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end">
+          <div
+            onPointerMove={updateReveal}
+            className="glass-panel rounded-none px-8 py-9 sm:px-10 sm:py-10"
+          >
+            <div className="relative z-[1]">
+              <div>
+                <h2 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.015em] text-[#F3EFE6]">
                   Sign In
                 </h2>
-                <p className="mt-2.5 text-[13.5px] text-[#434139]">
+                <p className="mt-1.5 text-[13.5px] text-[#8FA399]">
                   Use your assigned credentials to manage student passes.
                 </p>
               </div>
 
-              <div className="deco-rule deco-rule-ink my-6" aria-hidden="true">
-                <span className="inline-block h-1.5 w-1.5 rotate-45 bg-[#8A6C2E]" />
-              </div>
-
-              <form className="space-y-5" onSubmit={handleFormSubmit}>
+              <form className="mt-7 space-y-5" onSubmit={handleFormSubmit}>
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-[2px] border border-[#D1AD62]/30 bg-[#6D2929] px-3.5 py-2.5 text-[13px] leading-snug font-medium text-[#F3EBD9]"
+                    className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
                   >
-                    <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D1AD62]" />
+                    <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -171,9 +224,9 @@ function Login() {
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-1.5 block font-mono text-[11px] font-medium tracking-[0.14em] text-[#191A17] uppercase"
+                    className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
                   >
-                    Email Address
+                    Email address
                   </label>
                   <input
                     value={email}
@@ -184,14 +237,14 @@ function Login() {
                     autoComplete="email"
                     placeholder="name@college.edu"
                     required
-                    className="ivory-input h-11 px-3.5 text-[14.5px]"
+                    className="ql-input h-11 px-3.5"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="password"
-                    className="mb-1.5 block font-mono text-[11px] font-medium tracking-[0.14em] text-[#191A17] uppercase"
+                    className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
                   >
                     Password
                   </label>
@@ -204,25 +257,25 @@ function Login() {
                     autoComplete="current-password"
                     placeholder="Enter password"
                     required
-                    className="ivory-input h-11 px-3.5 text-[14.5px]"
+                    className="ql-input h-11 px-3.5"
                   />
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     disabled={loading}
                     type="submit"
-                    className="btn-emerald h-12 w-full px-6"
+                    className="ql-btn-primary h-11 w-full px-5"
                   >
                     {loading ? (
                       <>
-                        <Loader size={15} color="#D1AD62" />
+                        <Loader size={15} color="#08130F" />
                         <span>Signing in...</span>
                       </>
                     ) : (
                       <>
                         <span>Enter Portal</span>
-                        <FiArrowRight className="h-4 w-4 text-[#D1AD62]" />
+                        <FiArrowRight className="h-4 w-4" />
                       </>
                     )}
                   </button>

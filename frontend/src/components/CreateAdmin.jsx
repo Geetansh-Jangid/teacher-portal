@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiAlertCircle, FiX } from 'react-icons/fi';
 import apiClient from '../api/client';
+import { updateReveal } from '../utils/revealPointer';
 import Loader from './Loader';
 
 function CreateAdmin({ onClose, onAdminCreated }) {
@@ -60,9 +61,10 @@ function CreateAdmin({ onClose, onAdminCreated }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-admin-title"
-        className="animate-modal-enter w-full max-w-[440px] overflow-hidden rounded-xl border border-[rgba(214,186,124,0.16)] bg-[#0F1F19] shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+        onPointerMove={updateReveal}
+        className="animate-modal-enter glass-panel w-full max-w-[440px] overflow-hidden rounded-none shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[rgba(214,186,124,0.08)] px-6 py-5">
+        <div className="relative z-[1] flex items-start justify-between gap-4 border-b border-[rgba(214,186,124,0.08)] px-6 py-5">
           <div>
             <h2
               id="create-admin-title"
@@ -79,13 +81,13 @@ function CreateAdmin({ onClose, onAdminCreated }) {
             onClick={onClose}
             disabled={loading}
             aria-label="Close"
-            className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
+            className="shrink-0 cursor-pointer rounded-none p-1.5 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
           >
             <FiX className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
+        <form onSubmit={handleSubmit} className="relative z-[1] space-y-4 px-6 py-5">
           <div>
             <label
               htmlFor="admin-name"
@@ -173,7 +175,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-lg border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
+              className="flex items-start gap-2 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
             >
               <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>

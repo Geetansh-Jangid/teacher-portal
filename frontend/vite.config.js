@@ -8,6 +8,9 @@ export default defineConfig({
   plugins: [react(),tailwindcss(),],
   server: {
     // Allow specific hostnames or wildcard subdomains
-    allowedHosts: ['.trycloudflare.com'] 
+    allowedHosts: [
+      '.trycloudflare.com',
+      'indicators-silver-positive-construction.trycloudflare.com',
+    ],
   },
 })
