@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #111216;
-  --color-surface: #181a20;
-  --color-surface-input: #121318;
-  --color-surface-hover: #1f222a;
-  --color-line: #2c303a;
-  --color-line-input: #353a47;
-  --color-ink: #f8f9fa;
-  --color-ink-muted: #b0b6c3;
-  --color-gold: #e5b84b;
-  --color-gold-hover: #f0c75e;
-  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --color-felt: #0f5132;
+  --color-felt-deep: #0b3c25;
+  --color-felt-bright: #16653f;
+  --color-ink: #0b0d0c;
+  --color-ivory: #fff8e7;
+  --color-ivory-soft: #f5ebd1;
+  --color-gold: #ffc93c;
+  --color-gold-hover: #ffd666;
+  --color-crimson: #e63946;
+  --color-crimson-deep: #c1121f;
+  --color-emerald-pop: #22c55e;
+  --color-slate-ink: #37413c;
+  --font-sans: "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
 
@@ -20,9 +22,8 @@
   body,
   #root {
     min-height: 100%;
-    background-color: #111216;
-    color: #f8f9fa;
-    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #0b0d0c;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 15px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -31,11 +32,7 @@
   h1,
   h2,
   h3 {
-    letter-spacing: -0.02em;
-  }
-
-  * {
-    border-color: #2c303a;
+    letter-spacing: -0.025em;
   }
 
   .font-mono {
@@ -48,47 +45,272 @@
   }
 }
 
-.dark-checkbox {
+/* Emerald baize casino felt with crisp geometric diamond lattice */
+.casino-felt-bg {
+  background-color: #0f5132;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(255, 201, 60, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(230, 57, 70, 0.14) 0%, transparent 42%),
+    linear-gradient(135deg, rgba(11, 13, 12, 0.22) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(11, 13, 12, 0.22) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(11, 13, 12, 0.14) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(11, 13, 12, 0.14) 25%, #0f5132 25%);
+  background-position: 0 0, 0 0, 22px 0, 22px 0, 0 0, 0 0;
+  background-size: auto, auto, 44px 44px, 44px 44px, 44px 44px, 44px 44px;
+}
+
+/* Neobrutalist hard offset card shadows */
+.neo-card {
+  border: 3px solid #0b0d0c;
+  box-shadow: 6px 6px 0 #0b0d0c;
+}
+
+.neo-card-sm {
+  border: 2.5px solid #0b0d0c;
+  box-shadow: 4px 4px 0 #0b0d0c;
+}
+
+/* Framed deep-baize mat layer behind dashboard elements */
+.casino-table-layer {
+  position: relative;
+  background-color: #0b3c25;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 201, 60, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(11, 13, 12, 0.25) 0%, transparent 60%);
+  border: 3px solid #0b0d0c;
+  box-shadow: 8px 8px 0 #0b0d0c;
+}
+
+.casino-table-layer::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed rgba(255, 201, 60, 0.26);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+/* Tactile pressable button */
+.neo-btn {
+  border: 2.5px solid #0b0d0c;
+  box-shadow: 4px 4px 0 #0b0d0c;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+  cursor: pointer;
+}
+
+.neo-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0b0d0c;
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #0b0d0c;
+}
+
+.neo-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.neo-btn-sm {
+  border: 2px solid #0b0d0c;
+  box-shadow: 2.5px 2.5px 0 #0b0d0c;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 100ms ease;
+  cursor: pointer;
+}
+
+.neo-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 #0b0d0c;
+}
+
+.neo-btn-sm:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 #0b0d0c;
+}
+
+.neo-btn-sm:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Liftable KPI playing-card tile */
+.neo-tile {
+  border: 3px solid #0b0d0c;
+  box-shadow: 5px 5px 0 #0b0d0c;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.neo-tile:hover {
+  transform: translate(-2px, -3px) rotate(-0.4deg);
+  box-shadow: 8px 8px 0 #0b0d0c;
+}
+
+/* Neobrutalist input / select focus lift */
+.neo-input {
+  border: 2.5px solid #0b0d0c;
+  background-color: #ffffff;
+  color: #0b0d0c;
+  box-shadow: 2px 2px 0 #0b0d0c;
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.neo-input:focus {
+  outline: none;
+  background-color: #fffdf5;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #0b0d0c;
+}
+
+/* Bold top casino racing stripe */
+.casino-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #e63946,
+    #e63946 14px,
+    #ffc93c 14px,
+    #ffc93c 28px,
+    #0b0d0c 28px,
+    #0b0d0c 34px
+  );
+}
+
+/* Animated striped ticket progress meter */
+@keyframes casino-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 36px 0;
+  }
+}
+
+.progress-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #22c55e,
+    #22c55e 9px,
+    #16a34a 9px,
+    #16a34a 18px
+  );
+  background-size: 36px 36px;
+}
+
+.progress-stripes-active {
+  animation: casino-stripes 0.9s linear infinite;
+}
+
+/* Chunky custom casino checkbox */
+.casino-checkbox {
   appearance: none;
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 2px;
-  border: 1px solid #4b5263;
-  background-color: #181a20;
+  border: 2.5px solid #0b0d0c;
+  background-color: #fff8e7;
   cursor: pointer;
   display: inline-grid;
   place-content: center;
   vertical-align: middle;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  box-shadow: 2px 2px 0 #0b0d0c;
+  transition: transform 90ms ease, background-color 90ms ease, box-shadow 90ms ease;
 }
 
-.dark-checkbox:hover {
-  border-color: #e5b84b;
+.casino-checkbox:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #0b0d0c;
+  background-color: #ffe8a3;
 }
 
-.dark-checkbox:checked {
-  background-color: #e5b84b;
-  border-color: #e5b84b;
+.casino-checkbox:checked {
+  background-color: #ffc93c;
+  transform: translate(0, 0);
 }
 
-.dark-checkbox:checked::before {
+.casino-checkbox:checked::before {
   content: "";
-  width: 10px;
+  width: 11px;
   height: 6px;
-  border-left: 2px solid #111216;
-  border-bottom: 2px solid #111216;
+  border-left: 3px solid #0b0d0c;
+  border-bottom: 3px solid #0b0d0c;
   transform: rotate(-45deg) translate(1px, -1px);
 }
 
-.dark-checkbox:indeterminate {
-  background-color: #e5b84b;
-  border-color: #e5b84b;
+.casino-checkbox:indeterminate {
+  background-color: #ffc93c;
 }
 
-.dark-checkbox:indeterminate::before {
+.casino-checkbox:indeterminate::before {
   content: "";
-  width: 9px;
-  height: 2px;
-  background-color: #111216;
+  width: 10px;
+  height: 3px;
+  background-color: #0b0d0c;
+}
+
+/* Poker chip emblem */
+.poker-chip {
+  position: relative;
+  border: 3px solid #0b0d0c;
+  border-radius: 9999px;
+  box-shadow: 3px 3px 0 #0b0d0c;
+  transition: transform 300ms ease;
+}
+
+.poker-chip:hover {
+  transform: rotate(90deg);
+}
+
+/* Toast entrance */
+@keyframes toast-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-pop {
+  animation: toast-pop 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle floating suits on Login page */
+@keyframes suit-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--suit-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--suit-rot, 0deg) + 6deg));
+  }
+}
+
+.suit-float {
+  animation: suit-drift 6s ease-in-out infinite;
+}
+
+/* Visible keyboard focus across interactive elements */
+:focus-visible {
+  outline: 3px solid #ffc93c;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-stripes-active,
+  .suit-float,
+  .animate-toast-pop {
+    animation: none !important;
+  }
+  .neo-btn,
+  .neo-btn-sm,
+  .neo-tile,
+  .neo-input,
+  .poker-chip,
+  .casino-checkbox {
+    transition: none !important;
+  }
 }

@@ -1,4 +1,4 @@
-function Loader({ size = 14, color = '#F4F4F5' }) {
+function Loader({ size = 16, color = '#0B0D0C' }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -11,20 +11,20 @@ function Loader({ size = 14, color = '#F4F4F5' }) {
       <circle
         cx="50"
         cy="50"
-        r="38"
+        r="36"
         fill="none"
         stroke={color}
-        strokeWidth="9"
+        strokeWidth="12"
         strokeLinecap="butt"
-        strokeDasharray="180"
-        strokeDashoffset="90"
+        strokeDasharray="165"
+        strokeDashoffset="80"
       >
         <animateTransform
           attributeName="transform"
           type="rotate"
           from="0 50 50"
           to="360 50 50"
-          dur="0.8s"
+          dur="0.7s"
           repeatCount="indefinite"
         />
       </circle>

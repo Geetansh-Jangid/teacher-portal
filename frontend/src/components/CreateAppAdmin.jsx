@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { FiX } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiAlertCircle, FiX } from 'react-icons/fi';
 import apiClient from '../api/client';
 import Loader from './Loader';
 
@@ -48,98 +48,103 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-[2px] border border-[#2C303A] bg-[#181A20] p-6 sm:p-8">
-        <div className="mb-6 flex items-start justify-between border-b border-[#2C303A] pb-4">
-          <div>
-            <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
-              Create App Admin
-            </h2>
-            <p className="mt-1 text-sm text-[#B0B6C3]">
-              Create an account for the mobile scanner app.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded-[2px] p-1 text-[#B0B6C3] transition-colors hover:text-[#F8F9FA]"
-          >
-            <FiX className="h-5 w-5" />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
-              Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Enter name"
-              disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
-              Email
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter email"
-              disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
-              Password
-            </label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter password"
-              disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
-            />
-          </div>
-
-          {error && (
-            <div className="rounded-[2px] border border-[#D92B4B]/50 bg-[#D92B4B]/15 px-4 py-3 text-sm text-[#F8F9FA]">
-              {error}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0D0C]/75 p-4 backdrop-blur-[2px]">
+      <div className="w-full max-w-lg overflow-hidden rounded-[4px] border-[3px] border-[#0B0D0C] bg-[#FFF8E7] shadow-[8px_8px_0_#0B0D0C]">
+        <div className="casino-stripe h-2.5 w-full border-b-[3px] border-[#0B0D0C]" />
+        <div className="p-6 sm:p-8">
+          <div className="mb-6 flex items-start justify-between border-b-[2.5px] border-[#0B0D0C] pb-4">
+            <div>
+              <h2 className="text-2xl font-extrabold text-[#0B0D0C]">Create App Admin</h2>
+              <p className="mt-1 text-sm font-medium text-[#37413C]">
+                Add a mobile QR scanner account for gate check-in.
+              </p>
             </div>
-          )}
-
-          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              disabled={loading}
-              className="h-12 rounded-[2px] border border-[#2C303A] bg-[#121318] px-6 text-[15px] font-medium text-[#B0B6C3] transition-colors hover:text-[#F8F9FA] disabled:opacity-50"
+              aria-label="Close"
+              className="neo-btn-sm flex h-9 w-9 items-center justify-center rounded-[2px] bg-[#F5EBD1] text-[#0B0D0C] hover:bg-[#FFC93C]"
             >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-6 text-[15px] font-semibold text-[#111216] transition-colors hover:bg-[#F0C75E] disabled:opacity-60"
-            >
-              {loading && <Loader size={15} color="#111216" />}
-              {loading ? 'Creating...' : 'Create App Admin'}
+              <FiX className="h-4 w-4 stroke-[2.5]" />
             </button>
           </div>
-        </form>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
+                Name
+              </label>
+              <input
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="Scanner account name"
+                disabled={loading}
+                className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium placeholder:text-[#6B726E] disabled:opacity-50"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="scanner@college.edu"
+                disabled={loading}
+                className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium placeholder:text-[#6B726E] disabled:opacity-50"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-sm font-bold tracking-[0.04em] text-[#0B0D0C] uppercase">
+                Password
+              </label>
+              <input
+                type="password"
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                placeholder="Enter password"
+                disabled={loading}
+                className="neo-input h-12 w-full rounded-[2px] px-4 text-[15px] font-medium placeholder:text-[#6B726E] disabled:opacity-50"
+              />
+            </div>
+
+            {error && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-[2px] border-[2.5px] border-[#0B0D0C] bg-[#E63946] px-4 py-3 text-sm font-bold text-[#FFF8E7] shadow-[3px_3px_0_#0B0D0C]"
+              >
+                <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0 stroke-[2.5]" />
+                <span>{error}</span>
+              </div>
+            )}
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={loading}
+                className="neo-btn h-11 rounded-[2px] bg-[#F5EBD1] px-5 text-sm font-bold text-[#0B0D0C] uppercase hover:bg-[#FFF8E7]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="neo-btn inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#FFC93C] px-6 text-sm font-extrabold text-[#0B0D0C] uppercase hover:bg-[#FFD666]"
+              >
+                {loading && <Loader size={14} color="#0B0D0C" />}
+                {loading ? 'Creating...' : 'Create App Admin'}
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
