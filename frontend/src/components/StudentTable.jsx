@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FiMail,
   FiPlus,
@@ -79,6 +79,7 @@ function StudentTable({
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [bulkSending, setBulkSending] = useState(false);
+  const queuedWatchRef = useRef(new Set());
 
   const notify = useCallback(
     (msg, type = 'success') => {
@@ -146,6 +147,33 @@ function StudentTable({
 
     return () => clearInterval(interval);
   }, [counts.processing, fetchStudents]);
+
+  useEffect(() => {
+    if (queuedWatchRef.current.size === 0) return;
+
+    const byId = new Map(students.map((s) => [s._id, s]));
+    const sentNames = [];
+
+    for (const id of [...queuedWatchRef.current]) {
+      const s = byId.get(id);
+      if (!s) {
+        queuedWatchRef.current.delete(id);
+        continue;
+      }
+      if (s.ticketStatus === 'SENT') {
+        queuedWatchRef.current.delete(id);
+        sentNames.push(s.name);
+      } else if (s.ticketStatus === 'FAILED') {
+        queuedWatchRef.current.delete(id);
+      }
+    }
+
+    if (sentNames.length === 1) {
+      notify(`Ticket sent to ${sentNames[0]}.`, 'success');
+    } else if (sentNames.length > 1) {
+      notify(`Tickets sent to ${sentNames.length} students.`, 'success');
+    }
+  }, [students, notify]);
 
   const validSelectedIds = useMemo(() => {
     if (selectedIds.size === 0) return selectedIds;
@@ -238,7 +266,7 @@ function StudentTable({
 
   const sendTicketForStudent = async (student) => {
     if (student.ticketStatus === 'QUEUED' || student.ticketStatus === 'PROCESSING') {
-      return;
+      return null;
     }
 
     if (!student.isPaid) {
@@ -250,32 +278,38 @@ function StudentTable({
     }
 
     const response = await apiClient.patch('/send-ticket', { id: student._id });
+    const data = response.data;
 
-    if (response.data?.isPaid === true) {
+    if (data?.ticketStatus === 'QUEUED') {
+      queuedWatchRef.current.add(student._id);
+    }
+
+    if (data?.isPaid === true) {
       setStudents((prev) =>
         prev.map((s) =>
           s._id === student._id
-            ? { ...s, isPaid: true, ticketStatus: response.data.ticketStatus || s.ticketStatus }
+            ? { ...s, isPaid: true, ticketStatus: data.ticketStatus || s.ticketStatus }
             : s
         )
       );
-    } else if (
-      response.data?.isPaid === false &&
-      response.data?.ticketStatus !== 'QUEUED'
-    ) {
+    } else if (data?.isPaid === false && data?.ticketStatus !== 'QUEUED') {
       setStudents((prev) =>
         prev.map((s) => (s._id === student._id ? { ...s, isPaid: false } : s))
       );
     }
+
+    return data;
   };
 
   const handleSingleTicket = async (student) => {
     try {
-      await sendTicketForStudent(student);
-      notify(`Ticket action sent for ${student.name}.`, 'success');
+      const data = await sendTicketForStudent(student);
+      if (data?.isPaid === true && data?.ticketStatus === 'SENT') {
+        notify(`Ticket sent to ${student.name}.`, 'success');
+      }
     } catch (error) {
       console.error('Ticket error:', error.response?.data || error.message);
-      notify(error.response?.data?.msg || 'Ticket action failed', 'error');
+      queuedWatchRef.current.delete(student._id);
       fetchStudents();
     }
   };
@@ -285,18 +319,25 @@ function StudentTable({
     if (targets.length === 0 || bulkSending) return;
 
     setBulkSending(true);
+    let alreadySentCount = 0;
     try {
       for (const student of targets) {
-        await sendTicketForStudent(student);
+        try {
+          const data = await sendTicketForStudent(student);
+          if (data?.isPaid === true && data?.ticketStatus === 'SENT') {
+            alreadySentCount += 1;
+          }
+        } catch (error) {
+          console.error('Bulk ticket error:', error.response?.data || error.message);
+          queuedWatchRef.current.delete(student._id);
+        }
       }
       setSelectedIds(new Set());
-      notify(
-        `Queued tickets for ${targets.length} student${targets.length === 1 ? '' : 's'}.`,
-        'success'
-      );
-    } catch (error) {
-      console.error('Bulk ticket error:', error.response?.data || error.message);
-      notify(error.response?.data?.msg || 'Some tickets failed to queue', 'error');
+      if (alreadySentCount === 1) {
+        notify('Ticket sent to 1 student.', 'success');
+      } else if (alreadySentCount > 1) {
+        notify(`Tickets sent to ${alreadySentCount} students.`, 'success');
+      }
       fetchStudents();
     } finally {
       setBulkSending(false);
