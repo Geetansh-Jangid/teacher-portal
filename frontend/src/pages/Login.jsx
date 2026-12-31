@@ -6,8 +6,7 @@ import { adminDataContext } from '../context/AdminContext';
 import { updateReveal } from '../utils/revealPointer';
 import Loader from '../components/Loader';
 
-const INNER_RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
-const OUTER_RAYS = [0, 45, 90, 135, 180, 225, 270, 315];
+const RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
 
 function SunburstArch() {
   return (
@@ -18,121 +17,54 @@ function SunburstArch() {
       aria-hidden="true"
       className="pointer-events-none absolute -top-12 left-1/2 hidden h-[540px] w-[500px] -translate-x-1/2 select-none lg:block"
     >
-      {/* Primary clockwise rotating 12-ray sunburst */}
-      <g className="sunburst-spin">
-        {INNER_RAYS.map((deg, idx) => (
+      {/* Clean static radial rays behind crest */}
+      <g>
+        {RAYS.map((deg, idx) => (
           <line
             key={deg}
             x1="250"
-            y1={idx % 2 === 0 ? '68' : '82'}
+            y1={idx % 2 === 0 ? '82' : '90'}
             x2="250"
-            y2={idx % 2 === 0 ? '14' : '30'}
+            y2={idx % 2 === 0 ? '30' : '44'}
             stroke="#D1AD62"
-            strokeOpacity={idx % 2 === 0 ? '0.28' : '0.18'}
-            strokeWidth={idx % 2 === 0 ? '1.2' : '0.9'}
+            strokeOpacity={idx % 2 === 0 ? '0.12' : '0.08'}
+            strokeWidth="0.9"
             transform={`rotate(${deg} 250 146)`}
           />
         ))}
         <circle
           cx="250"
           cy="146"
-          r="94"
+          r="62"
           stroke="#D1AD62"
-          strokeOpacity="0.18"
-          strokeWidth="0.9"
-          strokeDasharray="6 10"
-        />
-      </g>
-
-      {/* Counter-rotating outer marquee ring */}
-      <g className="sunburst-spin-reverse">
-        {OUTER_RAYS.map((deg) => (
-          <polygon
-            key={deg}
-            points="250,12 254,18 250,24 246,18"
-            fill="#C9A96E"
-            fillOpacity="0.28"
-            transform={`rotate(${deg} 250 146)`}
-          />
-        ))}
-        <circle
-          cx="250"
-          cy="146"
-          r="134"
-          stroke="#C9A96E"
           strokeOpacity="0.14"
-          strokeWidth="0.85"
-          strokeDasharray="3 12"
+          strokeWidth="0.9"
         />
       </g>
-
-      {/* Breathing concentric halo rings */}
-      <circle
-        cx="250"
-        cy="146"
-        r="64"
-        stroke="#D1AD62"
-        strokeWidth="1.2"
-        className="sunburst-halo"
-      />
-      <circle
-        cx="250"
-        cy="146"
-        r="116"
-        stroke="#C9A96E"
-        strokeWidth="1"
-        className="sunburst-halo"
-        style={{ animationDelay: '1.6s' }}
-      />
 
       {/* Stepped cathedral arch frame */}
       <path
-        pathLength="1"
         d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
-        stroke="#D1AD62"
-        strokeOpacity="0.34"
-        strokeWidth="1.2"
-        className="arch-stroke-draw"
-      />
-      <path
-        pathLength="1"
-        d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
         stroke="#D1AD62"
         strokeOpacity="0.2"
         strokeWidth="1"
-        className="arch-stroke-draw-delay"
       />
-
-      {/* Brighter twinkling diamond glints on apex & shoulders */}
-      <polygon
-        points="250,16 257,24 250,32 243,24"
-        fill="#E5CE98"
-        className="arch-glint"
-      />
-      <polygon
-        points="24,218 30,224 24,230 18,224"
-        fill="#E5CE98"
-        className="arch-glint"
-        style={{ animationDelay: '0.9s' }}
-      />
-      <polygon
-        points="476,218 482,224 476,230 470,224"
-        fill="#E5CE98"
-        className="arch-glint"
-        style={{ animationDelay: '1.8s' }}
+      <path
+        d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
+        stroke="#D1AD62"
+        strokeOpacity="0.11"
+        strokeWidth="0.9"
       />
 
       {/* Bottom anchor rule */}
       <line
-        pathLength="1"
         x1="10"
         y1="524"
         x2="490"
         y2="524"
         stroke="#D1AD62"
-        strokeOpacity="0.3"
-        strokeWidth="1.1"
-        className="arch-stroke-draw-delay"
+        strokeOpacity="0.2"
+        strokeWidth="1"
       />
     </svg>
   );
@@ -180,17 +112,13 @@ function Login() {
 
   return (
     <main className="deco-salon-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-5 py-10 sm:px-8 lg:py-14">
-      {/* Isolated oversized drifting fan pattern (compositor translate3d only) */}
       <div
-        className="pointer-events-none fixed inset-0 overflow-hidden"
-        style={{ contain: 'strict' }}
+        className="deco-fan-pattern pointer-events-none fixed inset-0"
         aria-hidden="true"
-      >
-        <div className="deco-fan-pattern deco-fan-animated absolute" />
-      </div>
+      />
 
       <div
-        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/55"
+        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/45"
         aria-hidden="true"
       />
 
@@ -223,7 +151,10 @@ function Login() {
         </section>
 
         {/* Right Sign-In Panel */}
-        <section className="animate-login-enter mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end" style={{ animationDelay: '0.1s' }}>
+        <section
+          className="animate-login-enter mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end"
+          style={{ animationDelay: '0.08s' }}
+        >
           <div
             onPointerMove={updateReveal}
             className="glass-panel rounded-none px-8 py-9 sm:px-10 sm:py-10"

@@ -338,7 +338,7 @@
 @keyframes login-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -347,119 +347,7 @@
 }
 
 .animate-login-enter {
-  animation: login-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes arch-draw {
-  from {
-    stroke-dashoffset: 1;
-    opacity: 0.25;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-@keyframes sunburst-rotate {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes halo-breathe {
-  0%,
-  100% {
-    opacity: 0.16;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 0.48;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes glint-twinkle {
-  0%,
-  100% {
-    opacity: 0.2;
-    transform: scale(0.75);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.35);
-  }
-}
-
-@keyframes fan-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-48px, -24px, 0);
-  }
-}
-
-@keyframes arch-pulse-line {
-  0%,
-  100% {
-    opacity: 0.65;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.arch-stroke-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation:
-    arch-draw 1s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    arch-pulse-line 4.2s ease-in-out 1s infinite;
-}
-
-.arch-stroke-draw-delay {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: arch-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
-}
-
-.sunburst-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform;
-  animation: sunburst-rotate 28s linear infinite;
-}
-
-.sunburst-spin-reverse {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform;
-  animation: sunburst-rotate 44s linear reverse infinite;
-}
-
-.sunburst-halo {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform, opacity;
-  animation: halo-breathe 3.6s ease-in-out infinite;
-}
-
-.arch-glint {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform, opacity;
-  animation: glint-twinkle 2.8s ease-in-out infinite;
-}
-
-.deco-fan-animated {
-  inset: -64px -96px -64px 0;
-  will-change: transform;
-  animation: fan-drift 18s ease-in-out infinite;
+  animation: login-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 :focus-visible {
@@ -470,16 +358,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-toast-enter,
   .animate-modal-enter,
-  .animate-login-enter,
-  .arch-stroke-draw,
-  .arch-stroke-draw-delay,
-  .sunburst-spin,
-  .sunburst-spin-reverse,
-  .sunburst-halo,
-  .arch-glint,
-  .deco-fan-animated {
+  .animate-login-enter {
     animation: none !important;
-    stroke-dashoffset: 0 !important;
     opacity: 1 !important;
   }
   .ql-btn-primary,
