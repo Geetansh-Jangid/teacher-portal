@@ -1,8 +1,8 @@
 const CHIP_PALETTES = {
-  gold: { base: '#C9A96E', inner: '#0F1F19', rim: '#F3EFE6', stroke: '#E5DEC9' },
-  burgundy: { base: '#6D2929', inner: '#3D1515', rim: '#C9A96E', stroke: '#D1AD62' },
-  ivory: { base: '#E5DEC9', inner: '#183B2D', rim: '#6D2929', stroke: '#C9A96E' },
-  emerald: { base: '#183B2D', inner: '#0C1F18', rim: '#C9A96E', stroke: '#D1AD62' },
+  gold: { base: '#c9a46f', inner: '#28130f', rim: '#f3e8d3', stroke: '#e6d6b8' },
+  burgundy: { base: '#6D2929', inner: '#3D1515', rim: '#c9a46f', stroke: '#D1AD62' },
+  ivory: { base: '#e6d6b8', inner: '#59221b', rim: '#6D2929', stroke: '#c9a46f' },
+  emerald: { base: '#59221b', inner: '#2c130e', rim: '#c9a46f', stroke: '#D1AD62' },
 };
 
 function PokerChipMark({

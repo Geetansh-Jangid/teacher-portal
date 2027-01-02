@@ -1,8 +1,8 @@
 const MARK_COLORS = {
-  gold: { fill: '#C9A96E', stroke: '#E5DEC9', accent: '#0F1F19' },
-  burgundy: { fill: '#7D2F2F', stroke: '#D1AD62', accent: '#F3EFE6' },
-  sage: { fill: '#8FA399', stroke: '#C9A96E', accent: '#0F1F19' },
-  ivory: { fill: '#E5DEC9', stroke: '#C9A96E', accent: '#183B2D' },
+  gold: { fill: '#c9a46f', stroke: '#e6d6b8', accent: '#28130f' },
+  burgundy: { fill: '#7D2F2F', stroke: '#D1AD62', accent: '#f3e8d3' },
+  sage: { fill: '#c0a98b', stroke: '#c9a46f', accent: '#28130f' },
+  ivory: { fill: '#e6d6b8', stroke: '#c9a46f', accent: '#59221b' },
 };
 
 function CasinoMark({ variant = 'spade', tone = 'gold', className = 'h-20 w-20' }) {

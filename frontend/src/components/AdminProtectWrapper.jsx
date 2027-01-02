@@ -32,14 +32,14 @@ export default function AdminProtectWrapper({ children }) {
 
   if (isLoading) {
     return (
-      <div className="obsidian-canvas flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-[#F3EFE6]">
+      <div className="obsidian-canvas flex min-h-screen flex-col items-center justify-center gap-5 p-6 text-[#f3e8d3]">
         <img
           src="/logo-f.png"
           alt="Student Council"
           className="h-16 w-auto object-contain opacity-95"
         />
-        <div className="flex items-center gap-2.5 text-[13px] text-[#8FA399]">
-          <Loader size={15} color="#C9A96E" />
+        <div className="flex items-center gap-2.5 text-[13px] text-[#c0a98b]">
+          <Loader size={15} color="#c9a46f" />
           <span>Loading portal...</span>
         </div>
       </div>

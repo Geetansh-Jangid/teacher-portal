@@ -198,7 +198,7 @@ function Dashboard() {
       : 0;
 
   return (
-    <div className="obsidian-canvas relative flex min-h-screen flex-col text-[#F3EFE6]">
+    <div className="obsidian-canvas relative flex min-h-screen flex-col text-[#f3e8d3]">
       <SalonBackdrop />
 
       <input
@@ -214,8 +214,8 @@ function Dashboard() {
         <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
           {/* Left: Brand */}
           <div className="flex min-w-0 items-baseline truncate">
-            <span className="font-serif text-[21px] leading-none font-semibold tracking-[-0.01em] text-[#F3EFE6]">
-              Renaissance <span className="text-[#C9A96E] italic">&rsquo;27</span>
+            <span className="font-serif text-[21px] leading-none font-semibold tracking-[-0.01em] text-[#f3e8d3]">
+              Renaissance <span className="text-[#c9a46f] italic">&rsquo;27</span>
             </span>
           </div>
 
@@ -238,14 +238,14 @@ function Dashboard() {
                     }}
                     className={`relative flex h-full cursor-pointer items-center text-[14px] font-medium transition-colors ${
                       active
-                        ? 'text-[#F3EFE6]'
-                        : 'text-[#8FA399] hover:text-[#F3EFE6]'
+                        ? 'text-[#f3e8d3]'
+                        : 'text-[#c0a98b] hover:text-[#f3e8d3]'
                     }`}
                   >
                     {tab.label}
                     {active && (
                       <span
-                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
+                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#c9a46f]"
                         aria-hidden="true"
                       />
                     )}
@@ -258,18 +258,18 @@ function Dashboard() {
           {/* Right: Identity & Logout */}
           <div className="flex shrink-0 items-center gap-3">
             {showSeparateName && (
-              <span className="hidden text-[13px] text-[#8FA399] lg:inline">
+              <span className="hidden text-[13px] text-[#c0a98b] lg:inline">
                 {rawName}
               </span>
             )}
-            <span className="hidden rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
+            <span className="hidden rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#ddcab0] sm:inline-flex">
               {roleLabel}
             </span>
             <button
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[13px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[13px] font-medium text-[#c0a98b] transition-colors hover:bg-white/[0.05] hover:text-[#f3e8d3] disabled:opacity-50"
             >
               <FiLogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -296,14 +296,14 @@ function Dashboard() {
                   }}
                   className={`relative shrink-0 cursor-pointer py-2.5 text-[13.5px] font-medium transition-colors ${
                     active
-                      ? 'text-[#F3EFE6]'
-                      : 'text-[#8FA399] hover:text-[#F3EFE6]'
+                      ? 'text-[#f3e8d3]'
+                      : 'text-[#c0a98b] hover:text-[#f3e8d3]'
                   }`}
                 >
                   {tab.label}
                   {active && (
                     <span
-                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#c9a46f]"
                       aria-hidden="true"
                     />
                   )}
@@ -322,10 +322,10 @@ function Dashboard() {
             {/* Compact Page Header */}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   Students
                 </h1>
-                <p className="mt-1 text-[14px] text-[#8FA399]">
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
                   Select students to issue or resend passes individually or in bulk.
                 </p>
               </div>
@@ -338,9 +338,9 @@ function Dashboard() {
                   className="ql-btn-secondary h-9.5 px-4"
                 >
                   {uploadingExcel ? (
-                    <Loader size={14} color="#F3EFE6" />
+                    <Loader size={14} color="#f3e8d3" />
                   ) : (
-                    <FiUpload className="h-3.5 w-3.5 text-[#8FA399]" />
+                    <FiUpload className="h-3.5 w-3.5 text-[#c0a98b]" />
                   )}
                   <span>{uploadingExcel ? 'Uploading...' : 'Upload Excel'}</span>
                 </button>
@@ -367,10 +367,10 @@ function Dashboard() {
                   className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-14deg] opacity-[0.14]"
                 />
                 <div className="relative z-[1]">
-                  <p className="text-[13px] font-medium text-[#8FA399]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
                     Total Students
                   </p>
-                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                     {studentStats.total.toLocaleString()}
                   </p>
                 </div>
@@ -386,23 +386,23 @@ function Dashboard() {
                   className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[14deg] opacity-[0.14]"
                 />
                 <div className="relative z-[1]">
-                  <p className="text-[13px] font-medium text-[#8FA399]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
                     Tickets Sent
                   </p>
-                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                     {studentStats.sent.toLocaleString()}
                   </p>
                   <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
                     <div
-                      className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                      className="h-full rounded-none bg-[#c9a46f] transition-[width] duration-300"
                       style={{ width: `${sentPct}%` }}
                     />
                   </div>
-                  <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#5E746A] tabular-nums">
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#93785c] tabular-nums">
                     <span>{sentPct}% dispatched</span>
                     {studentStats.processing > 0 && (
-                      <span className="inline-flex items-center gap-1.5 text-[#C9A96E]">
-                        <Loader size={10} color="#C9A96E" />
+                      <span className="inline-flex items-center gap-1.5 text-[#c9a46f]">
+                        <Loader size={10} color="#c9a46f" />
                         <span>{studentStats.processing} sending</span>
                       </span>
                     )}
@@ -420,11 +420,11 @@ function Dashboard() {
                   className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[-16deg] opacity-[0.22]"
                 />
                 <div className="relative z-[1]">
-                  <p className="text-[13px] font-medium text-[#8FA399]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
                     Pending Tickets
                   </p>
                   <div className="mt-2 flex items-baseline gap-3">
-                    <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                    <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                       {studentStats.pending.toLocaleString()}
                     </p>
                     {studentStats.failed > 0 && (
@@ -454,10 +454,10 @@ function Dashboard() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   Admins
                 </h1>
-                <p className="mt-1 text-[14px] text-[#8FA399]">
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
                   Teacher, HOD, and super admin portal accounts.
                 </p>
               </div>
@@ -481,10 +481,10 @@ function Dashboard() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   App Admins
                 </h1>
-                <p className="mt-1 text-[14px] text-[#8FA399]">
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
                   Mobile QR scanner accounts for gate check-in.
                 </p>
               </div>
@@ -508,10 +508,10 @@ function Dashboard() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   Stats
                 </h1>
-                <p className="mt-1 text-[14px] text-[#8FA399]">
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
                   Live ticketing dispatch and gate check-in counts.
                 </p>
               </div>
@@ -523,7 +523,7 @@ function Dashboard() {
                 className="ql-btn-secondary h-9.5 px-4"
               >
                 <FiRefreshCw
-                  className={`h-3.5 w-3.5 text-[#8FA399] ${statsLoading ? 'animate-spin' : ''}`}
+                  className={`h-3.5 w-3.5 text-[#c0a98b] ${statsLoading ? 'animate-spin' : ''}`}
                 />
                 <span>Refresh</span>
               </button>
@@ -532,9 +532,9 @@ function Dashboard() {
             {statsLoading ? (
               <div
                 onPointerMove={updateReveal}
-                className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+                className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#c0a98b]"
               >
-                <Loader size={18} color="#C9A96E" />
+                <Loader size={18} color="#c9a46f" />
                 <span>Loading statistics...</span>
               </div>
             ) : statsError ? (
@@ -558,10 +558,10 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-2 -bottom-4 h-20 w-20 opacity-[0.14]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Total Students
                       </p>
-                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                         {stats.totalStudents?.toLocaleString() ?? '0'}
                       </p>
                     </div>
@@ -576,10 +576,10 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[16deg] opacity-[0.26]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Passes Sent
                       </p>
-                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#6EE7B7] tabular-nums">
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#bccb94] tabular-nums">
                         {stats.passesSent?.toLocaleString() ?? '0'}
                       </p>
                     </div>
@@ -595,12 +595,12 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rotate-[12deg] opacity-[0.24]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Unpaid / Pending
                       </p>
                       <p
                         className={`mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums ${
-                          (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#F3EFE6]'
+                          (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#f3e8d3]'
                         }`}
                       >
                         {stats.unpaid?.toLocaleString() ?? '0'}
@@ -620,10 +620,10 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[12deg] opacity-[0.12]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Tickets Scanned
                       </p>
-                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                         {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
                       </p>
                     </div>
@@ -639,10 +639,10 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-10deg] opacity-[0.11]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Yet To Enter
                       </p>
-                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                         {stats.yetToEnter?.toLocaleString() ?? '0'}
                       </p>
                     </div>
@@ -657,15 +657,15 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-3 -bottom-4 h-16 w-16 rotate-[18deg] opacity-[0.11]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Entry Rate
                       </p>
-                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                         {stats.entryRate ?? 0}%
                       </p>
                       <div className="mt-3 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
                         <div
-                          className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                          className="h-full rounded-none bg-[#c9a46f] transition-[width] duration-300"
                           style={{
                             width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
                           }}
@@ -684,21 +684,21 @@ function Dashboard() {
                       className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-14deg] opacity-[0.16]"
                     />
                     <div className="relative z-[1]">
-                      <p className="text-[13px] font-medium text-[#8FA399]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
                         Active Scanners
                       </p>
                       <div className="mt-2 flex items-center gap-2.5">
                         <span
                           className={`h-2 w-2 rounded-none ${
                             (stats.activeScanners ?? 0) > 0
-                              ? 'bg-[#6EE7B7]'
+                              ? 'bg-[#bccb94]'
                               : 'bg-[#F87171]'
                           }`}
                           aria-hidden="true"
                         />
-                        <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
+                        <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
                           {stats.activeScanners ?? 0}
-                          <span className="text-[#5E746A]">
+                          <span className="text-[#93785c]">
                             /{stats.totalScanners ?? 0}
                           </span>
                         </p>
@@ -721,7 +721,7 @@ function Dashboard() {
               alt="JECRC Student Council"
               className="h-9 w-auto shrink-0 object-contain"
             />
-            <span className="text-[13px] text-[#8FA399]">
+            <span className="text-[13px] text-[#c0a98b]">
               The house always delivers.
             </span>
           </div>
@@ -737,8 +737,8 @@ function Dashboard() {
             toast.type === 'error'
               ? 'border-[rgba(248,113,113,0.28)] bg-[#1A1313] text-[#F87171]'
               : toast.type === 'warn'
-                ? 'border-[rgba(229,181,103,0.28)] bg-[#161B15] text-[#E5B567]'
-                : 'border-[rgba(110,231,183,0.24)] bg-[#0F1F19] text-[#F3EFE6]'
+                ? 'border-[rgba(229,181,103,0.28)] bg-[#211410] text-[#E5B567]'
+                : 'border-[rgba(188,203,148,0.24)] bg-[#28130f] text-[#f3e8d3]'
           }`}
         >
           {toast.type === 'error' ? (
@@ -746,14 +746,14 @@ function Dashboard() {
           ) : toast.type === 'warn' ? (
             <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B567]" />
           ) : (
-            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#6EE7B7]" />
+            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#bccb94]" />
           )}
           <span className="flex-1 leading-snug">{toast.message}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="shrink-0 cursor-pointer text-[#8FA399] transition-colors hover:text-[#F3EFE6]"
+            className="shrink-0 cursor-pointer text-[#c0a98b] transition-colors hover:text-[#f3e8d3]"
           >
             <FiX className="h-4 w-4" />
           </button>

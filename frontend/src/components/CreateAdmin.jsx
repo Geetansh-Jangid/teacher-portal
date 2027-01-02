@@ -56,7 +56,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/80 p-4 md:backdrop-blur-[4px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#100705]/80 p-4 md:backdrop-blur-[4px]">
       <div
         role="dialog"
         aria-modal="true"
@@ -68,11 +68,11 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           <div>
             <h2
               id="create-admin-title"
-              className="font-serif text-[24px] leading-tight font-semibold text-[#F3EFE6]"
+              className="font-serif text-[24px] leading-tight font-semibold text-[#f3e8d3]"
             >
               Create Admin
             </h2>
-            <p className="mt-1 text-[13px] text-[#8FA399]">
+            <p className="mt-1 text-[13px] text-[#c0a98b]">
               Add a faculty or organizer account to the portal.
             </p>
           </div>
@@ -81,7 +81,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
             onClick={onClose}
             disabled={loading}
             aria-label="Close"
-            className="shrink-0 cursor-pointer rounded-none p-1.5 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
+            className="shrink-0 cursor-pointer rounded-none p-1.5 text-[#c0a98b] transition-colors hover:bg-white/[0.06] hover:text-[#f3e8d3] disabled:opacity-50"
           >
             <FiX className="h-4 w-4" />
           </button>
@@ -91,7 +91,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           <div>
             <label
               htmlFor="admin-name"
-              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
             >
               Name
             </label>
@@ -113,7 +113,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           <div>
             <label
               htmlFor="admin-email"
-              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
             >
               Email
             </label>
@@ -133,7 +133,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           <div>
             <label
               htmlFor="admin-password"
-              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
             >
               Password
             </label>
@@ -154,7 +154,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
           <div>
             <label
               htmlFor="admin-role"
-              className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
             >
               Role
             </label>
@@ -196,7 +196,7 @@ function CreateAdmin({ onClose, onAdminCreated }) {
               disabled={loading}
               className="ql-btn-primary h-9.5 px-4"
             >
-              {loading && <Loader size={13} color="#08130F" />}
+              {loading && <Loader size={13} color="#1a0c09" />}
               <span>{loading ? 'Creating...' : 'Create Admin'}</span>
             </button>
           </div>

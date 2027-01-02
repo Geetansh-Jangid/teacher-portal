@@ -1,80 +1,15 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiAlertCircle, FiArrowRight } from 'react-icons/fi';
 import apiClient from '../api/client';
 import { adminDataContext } from '../context/AdminContext';
-import { updateReveal } from '../utils/revealPointer';
-import Loader from '../components/Loader';
-
-const RAYS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
-
-function SunburstArch() {
-  return (
-    <svg
-      viewBox="0 0 500 540"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className="pointer-events-none absolute -top-12 left-1/2 hidden h-[540px] w-[500px] -translate-x-1/2 select-none lg:block"
-    >
-      {/* Clean static radial rays behind crest */}
-      <g>
-        {RAYS.map((deg, idx) => (
-          <line
-            key={deg}
-            x1="250"
-            y1={idx % 2 === 0 ? '82' : '90'}
-            x2="250"
-            y2={idx % 2 === 0 ? '30' : '44'}
-            stroke="#D1AD62"
-            strokeOpacity={idx % 2 === 0 ? '0.12' : '0.08'}
-            strokeWidth="0.9"
-            transform={`rotate(${deg} 250 146)`}
-          />
-        ))}
-        <circle
-          cx="250"
-          cy="146"
-          r="62"
-          stroke="#D1AD62"
-          strokeOpacity="0.14"
-          strokeWidth="0.9"
-        />
-      </g>
-
-      {/* Stepped cathedral arch frame */}
-      <path
-        d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
-        stroke="#D1AD62"
-        strokeOpacity="0.2"
-        strokeWidth="1"
-      />
-      <path
-        d="M42 524 V230 C42 126 134 44 250 44 C366 44 458 126 458 230 V524"
-        stroke="#D1AD62"
-        strokeOpacity="0.11"
-        strokeWidth="0.9"
-      />
-
-      {/* Bottom anchor rule */}
-      <line
-        x1="10"
-        y1="524"
-        x2="490"
-        y2="524"
-        stroke="#D1AD62"
-        strokeOpacity="0.2"
-        strokeWidth="1"
-      />
-    </svg>
-  );
-}
+import './Login.css';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
   const { setAdmin } = useContext(adminDataContext);
@@ -111,140 +46,57 @@ function Login() {
   };
 
   return (
-    <main className="deco-salon-bg relative flex min-h-screen items-center justify-center overflow-x-clip px-5 py-10 sm:px-8 lg:py-14">
-      <div
-        className="deco-fan-pattern pointer-events-none fixed inset-0"
-        aria-hidden="true"
-      />
-
-      <div
-        className="pointer-events-none fixed top-0 right-0 left-0 h-[1px] bg-[#C9A96E]/45"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 grid w-full max-w-[1020px] grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
-        {/* Left Brand Stage */}
-        <section className="animate-login-enter relative flex flex-col items-center text-center lg:py-10">
-          <SunburstArch />
-
-          <div className="relative z-10 flex max-w-[440px] flex-col items-center">
-            <img
-              src="/logo-f.png"
-              alt="JECRC Student Council"
-              decoding="async"
-              className="h-24 w-auto object-contain sm:h-28"
-            />
-
-            <h1 className="mt-5 font-serif text-[44px] leading-[1.02] font-semibold tracking-[-0.015em] text-[#F3EFE6] sm:text-[54px] lg:text-[62px]">
-              Renaissance{' '}
-              <span className="block text-[#C9A96E] italic lg:mt-1">&rsquo;27</span>
-            </h1>
-
-            <div className="deco-rule my-6 w-full max-w-[220px]" aria-hidden="true">
-              <span className="inline-block h-2 w-2 rotate-45 border border-[#C9A96E]/80 bg-[#0F1F19]" />
-            </div>
-
-            <p className="text-[14.5px] leading-relaxed text-[#8FA399] sm:text-[15px]">
-              Ticketing portal for pass issuance, roster dispatch, and gate verification.
-            </p>
-          </div>
-        </section>
-
-        {/* Right Sign-In Panel */}
-        <section
-          className="animate-login-enter mx-auto w-full max-w-[420px] lg:mx-0 lg:justify-self-end"
-          style={{ animationDelay: '0.08s' }}
-        >
-          <div
-            onPointerMove={updateReveal}
-            className="glass-panel rounded-none px-8 py-9 sm:px-10 sm:py-10"
-          >
-            <div className="relative z-[1]">
-              <div>
-                <h2 className="font-serif text-[30px] leading-tight font-semibold tracking-[-0.015em] text-[#F3EFE6]">
-                  Sign In
-                </h2>
-                <p className="mt-1.5 text-[13.5px] text-[#8FA399]">
-                  Use your assigned credentials to manage student passes.
-                </p>
+    <div className="sdc-login auth-page vintage-auth login-centred">
+      <main className="auth-shell">
+        <div className="auth-brand vintage-brand" aria-hidden="true">
+          <div className="brand-atmosphere">
+            <div className="roulette-scene">
+              <div className="roulette-wheel">
+                <div className="wheel-rim">
+                  <div className="wheel-number-ring" />
+                  <div className="wheel-spokes" />
+                  <div className="wheel-hub" />
+                </div>
               </div>
+              <div className="roulette-ball" />
+              <div className="wheel-shadow" />
+            </div>
+            <div className="scene-grain" />
+          </div>
+        </div>
 
-              <form className="mt-7 space-y-5" onSubmit={handleFormSubmit}>
-                {error && (
-                  <div
-                    role="alert"
-                    className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
-                  >
-                    <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                    <span>{error}</span>
-                  </div>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
-                  >
-                    Email address
-                  </label>
-                  <input
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    type="email"
-                    name="email"
-                    id="email"
-                    autoComplete="email"
-                    placeholder="name@college.edu"
-                    required
-                    className="ql-input h-11 px-3.5"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="password"
-                    className="mb-1.5 block text-[13px] font-medium text-[#C5D2CB]"
-                  >
-                    Password
-                  </label>
-                  <input
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    type="password"
-                    name="password"
-                    id="password"
-                    autoComplete="current-password"
-                    placeholder="Enter password"
-                    required
-                    className="ql-input h-11 px-3.5"
-                  />
-                </div>
-
-                <div className="pt-1">
-                  <button
-                    disabled={loading}
-                    type="submit"
-                    className="ql-btn-primary h-11 w-full px-5"
-                  >
-                    {loading ? (
-                      <>
-                        <Loader size={15} color="#08130F" />
-                        <span>Signing in...</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Enter Portal</span>
-                        <FiArrowRight className="h-4 w-4" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
+        <section className="auth-panel vintage-panel">
+          <div className="logo-stage">
+            <div aria-hidden="true" className="playing-card card-one"><span>♠</span><b>A</b><i>♠</i></div>
+            <div aria-hidden="true" className="playing-card card-two"><span>♦</span><b>K</b><i>♦</i></div>
+            <div aria-hidden="true" className="playing-card card-three"><span>♣</span><b>Q</b><i>♣</i></div>
+            <div className="centered-logo">
+              <img src="/logo-f.png" alt="JECRC Student Council" />
             </div>
           </div>
+          <div className="auth-card vintage-card">
+            <h2>Log in</h2>
+            <form id="login-form" onSubmit={handleFormSubmit}>
+              <label htmlFor="email">EMAIL</label>
+              <input id="email" name="email" type="email" placeholder="Email address" autoComplete="username" required
+                value={email} onChange={(e) => setEmail(e.target.value)} />
+              <label htmlFor="password">PASSWORD</label>
+              <div className="password-wrap">
+                <input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="Password" autoComplete="current-password" required
+                  value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="password-toggle" id="toggle-password" onClick={() => setShowPassword((v) => !v)}>
+                  {showPassword ? 'HIDE' : 'SHOW'}
+                </button>
+              </div>
+              <p className="form-error" id="login-error" role="alert">{error}</p>
+              <button className="btn btn-primary btn-wide vintage-submit" type="submit" id="login-submit" disabled={loading} aria-label={loading ? 'Signing in' : undefined}>
+                {loading ? '♠ ♦ ♣ ♥' : 'LOG IN'}
+              </button>
+            </form>
+          </div>
         </section>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 

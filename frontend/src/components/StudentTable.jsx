@@ -29,8 +29,8 @@ function TicketBadge({ student }) {
 
   if (state === 'processing') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(201,169,110,0.14)] px-2.5 py-0.5 text-[12px] font-medium text-[#C9A96E]">
-        <Loader size={10} color="#C9A96E" />
+      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(201,169,110,0.14)] px-2.5 py-0.5 text-[12px] font-medium text-[#c9a46f]">
+        <Loader size={10} color="#c9a46f" />
         <span>Sending</span>
       </span>
     );
@@ -38,8 +38,8 @@ function TicketBadge({ student }) {
 
   if (state === 'sent') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
-        <span className="h-1.5 w-1.5 rounded-none bg-[#6EE7B7]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(188,203,148,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#bccb94]">
+        <span className="h-1.5 w-1.5 rounded-none bg-[#bccb94]" aria-hidden="true" />
         <span>Sent</span>
       </span>
     );
@@ -368,9 +368,9 @@ function StudentTable({
     return (
       <div
         onPointerMove={updateReveal}
-        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#c0a98b]"
       >
-        <Loader size={18} color="#C9A96E" />
+        <Loader size={18} color="#c9a46f" />
         <span>Loading students...</span>
       </div>
     );
@@ -399,14 +399,14 @@ function StudentTable({
                 onClick={() => setStatusFilter(pill.id)}
                 className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? 'bg-[#152922] text-[#F3EFE6] shadow-[0_1px_2px_rgba(0,0,0,0.3)]'
-                    : 'text-[#8FA399] hover:text-[#F3EFE6]'
+                    ? 'bg-[#351a14] text-[#f3e8d3] shadow-[0_1px_2px_rgba(0,0,0,0.3)]'
+                    : 'text-[#c0a98b] hover:text-[#f3e8d3]'
                 }`}
               >
                 <span>{pill.label}</span>
                 <span
                   className={`text-[11.5px] tabular-nums ${
-                    active ? 'text-[#C9A96E]' : 'text-[#5E746A]'
+                    active ? 'text-[#c9a46f]' : 'text-[#93785c]'
                   }`}
                 >
                   {pill.count}
@@ -419,7 +419,7 @@ function StudentTable({
         {/* Search + Branch & Year Selects */}
         <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
           <div className="relative min-w-[180px] flex-1 lg:w-[220px] lg:flex-initial">
-            <FiSearch className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#5E746A]" />
+            <FiSearch className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#93785c]" />
             <input
               id="student-search"
               type="text"
@@ -465,7 +465,7 @@ function StudentTable({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-none px-2 text-[12.5px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6]"
+              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-none px-2 text-[12.5px] font-medium text-[#c0a98b] transition-colors hover:bg-white/[0.05] hover:text-[#f3e8d3]"
             >
               <FiX className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -476,9 +476,9 @@ function StudentTable({
 
       {/* Contextual Bulk Action Bar */}
       {validSelectedIds.size > 0 && (
-        <div className="relative z-[1] flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(214,186,124,0.14)] bg-[#152922]/85 px-4 py-2.5">
-          <p className="text-[13px] font-medium text-[#F3EFE6] tabular-nums">
-            <span className="text-[#C9A96E]">{validSelectedIds.size}</span> selected
+        <div className="relative z-[1] flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(214,186,124,0.14)] bg-[#351a14]/85 px-4 py-2.5">
+          <p className="text-[13px] font-medium text-[#f3e8d3] tabular-nums">
+            <span className="text-[#c9a46f]">{validSelectedIds.size}</span> selected
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -496,7 +496,7 @@ function StudentTable({
               className="ql-btn-primary h-8 px-3.5 text-[12.5px]"
             >
               {bulkSending ? (
-                <Loader size={12} color="#08130F" />
+                <Loader size={12} color="#1a0c09" />
               ) : (
                 <FiMail className="h-3.5 w-3.5" />
               )}
@@ -510,7 +510,7 @@ function StudentTable({
       <div className="relative z-[1] overflow-x-auto">
         <table className="w-full min-w-[820px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#7A9085]">
+            <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#a98f73]">
               <th className="w-11 px-4 py-3 text-center">
                 <input
                   type="checkbox"
@@ -538,12 +538,12 @@ function StudentTable({
               <tr>
                 <td colSpan="8" className="px-6 py-16 text-center">
                   <div className="mx-auto flex max-w-sm flex-col items-center">
-                    <h3 className="text-[16px] font-semibold text-[#F3EFE6]">
+                    <h3 className="text-[16px] font-semibold text-[#f3e8d3]">
                       {students.length === 0
                         ? 'No students yet'
                         : 'No matching students'}
                     </h3>
-                    <p className="mt-1 text-[13.5px] text-[#8FA399]">
+                    <p className="mt-1 text-[13.5px] text-[#c0a98b]">
                       {students.length === 0
                         ? 'Upload an Excel file or add a student to begin issuing passes.'
                         : 'Clear your filters or try a different search term.'}
@@ -556,7 +556,7 @@ function StudentTable({
                           disabled={uploadingExcel}
                           className="ql-btn-secondary h-9 px-3.5 text-[13px]"
                         >
-                          <FiUpload className="h-3.5 w-3.5 text-[#8FA399]" />
+                          <FiUpload className="h-3.5 w-3.5 text-[#c0a98b]" />
                           <span>Upload Excel</span>
                         </button>
                       )}
@@ -585,8 +585,8 @@ function StudentTable({
                     key={student._id}
                     className={`transition-colors ${
                       isSelected
-                        ? 'bg-[#152922] shadow-[inset_2px_0_0_#C9A96E]'
-                        : 'hover:bg-[#152922]/80'
+                        ? 'bg-[#351a14] shadow-[inset_2px_0_0_#c9a46f]'
+                        : 'hover:bg-[#351a14]/80'
                     }`}
                   >
                     <td className="px-4 py-4 text-center">
@@ -598,22 +598,22 @@ function StudentTable({
                         className="ql-checkbox"
                       />
                     </td>
-                    <td className="px-4 py-4 text-[14.5px] font-medium text-[#F3EFE6]">
+                    <td className="px-4 py-4 text-[14.5px] font-medium text-[#f3e8d3]">
                       {student.name}
                     </td>
-                    <td className="px-4 py-4 text-[13.5px] text-[#8FA399]">
+                    <td className="px-4 py-4 text-[13.5px] text-[#c0a98b]">
                       {student.email}
                     </td>
-                    <td className="px-4 py-4 text-[13.5px] text-[#8FA399] tabular-nums">
+                    <td className="px-4 py-4 text-[13.5px] text-[#c0a98b] tabular-nums">
                       {student.studentId}
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB]">
+                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#ddcab0]">
                         {student.branch}
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB] tabular-nums">
+                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#ddcab0] tabular-nums">
                         {student.Year}
                       </span>
                     </td>
@@ -632,7 +632,7 @@ function StudentTable({
                               ? `Resend or toggle ticket for ${student.name}`
                               : `Send ticket to ${student.name}`
                           }
-                          className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="cursor-pointer rounded-none p-2 text-[#c0a98b] transition-colors hover:bg-white/[0.06] hover:text-[#f3e8d3] disabled:cursor-not-allowed disabled:opacity-40"
                         >
                           <FiMail className="h-4 w-4" />
                         </button>
@@ -641,7 +641,7 @@ function StudentTable({
                           onClick={() => handleDelete(student._id)}
                           title="Delete student"
                           aria-label={`Delete ${student.name}`}
-                          className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
+                          className="cursor-pointer rounded-none p-2 text-[#c0a98b] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
                         >
                           <FiTrash2 className="h-4 w-4" />
                         </button>
@@ -656,7 +656,7 @@ function StudentTable({
       </div>
 
       {filteredStudents.length > 0 && (
-        <div className="relative z-[1] border-t border-[rgba(214,186,124,0.08)] px-4 py-3 text-[12.5px] text-[#5E746A] tabular-nums">
+        <div className="relative z-[1] border-t border-[rgba(214,186,124,0.08)] px-4 py-3 text-[12.5px] text-[#93785c] tabular-nums">
           Showing {filteredStudents.length} of {students.length} students
         </div>
       )}

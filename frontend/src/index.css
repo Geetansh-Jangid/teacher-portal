@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* Quiet Luxury Dark-Emerald Surface System */
-  --color-canvas: #08130f;
-  --color-surface: #0f1f19;
-  --color-elevated: #152922;
+  /* Quiet Luxury Walnut Surface System */
+  --color-canvas: #1a0c09;
+  --color-surface: #28130f;
+  --color-elevated: #351a14;
   --color-border-hairline: rgba(214, 186, 124, 0.12);
   --color-border-focus: rgba(214, 186, 124, 0.24);
-  --color-ivory: #f3efe6;
-  --color-ivory-hover: #e5dec9;
-  --color-sage: #8fa399;
-  --color-meta: #5e746a;
-  --color-gold-accent: #c9a96e;
+  --color-ivory: #f3e8d3;
+  --color-ivory-hover: #e6d6b8;
+  --color-sage: #c0a98b;
+  --color-meta: #93785c;
+  --color-gold-accent: #c9a46f;
 
   /* Typography */
   --font-display: "Playfair Display", Georgia, serif;
@@ -24,8 +24,8 @@
   body,
   #root {
     min-height: 100%;
-    background-color: #08130f;
-    color: #f3efe6;
+    background-color: #1a0c09;
+    color: #f3e8d3;
     font-family: var(--font-sans);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -47,13 +47,13 @@
   }
 }
 
-/* Dashboard obsidian-emerald canvas: single restrained top ambient glow */
+/* Dashboard walnut canvas: single restrained top ambient glow */
 .obsidian-canvas {
-  background-color: #08130f;
+  background-color: #1a0c09;
   background-image: radial-gradient(
     ellipse 75% 42% at 50% 0%,
-    rgba(24, 58, 44, 0.35) 0%,
-    rgba(8, 19, 15, 0) 70%
+    rgba(110, 52, 34, 0.35) 0%,
+    rgba(26, 12, 9, 0) 70%
   );
   background-repeat: no-repeat;
 }
@@ -64,8 +64,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    background-color: #f3efe6;
-    color: #08130f;
+    background-color: #f3e8d3;
+    color: #1a0c09;
     border-radius: 0;
     font-size: 13.5px;
     font-weight: 500;
@@ -74,7 +74,7 @@
   }
 
   .ql-btn-primary:hover:not(:disabled) {
-    background-color: #e5dec9;
+    background-color: #e6d6b8;
   }
 
   .ql-btn-primary:active:not(:disabled) {
@@ -92,7 +92,7 @@
     justify-content: center;
     gap: 0.45rem;
     background-color: rgba(255, 255, 255, 0.04);
-    color: #f3efe6;
+    color: #f3e8d3;
     border: 1px solid rgba(243, 239, 230, 0.16);
     border-radius: 0;
     font-size: 13.5px;
@@ -113,8 +113,8 @@
 
   .ql-input {
     width: 100%;
-    background-color: #152922;
-    color: #f3efe6;
+    background-color: #351a14;
+    color: #f3e8d3;
     border: 1px solid rgba(214, 186, 124, 0.12);
     border-radius: 0;
     font-size: 13.5px;
@@ -122,7 +122,7 @@
   }
 
   .ql-input::placeholder {
-    color: #5e746a;
+    color: #93785c;
   }
 
   .ql-input:hover:not(:disabled) {
@@ -143,15 +143,15 @@
   .ql-select {
     appearance: none;
     -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238FA399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c0a98b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.65rem center;
     padding-right: 2rem;
   }
 
   .ql-select option {
-    background-color: #0f1f19;
-    color: #f3efe6;
+    background-color: #28130f;
+    color: #f3e8d3;
   }
 
   /* Glassmorphic panel — desktop uses crisp lightweight blur + reveal shine;
@@ -159,7 +159,7 @@
   .glass-panel {
     position: relative;
     contain: layout style;
-    background-color: rgba(15, 31, 25, 0.9);
+    background-color: rgba(40, 19, 15, 0.9);
     border: 1px solid rgba(214, 186, 124, 0.14);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
     transition: border-color 180ms ease;
@@ -167,7 +167,7 @@
 
   @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
     .glass-panel {
-      background-color: rgba(15, 31, 25, 0.72);
+      background-color: rgba(40, 19, 15, 0.72);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
@@ -222,12 +222,12 @@
 
   /* Lightweight frosted chrome (header/footer/modal backdrop): solid on mobile */
   .glass-chrome {
-    background-color: rgba(8, 19, 15, 0.94);
+    background-color: rgba(26, 12, 9, 0.94);
   }
 
   @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
     .glass-chrome {
-      background-color: rgba(8, 19, 15, 0.76);
+      background-color: rgba(26, 12, 9, 0.76);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
@@ -255,16 +255,16 @@
 
 .ql-checkbox:checked,
 .ql-checkbox:indeterminate {
-  background-color: #c9a96e;
-  border-color: #c9a96e;
+  background-color: #c9a46f;
+  border-color: #c9a46f;
 }
 
 .ql-checkbox:checked::before {
   content: "";
   width: 8px;
   height: 4.5px;
-  border-left: 1.75px solid #08130f;
-  border-bottom: 1.75px solid #08130f;
+  border-left: 1.75px solid #1a0c09;
+  border-bottom: 1.75px solid #1a0c09;
   transform: rotate(-45deg) translate(0.5px, -0.5px);
 }
 
@@ -272,14 +272,14 @@
   content: "";
   width: 7px;
   height: 1.75px;
-  background-color: #08130f;
+  background-color: #1a0c09;
 }
 
 /* Login Page Salon Background */
 .deco-salon-bg {
   background-color: #102d23;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(24, 59, 45, 0.92) 0%, rgba(16, 45, 35, 0.96) 65%, #0c221b 100%),
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(89, 34, 27, 0.92) 0%, rgba(16, 45, 35, 0.96) 65%, #0c221b 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='60' viewBox='0 0 96 60'%3E%3Cg fill='none' stroke='%23D1AD62' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M0 60 A48 48 0 0 1 96 60'/%3E%3Cpath d='M10 60 A38 38 0 0 1 86 60'/%3E%3Cpath d='M20 60 A28 28 0 0 1 76 60'/%3E%3Cpath d='M30 60 A18 18 0 0 1 66 60'/%3E%3Cline x1='48' y1='12' x2='48' y2='60'/%3E%3Cpath d='M-48 30 A48 48 0 0 1 48 30'/%3E%3Cpath d='M48 30 A48 48 0 0 1 144 30'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, 96px 60px;
 }
@@ -351,7 +351,7 @@
 }
 
 :focus-visible {
-  outline: 2px solid #c9a96e;
+  outline: 2px solid #c9a46f;
   outline-offset: 2px;
 }
 

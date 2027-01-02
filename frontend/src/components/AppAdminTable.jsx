@@ -46,9 +46,9 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
     return (
       <div
         onPointerMove={updateReveal}
-        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#c0a98b]"
       >
-        <Loader size={18} color="#C9A96E" />
+        <Loader size={18} color="#c9a46f" />
         <span>Loading app admins...</span>
       </div>
     );
@@ -62,7 +62,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
       <div className="relative z-[1] overflow-x-auto">
         <table className="w-full min-w-[680px] border-collapse text-left">
           <thead>
-            <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#7A9085]">
+            <tr className="border-b border-[rgba(214,186,124,0.08)] bg-white/[0.02] text-[12px] font-medium text-[#a98f73]">
               <th className="px-5 py-3 font-medium">Name</th>
               <th className="px-5 py-3 font-medium">Email</th>
               <th className="px-5 py-3 font-medium">Status</th>
@@ -75,10 +75,10 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
             {appAdmins.length === 0 ? (
               <tr>
                 <td colSpan="5" className="px-6 py-16 text-center">
-                  <h3 className="text-[16px] font-semibold text-[#F3EFE6]">
+                  <h3 className="text-[16px] font-semibold text-[#f3e8d3]">
                     No app admins found
                   </h3>
-                  <p className="mt-1 text-[13.5px] text-[#8FA399]">
+                  <p className="mt-1 text-[13.5px] text-[#c0a98b]">
                     Use Create App Admin to add a mobile QR scanner account.
                   </p>
                 </td>
@@ -87,28 +87,28 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
               appAdmins.map((appAdmin) => (
                 <tr
                   key={appAdmin._id}
-                  className="transition-colors hover:bg-[#152922]/80"
+                  className="transition-colors hover:bg-[#351a14]/80"
                 >
-                  <td className="px-5 py-4 text-[14.5px] font-medium text-[#F3EFE6]">
+                  <td className="px-5 py-4 text-[14.5px] font-medium text-[#f3e8d3]">
                     {appAdmin.name}
                   </td>
-                  <td className="px-5 py-4 text-[13.5px] text-[#8FA399]">
+                  <td className="px-5 py-4 text-[13.5px] text-[#c0a98b]">
                     {appAdmin.email}
                   </td>
                   <td className="px-5 py-4">
                     {appAdmin.isLoggedIn ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
-                        <span className="h-1.5 w-1.5 rounded-none bg-[#6EE7B7]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(188,203,148,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#bccb94]">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#bccb94]" aria-hidden="true" />
                         <span>Active</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#8FA399]">
-                        <span className="h-1.5 w-1.5 rounded-none bg-[#5E746A]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#c0a98b]">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#93785c]" aria-hidden="true" />
                         <span>Offline</span>
                       </span>
                     )}
                   </td>
-                  <td className="px-5 py-4 text-[13.5px] text-[#8FA399] tabular-nums">
+                  <td className="px-5 py-4 text-[13.5px] text-[#c0a98b] tabular-nums">
                     {appAdmin.createdAt
                       ? new Date(appAdmin.createdAt).toLocaleDateString()
                       : '-'}
@@ -119,7 +119,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
                       onClick={() => handleDelete(appAdmin._id)}
                       title="Delete app admin"
                       aria-label={`Delete ${appAdmin.name}`}
-                      className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
+                      className="cursor-pointer rounded-none p-2 text-[#c0a98b] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
                     >
                       <FiTrash2 className="h-4 w-4" />
                     </button>
@@ -132,7 +132,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
       </div>
 
       {appAdmins.length > 0 && (
-        <div className="relative z-[1] border-t border-[rgba(214,186,124,0.08)] px-5 py-3 text-[12.5px] text-[#5E746A] tabular-nums">
+        <div className="relative z-[1] border-t border-[rgba(214,186,124,0.08)] px-5 py-3 text-[12.5px] text-[#93785c] tabular-nums">
           {appAdmins.length} {appAdmins.length === 1 ? 'account' : 'accounts'}
         </div>
       )}
