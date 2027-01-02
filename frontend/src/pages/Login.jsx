@@ -1,14 +1,15 @@
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../api/client';
 import { adminDataContext } from '../context/AdminContext';
-import Loader from '../components/Loader';
+import './Login.css';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const navigate = useNavigate();
   const { setAdmin } = useContext(adminDataContext);
@@ -34,7 +35,8 @@ function Login() {
       }
     } catch (err) {
       setError(
-        err.response?.data?.msg ||
+        err.response?.data?.errors?.[0]?.msg ||
+          err.response?.data?.msg ||
           err.response?.data?.message ||
           'Sign in failed. Check credentials and try again.'
       );
@@ -44,75 +46,57 @@ function Login() {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-[#111216] px-6 py-12 text-[#F8F9FA]">
-      <div className="w-full max-w-md rounded-[2px] border border-[#2C303A] bg-[#181A20] p-8">
-        <div className="mb-6 border-b border-[#2C303A] pb-5">
-          <h1 className="text-2xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
-            SDC Ticketing Portal
-          </h1>
-          <p className="mt-1.5 text-[15px] text-[#B0B6C3]">
-            Sign in with your faculty or admin credentials.
-          </p>
+    <div className="sdc-login auth-page vintage-auth login-centred">
+      <main className="auth-shell">
+        <div className="auth-brand vintage-brand" aria-hidden="true">
+          <div className="brand-atmosphere">
+            <div className="roulette-scene">
+              <div className="roulette-wheel">
+                <div className="wheel-rim">
+                  <div className="wheel-number-ring" />
+                  <div className="wheel-spokes" />
+                  <div className="wheel-hub" />
+                </div>
+              </div>
+              <div className="roulette-ball" />
+              <div className="wheel-shadow" />
+            </div>
+            <div className="scene-grain" />
+          </div>
         </div>
 
-        <form className="space-y-5" onSubmit={handleFormSubmit}>
-          {error && (
-            <div
-              role="alert"
-              className="rounded-[2px] border border-[#D92B4B]/50 bg-[#D92B4B]/15 px-4 py-3 text-sm text-[#F8F9FA]"
-            >
-              {error}
+        <section className="auth-panel vintage-panel">
+          <div className="logo-stage">
+            <div aria-hidden="true" className="playing-card card-one"><span>♠</span><b>A</b><i>♠</i></div>
+            <div aria-hidden="true" className="playing-card card-two"><span>♦</span><b>K</b><i>♦</i></div>
+            <div aria-hidden="true" className="playing-card card-three"><span>♣</span><b>Q</b><i>♣</i></div>
+            <div className="centered-logo">
+              <img src="/logo-f.png" alt="JECRC Student Council" />
             </div>
-          )}
-
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-1.5 block text-sm font-medium text-[#B0B6C3]"
-            >
-              Email
-            </label>
-            <input
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              type="email"
-              name="email"
-              id="email"
-              placeholder="name@college.edu"
-              required
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B]"
-            />
           </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              className="mb-1.5 block text-sm font-medium text-[#B0B6C3]"
-            >
-              Password
-            </label>
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              name="password"
-              id="password"
-              placeholder="Enter password"
-              required
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B]"
-            />
+          <div className="auth-card vintage-card">
+            <h2>Log in</h2>
+            <form id="login-form" onSubmit={handleFormSubmit}>
+              <label htmlFor="email">EMAIL</label>
+              <input id="email" name="email" type="email" placeholder="Email address" autoComplete="username" required
+                value={email} onChange={(e) => setEmail(e.target.value)} />
+              <label htmlFor="password">PASSWORD</label>
+              <div className="password-wrap">
+                <input id="password" name="password" type={showPassword ? 'text' : 'password'} placeholder="Password" autoComplete="current-password" required
+                  value={password} onChange={(e) => setPassword(e.target.value)} />
+                <button type="button" className="password-toggle" id="toggle-password" onClick={() => setShowPassword((v) => !v)}>
+                  {showPassword ? 'HIDE' : 'SHOW'}
+                </button>
+              </div>
+              <p className="form-error" id="login-error" role="alert">{error}</p>
+              <button className="btn btn-primary btn-wide vintage-submit" type="submit" id="login-submit" disabled={loading} aria-label={loading ? 'Signing in' : undefined}>
+                {loading ? '♠ ♦ ♣ ♥' : 'LOG IN'}
+              </button>
+            </form>
           </div>
-
-          <button
-            disabled={loading}
-            type="submit"
-            className="flex h-12 w-full items-center justify-center rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-6 text-[15px] font-semibold text-[#111216] transition-colors hover:bg-[#F0C75E] disabled:opacity-60"
-          >
-            {loading ? <Loader size={16} color="#111216" /> : 'Sign In'}
-          </button>
-        </form>
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
   );
 }
 

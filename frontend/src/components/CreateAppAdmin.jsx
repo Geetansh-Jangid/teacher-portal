@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
-import { FiX } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+import { FiAlertCircle, FiX } from 'react-icons/fi';
 import apiClient from '../api/client';
+import { updateReveal } from '../utils/revealPointer';
 import Loader from './Loader';
 
 function CreateAppAdmin({ onClose, onAppAdminCreated }) {
@@ -11,6 +12,14 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && !loading) onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [loading, onClose]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,95 +57,121 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-lg rounded-[2px] border border-[#2C303A] bg-[#181A20] p-6 sm:p-8">
-        <div className="mb-6 flex items-start justify-between border-b border-[#2C303A] pb-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#100705]/80 p-4 md:backdrop-blur-[4px]">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-app-admin-title"
+        onPointerMove={updateReveal}
+        className="animate-modal-enter glass-panel w-full max-w-[440px] overflow-hidden rounded-none shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+      >
+        <div className="relative z-[1] flex items-start justify-between gap-4 border-b border-[rgba(214,186,124,0.08)] px-6 py-5">
           <div>
-            <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+            <h2
+              id="create-app-admin-title"
+              className="font-serif text-[24px] leading-tight font-semibold text-[#f3e8d3]"
+            >
               Create App Admin
             </h2>
-            <p className="mt-1 text-sm text-[#B0B6C3]">
-              Create an account for the mobile scanner app.
+            <p className="mt-1 text-[13px] text-[#c0a98b]">
+              Add a mobile QR scanner account for gate check-in.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
+            disabled={loading}
             aria-label="Close"
-            className="rounded-[2px] p-1 text-[#B0B6C3] transition-colors hover:text-[#F8F9FA]"
+            className="shrink-0 cursor-pointer rounded-none p-1.5 text-[#c0a98b] transition-colors hover:bg-white/[0.06] hover:text-[#f3e8d3] disabled:opacity-50"
           >
-            <FiX className="h-5 w-5" />
+            <FiX className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="relative z-[1] space-y-4 px-6 py-5">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
+            <label
+              htmlFor="app-admin-name"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
+            >
               Name
             </label>
             <input
+              id="app-admin-name"
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Enter name"
+              placeholder="Scanner account name"
               disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
+              className="ql-input h-10 px-3.5"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
+            <label
+              htmlFor="app-admin-email"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
+            >
               Email
             </label>
             <input
+              id="app-admin-email"
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              placeholder="Enter email"
+              placeholder="scanner@college.edu"
               disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
+              className="ql-input h-10 px-3.5"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-[#B0B6C3]">
+            <label
+              htmlFor="app-admin-password"
+              className="mb-1.5 block text-[13px] font-medium text-[#ddcab0]"
+            >
               Password
             </label>
             <input
+              id="app-admin-password"
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Enter password"
               disabled={loading}
-              className="h-12 w-full rounded-[2px] border border-[#353A47] bg-[#121318] px-4 text-[15px] text-[#F8F9FA] placeholder-[#B0B6C3]/60 outline-none focus:border-[#E5B84B] focus:ring-1 focus:ring-[#E5B84B] disabled:opacity-50"
+              className="ql-input h-10 px-3.5"
             />
           </div>
 
           {error && (
-            <div className="rounded-[2px] border border-[#D92B4B]/50 bg-[#D92B4B]/15 px-4 py-3 text-sm text-[#F8F9FA]">
-              {error}
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
+            >
+              <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-2.5 border-t border-[rgba(214,186,124,0.08)] pt-4">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="h-12 rounded-[2px] border border-[#2C303A] bg-[#121318] px-6 text-[15px] font-medium text-[#B0B6C3] transition-colors hover:text-[#F8F9FA] disabled:opacity-50"
+              className="ql-btn-secondary h-9.5 px-4"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-6 text-[15px] font-semibold text-[#111216] transition-colors hover:bg-[#F0C75E] disabled:opacity-60"
+              className="ql-btn-primary h-9.5 px-4"
             >
-              {loading && <Loader size={15} color="#111216" />}
-              {loading ? 'Creating...' : 'Create App Admin'}
+              {loading && <Loader size={13} color="#1a0c09" />}
+              <span>{loading ? 'Creating...' : 'Create App Admin'}</span>
             </button>
           </div>
         </form>

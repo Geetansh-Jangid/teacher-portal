@@ -1,13 +1,13 @@
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  FiBarChart2,
+  FiAlertTriangle,
+  FiCheckCircle,
   FiLogOut,
   FiPlus,
-  FiShield,
-  FiSmartphone,
+  FiRefreshCw,
   FiUpload,
-  FiUsers,
+  FiX,
 } from 'react-icons/fi';
 import apiClient from '../api/client';
 import { adminDataContext } from '../context/AdminContext';
@@ -17,7 +17,11 @@ import AppAdminTable from '../components/AppAdminTable';
 import CreateStudent from '../components/CreateStudent';
 import CreateAdmin from '../components/CreateAdmin';
 import CreateAppAdmin from '../components/CreateAppAdmin';
+import CasinoMark from '../components/CasinoMark';
 import Loader from '../components/Loader';
+import PokerChipMark from '../components/PokerChipMark';
+import SalonBackdrop from '../components/SalonBackdrop';
+import { updateReveal } from '../utils/revealPointer';
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -26,10 +30,18 @@ function Dashboard() {
   const roleLabel = isSuperAdmin ? 'Super Admin' : 'Admin';
   const rawName = (admin?.name || '').trim();
   const showSeparateName =
-    rawName.length > 0 && rawName.toLowerCase() !== roleLabel.toLowerCase() && rawName.toLowerCase() !== (admin?.role || '').toLowerCase();
+    rawName.length > 0 &&
+    rawName.toLowerCase() !== roleLabel.toLowerCase() &&
+    rawName.toLowerCase() !== (admin?.role || '').toLowerCase();
 
   const [activeSection, setActiveSection] = useState('students');
-  const [studentStats, setStudentStats] = useState({ total: 0, sent: 0, pending: 0 });
+  const [studentStats, setStudentStats] = useState({
+    total: 0,
+    sent: 0,
+    pending: 0,
+    failed: 0,
+    processing: 0,
+  });
   const [studentRefreshKey, setStudentRefreshKey] = useState(0);
   const [adminRefreshKey, setAdminRefreshKey] = useState(0);
   const [appAdminRefreshKey, setAppAdminRefreshKey] = useState(0);
@@ -46,6 +58,22 @@ function Dashboard() {
   const [statsError, setStatsError] = useState('');
 
   const [loggingOut, setLoggingOut] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+
+  const showToast = useCallback((message, type = 'success') => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ message, type, id: Date.now() });
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 4500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const handleStatsChange = useCallback((nextStats) => {
     setStudentStats(nextStats);
@@ -66,10 +94,28 @@ function Dashboard() {
   }, [isSuperAdmin]);
 
   useEffect(() => {
-    if (activeSection === 'stats' && isSuperAdmin) {
-      fetchOverviewStats();
-    }
-  }, [activeSection, isSuperAdmin, fetchOverviewStats]);
+    if (activeSection !== 'stats' || !isSuperAdmin) return undefined;
+    let active = true;
+    apiClient
+      .get('/stats')
+      .then((response) => {
+        if (active) {
+          setStats(response.data?.stats || null);
+          setStatsError('');
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setStatsError(error.response?.data?.msg || 'Failed to load statistics.');
+        }
+      })
+      .finally(() => {
+        if (active) setStatsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [activeSection, isSuperAdmin]);
 
   const handleExcelButtonClick = () => {
     if (uploadingExcel) return;
@@ -91,18 +137,15 @@ function Dashboard() {
       });
 
       const summary = response.data?.summary;
-      alert(
-        `Excel uploaded successfully!\n\n` +
-          `Total rows: ${summary?.totalRows ?? 0}\n` +
-          `Inserted: ${summary?.inserted ?? 0}\n` +
-          `Skipped: ${summary?.skipped ?? 0}\n` +
-          `Duplicates: ${summary?.duplicateSkipped ?? 0}`
+      showToast(
+        `Excel imported: ${summary?.inserted ?? 0} added, ${summary?.skipped ?? 0} skipped, ${summary?.duplicateSkipped ?? 0} duplicates (${summary?.totalRows ?? 0} total).`,
+        (summary?.inserted ?? 0) > 0 ? 'success' : 'warn'
       );
 
       setStudentRefreshKey((prev) => prev + 1);
     } catch (error) {
       console.error('Excel upload failed:', error.response?.data || error.message);
-      alert(error.response?.data?.msg || 'Excel upload failed');
+      showToast(error.response?.data?.msg || 'Excel upload failed', 'error');
     } finally {
       setUploadingExcel(false);
     }
@@ -111,16 +154,19 @@ function Dashboard() {
   const handleStudentCreated = () => {
     setShowCreateStudent(false);
     setStudentRefreshKey((prev) => prev + 1);
+    showToast('Student added.', 'success');
   };
 
   const handleAdminCreated = () => {
     setShowCreateAdmin(false);
     setAdminRefreshKey((prev) => prev + 1);
+    showToast('Admin account created.', 'success');
   };
 
   const handleAppAdminCreated = () => {
     setShowCreateAppAdmin(false);
     setAppAdminRefreshKey((prev) => prev + 1);
+    showToast('Scanner app admin created.', 'success');
   };
 
   const handleLogout = async () => {
@@ -139,15 +185,22 @@ function Dashboard() {
 
   const tabs = isSuperAdmin
     ? [
-        { id: 'students', label: 'Students', icon: FiUsers },
-        { id: 'admins', label: 'Admins', icon: FiShield },
-        { id: 'appAdmins', label: 'App Admins', icon: FiSmartphone },
-        { id: 'stats', label: 'Stats / Overview', icon: FiBarChart2 },
+        { id: 'students', label: 'Students' },
+        { id: 'admins', label: 'Admins' },
+        { id: 'appAdmins', label: 'App Admins' },
+        { id: 'stats', label: 'Stats' },
       ]
-    : [{ id: 'students', label: 'Students', icon: FiUsers }];
+    : [];
+
+  const sentPct =
+    studentStats.total > 0
+      ? Math.round((studentStats.sent / studentStats.total) * 100)
+      : 0;
 
   return (
-    <div className="min-h-screen bg-[#111216] text-[#F8F9FA]">
+    <div className="obsidian-canvas relative flex min-h-screen flex-col text-[#f3e8d3]">
+      <SalonBackdrop />
+
       <input
         ref={fileInputRef}
         type="file"
@@ -156,135 +209,232 @@ function Dashboard() {
         className="hidden"
       />
 
-      {/* Header */}
-      <header className="border-b border-[#2C303A] bg-[#181A20]">
-        <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-6 px-8 py-4">
-          <div className="flex items-baseline gap-3.5">
-            <h1 className="text-lg font-bold tracking-[-0.02em] text-[#F8F9FA]">
-              SDC Ticketing Portal
-            </h1>
+      {/* Unified Sticky Top Bar (64px) */}
+      <header className="glass-chrome sticky top-0 z-30 border-b border-[rgba(214,186,124,0.12)]">
+        <div className="mx-auto flex h-16 w-full max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8">
+          {/* Left: Brand */}
+          <div className="flex min-w-0 items-baseline truncate">
+            <span className="font-serif text-[21px] leading-none font-semibold tracking-[-0.01em] text-[#f3e8d3]">
+              Renaissance <span className="text-[#c9a46f] italic">&rsquo;27</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-2.5 sm:flex">
-              {showSeparateName ? (
-                <>
-                  <span className="text-[15px] font-medium text-[#F8F9FA]">
-                    {rawName}
-                  </span>
-                  <span className="rounded-[2px] border border-[#2C303A] bg-[#111216] px-2.5 py-1 font-mono text-xs font-medium text-[#B0B6C3]">
-                    {roleLabel}
-                  </span>
-                </>
-              ) : (
-                <span className="rounded-[2px] border border-[#2C303A] bg-[#111216] px-2.5 py-1 text-sm font-medium text-[#F8F9FA]">
-                  {roleLabel}
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="inline-flex h-10 items-center gap-2 rounded-[2px] border border-[#2C303A] bg-[#111216] px-4 text-sm font-medium text-[#F8F9FA] transition-colors hover:border-[#4B5263] hover:bg-[#1F222A] disabled:opacity-50"
+          {/* Center: Navigation (Super Admin only, desktop) */}
+          {isSuperAdmin && (
+            <nav
+              aria-label="Portal sections"
+              className="hidden h-full items-center gap-7 md:flex"
             >
-              <FiLogOut className="h-4 w-4 text-[#B0B6C3]" />
-              <span>Logout</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Navigation Tabs (Super Admin only) */}
-        {isSuperAdmin && (
-          <nav className="border-t border-[#2C303A] bg-[#111216]">
-            <div className="mx-auto flex w-full max-w-[1400px] items-center gap-2 overflow-x-auto px-8">
               {tabs.map((tab) => {
-                const Icon = tab.icon;
                 const active = activeSection === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setActiveSection(tab.id)}
-                    className={`inline-flex h-12 shrink-0 items-center gap-2 border-b-2 px-4 text-[15px] font-medium transition-colors ${
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => {
+                      if (tab.id === 'stats' && !stats) setStatsLoading(true);
+                      setActiveSection(tab.id);
+                    }}
+                    className={`relative flex h-full cursor-pointer items-center text-[14px] font-medium transition-colors ${
                       active
-                        ? 'border-[#E5B84B] text-[#F8F9FA]'
-                        : 'border-transparent text-[#B0B6C3] hover:text-[#F8F9FA]'
+                        ? 'text-[#f3e8d3]'
+                        : 'text-[#c0a98b] hover:text-[#f3e8d3]'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
                     {tab.label}
+                    {active && (
+                      <span
+                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#c9a46f]"
+                        aria-hidden="true"
+                      />
+                    )}
                   </button>
                 );
               })}
-            </div>
+            </nav>
+          )}
+
+          {/* Right: Identity & Logout */}
+          <div className="flex shrink-0 items-center gap-3">
+            {showSeparateName && (
+              <span className="hidden text-[13px] text-[#c0a98b] lg:inline">
+                {rawName}
+              </span>
+            )}
+            <span className="hidden rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#ddcab0] sm:inline-flex">
+              {roleLabel}
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[13px] font-medium text-[#c0a98b] transition-colors hover:bg-white/[0.05] hover:text-[#f3e8d3] disabled:opacity-50"
+            >
+              <FiLogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Strip (Super Admin only) */}
+        {isSuperAdmin && (
+          <nav
+            aria-label="Portal sections"
+            className="flex items-center gap-5 overflow-x-auto border-t border-[rgba(214,186,124,0.08)] px-5 md:hidden"
+          >
+            {tabs.map((tab) => {
+              const active = activeSection === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => {
+                    if (tab.id === 'stats' && !stats) setStatsLoading(true);
+                    setActiveSection(tab.id);
+                  }}
+                  className={`relative shrink-0 cursor-pointer py-2.5 text-[13.5px] font-medium transition-colors ${
+                    active
+                      ? 'text-[#f3e8d3]'
+                      : 'text-[#c0a98b] hover:text-[#f3e8d3]'
+                  }`}
+                >
+                  {tab.label}
+                  {active && (
+                    <span
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#c9a46f]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </nav>
         )}
       </header>
 
-      {/* Main */}
-      <main className="mx-auto w-full max-w-[1400px] px-8 py-8">
+      {/* Main Content */}
+      <main className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 px-5 py-8 sm:px-8">
         {/* STUDENTS */}
         {activeSection === 'students' && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            {/* Compact Page Header */}
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   Students
-                </h2>
-                <p className="mt-1 text-[15px] text-[#B0B6C3]">
-                  Select rows with checkboxes to send or resend tickets.
+                </h1>
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
+                  Select students to issue or resend passes individually or in bulk.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleExcelButtonClick}
                   disabled={uploadingExcel}
-                  className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 text-[15px] font-medium text-[#F8F9FA] transition-colors hover:border-[#4B5263] hover:bg-[#1F222A] disabled:opacity-50"
+                  className="ql-btn-secondary h-9.5 px-4"
                 >
-                  {uploadingExcel ? <Loader size={14} /> : <FiUpload className="h-4 w-4" />}
-                  {uploadingExcel ? 'Uploading...' : 'Upload Excel'}
+                  {uploadingExcel ? (
+                    <Loader size={14} color="#f3e8d3" />
+                  ) : (
+                    <FiUpload className="h-3.5 w-3.5 text-[#c0a98b]" />
+                  )}
+                  <span>{uploadingExcel ? 'Uploading...' : 'Upload Excel'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setShowCreateStudent(true)}
-                  className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+                  className="ql-btn-primary h-9.5 px-4"
                 >
-                  <FiPlus className="h-4 w-4" />
-                  Add Student
+                  <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                  <span>Add Student</span>
                 </button>
               </div>
             </div>
 
-            {/* Single Horizontal KPI Strip */}
-            <div className="grid grid-cols-1 divide-y divide-[#2C303A] rounded-[2px] border border-[#2C303A] bg-[#181A20] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <div className="px-6 py-4">
-                <p className="text-sm font-medium text-[#B0B6C3]">
-                  Total Students
-                </p>
-                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                  {studentStats.total.toLocaleString()}
-                </p>
+            {/* Quiet High-Density Glass KPI Strip */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <PokerChipMark
+                  variant="gold"
+                  className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[-14deg] opacity-[0.14]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
+                    Total Students
+                  </p>
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                    {studentStats.total.toLocaleString()}
+                  </p>
+                </div>
               </div>
-              <div className="px-6 py-4">
-                <p className="text-sm font-medium text-[#B0B6C3]">
-                  Tickets Sent
-                </p>
-                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                  {studentStats.sent.toLocaleString()}
-                </p>
+
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <CasinoMark
+                  variant="spade"
+                  tone="gold"
+                  className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[14deg] opacity-[0.14]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
+                    Tickets Sent
+                  </p>
+                  <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                    {studentStats.sent.toLocaleString()}
+                  </p>
+                  <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                    <div
+                      className="h-full rounded-none bg-[#c9a46f] transition-[width] duration-300"
+                      style={{ width: `${sentPct}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[12px] text-[#93785c] tabular-nums">
+                    <span>{sentPct}% dispatched</span>
+                    {studentStats.processing > 0 && (
+                      <span className="inline-flex items-center gap-1.5 text-[#c9a46f]">
+                        <Loader size={10} color="#c9a46f" />
+                        <span>{studentStats.processing} sending</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
-              <div className="px-6 py-4">
-                <p className="text-sm font-medium text-[#B0B6C3]">
-                  Pending Tickets
-                </p>
-                <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                  {studentStats.pending.toLocaleString()}
-                </p>
+
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel overflow-hidden rounded-none p-5"
+              >
+                <CasinoMark
+                  variant="heart"
+                  tone="burgundy"
+                  className="pointer-events-none absolute -right-3 -bottom-3 h-20 w-20 rotate-[-16deg] opacity-[0.22]"
+                />
+                <div className="relative z-[1]">
+                  <p className="text-[13px] font-medium text-[#c0a98b]">
+                    Pending Tickets
+                  </p>
+                  <div className="mt-2 flex items-baseline gap-3">
+                    <p className="text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                      {studentStats.pending.toLocaleString()}
+                    </p>
+                    {studentStats.failed > 0 && (
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
+                        <span className="h-1.5 w-1.5 rounded-none bg-[#F87171]" aria-hidden="true" />
+                        <span>{studentStats.failed} failed</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -294,6 +444,7 @@ function Dashboard() {
               onAddStudent={() => setShowCreateStudent(true)}
               onUploadExcel={handleExcelButtonClick}
               uploadingExcel={uploadingExcel}
+              onNotify={showToast}
             />
           </div>
         )}
@@ -301,12 +452,12 @@ function Dashboard() {
         {/* ADMINS (Super Admin only) */}
         {activeSection === 'admins' && isSuperAdmin && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   Admins
-                </h2>
-                <p className="mt-1 text-[15px] text-[#B0B6C3]">
+                </h1>
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
                   Teacher, HOD, and super admin portal accounts.
                 </p>
               </div>
@@ -314,54 +465,54 @@ function Dashboard() {
               <button
                 type="button"
                 onClick={() => setShowCreateAdmin(true)}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+                className="ql-btn-primary h-9.5 px-4"
               >
-                <FiPlus className="h-4 w-4" />
-                Create Admin
+                <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                <span>Create Admin</span>
               </button>
             </div>
 
-            <AdminTable refreshKey={adminRefreshKey} />
+            <AdminTable refreshKey={adminRefreshKey} onNotify={showToast} />
           </div>
         )}
 
         {/* APP ADMINS (Super Admin only) */}
         {activeSection === 'appAdmins' && isSuperAdmin && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
                   App Admins
-                </h2>
-                <p className="mt-1 text-[15px] text-[#B0B6C3]">
-                  Mobile scanner app accounts.
+                </h1>
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
+                  Mobile QR scanner accounts for gate check-in.
                 </p>
               </div>
 
               <button
                 type="button"
                 onClick={() => setShowCreateAppAdmin(true)}
-                className="inline-flex h-11 items-center gap-2 rounded-[2px] border border-[#E5B84B] bg-[#E5B84B] px-5 text-[15px] font-bold text-[#111216] transition-colors hover:bg-[#F0C75E]"
+                className="ql-btn-primary h-9.5 px-4"
               >
-                <FiPlus className="h-4 w-4" />
-                Create App Admin
+                <FiPlus className="h-4 w-4 stroke-[2.25]" />
+                <span>Create App Admin</span>
               </button>
             </div>
 
-            <AppAdminTable refreshKey={appAdminRefreshKey} />
+            <AppAdminTable refreshKey={appAdminRefreshKey} onNotify={showToast} />
           </div>
         )}
 
-        {/* STATS / OVERVIEW (Super Admin only) */}
+        {/* STATS (Super Admin only) */}
         {activeSection === 'stats' && isSuperAdmin && (
           <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#F8F9FA]">
-                  Stats / Overview
-                </h2>
-                <p className="mt-1 text-[15px] text-[#B0B6C3]">
-                  Live ticketing and gate check-in counts.
+                <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#f3e8d3]">
+                  Stats
+                </h1>
+                <p className="mt-1 text-[14px] text-[#c0a98b]">
+                  Live ticketing dispatch and gate check-in counts.
                 </p>
               </div>
 
@@ -369,81 +520,190 @@ function Dashboard() {
                 type="button"
                 onClick={fetchOverviewStats}
                 disabled={statsLoading}
-                className="inline-flex h-11 items-center rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 text-[15px] font-medium text-[#F8F9FA] transition-colors hover:bg-[#1F222A] disabled:opacity-50"
+                className="ql-btn-secondary h-9.5 px-4"
               >
-                Refresh
+                <FiRefreshCw
+                  className={`h-3.5 w-3.5 text-[#c0a98b] ${statsLoading ? 'animate-spin' : ''}`}
+                />
+                <span>Refresh</span>
               </button>
             </div>
 
             {statsLoading ? (
-              <div className="flex justify-center rounded-[2px] border border-[#2C303A] bg-[#181A20] py-20">
-                <Loader size={24} />
+              <div
+                onPointerMove={updateReveal}
+                className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#c0a98b]"
+              >
+                <Loader size={18} color="#c9a46f" />
+                <span>Loading statistics...</span>
               </div>
             ) : statsError ? (
-              <div className="rounded-[2px] border border-[#2C303A] bg-[#181A20] px-5 py-4 text-[15px] text-[#F8F9FA]">
-                {statsError}
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
+              >
+                <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{statsError}</span>
               </div>
             ) : stats ? (
-              <div className="divide-y divide-[#2C303A] rounded-[2px] border border-[#2C303A] bg-[#181A20]">
-                <div className="grid grid-cols-1 divide-y divide-[#2C303A] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Total Students
-                    </p>
-                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.totalStudents?.toLocaleString() ?? '0'}
-                    </p>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <CasinoMark
+                      variant="card"
+                      tone="ivory"
+                      className="pointer-events-none absolute -right-2 -bottom-4 h-20 w-20 opacity-[0.14]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Total Students
+                      </p>
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                        {stats.totalStudents?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Passes Sent
-                    </p>
-                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.passesSent?.toLocaleString() ?? '0'}
-                    </p>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <PokerChipMark
+                      variant="emerald"
+                      className="pointer-events-none absolute -right-4 -bottom-4 h-20 w-20 rotate-[16deg] opacity-[0.26]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Passes Sent
+                      </p>
+                      <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#bccb94] tabular-nums">
+                        {stats.passesSent?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Unpaid / Pending
-                    </p>
-                    <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.unpaid?.toLocaleString() ?? '0'}
-                    </p>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <CasinoMark
+                      variant="diamond"
+                      tone="burgundy"
+                      className="pointer-events-none absolute -right-3 -bottom-4 h-20 w-20 rotate-[12deg] opacity-[0.24]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Unpaid / Pending
+                      </p>
+                      <p
+                        className={`mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] tabular-nums ${
+                          (stats.unpaid ?? 0) > 0 ? 'text-[#E5B567]' : 'text-[#f3e8d3]'
+                        }`}
+                      >
+                        {stats.unpaid?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 divide-y divide-[#2C303A] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Tickets Scanned
-                    </p>
-                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
-                    </p>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <CasinoMark
+                      variant="spade"
+                      tone="sage"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[12deg] opacity-[0.12]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Tickets Scanned
+                      </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                        {stats.totalTicketsScanned?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Yet To Enter
-                    </p>
-                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.yetToEnter?.toLocaleString() ?? '0'}
-                    </p>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <CasinoMark
+                      variant="club"
+                      tone="gold"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-10deg] opacity-[0.11]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Yet To Enter
+                      </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                        {stats.yetToEnter?.toLocaleString() ?? '0'}
+                      </p>
+                    </div>
                   </div>
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Entry Rate
-                    </p>
-                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.entryRate ?? 0}%
-                    </p>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <PokerChipMark
+                      variant="gold"
+                      className="pointer-events-none absolute -right-3 -bottom-4 h-16 w-16 rotate-[18deg] opacity-[0.11]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Entry Rate
+                      </p>
+                      <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                        {stats.entryRate ?? 0}%
+                      </p>
+                      <div className="mt-3 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                        <div
+                          className="h-full rounded-none bg-[#c9a46f] transition-[width] duration-300"
+                          style={{
+                            width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <div className="px-6 py-5">
-                    <p className="text-sm font-medium text-[#B0B6C3]">
-                      Active Scanners
-                    </p>
-                    <p className="mt-1 font-mono text-3xl font-bold tabular-nums text-[#F8F9FA]">
-                      {stats.activeScanners ?? 0}/{stats.totalScanners ?? 0}
-                    </p>
+
+                  <div
+                    onPointerMove={updateReveal}
+                    className="glass-panel overflow-hidden rounded-none p-5"
+                  >
+                    <CasinoMark
+                      variant="heart"
+                      tone="burgundy"
+                      className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 rotate-[-14deg] opacity-[0.16]"
+                    />
+                    <div className="relative z-[1]">
+                      <p className="text-[13px] font-medium text-[#c0a98b]">
+                        Active Scanners
+                      </p>
+                      <div className="mt-2 flex items-center gap-2.5">
+                        <span
+                          className={`h-2 w-2 rounded-none ${
+                            (stats.activeScanners ?? 0) > 0
+                              ? 'bg-[#bccb94]'
+                              : 'bg-[#F87171]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <p className="text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#f3e8d3] tabular-nums">
+                          {stats.activeScanners ?? 0}
+                          <span className="text-[#93785c]">
+                            /{stats.totalScanners ?? 0}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -451,6 +711,54 @@ function Dashboard() {
           </div>
         )}
       </main>
+
+      {/* Footer with Student Council logo */}
+      <footer className="glass-chrome relative z-10 border-t border-[rgba(214,186,124,0.12)]">
+        <div className="mx-auto flex w-full max-w-[1320px] items-center px-5 py-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-f.png"
+              alt="JECRC Student Council"
+              className="h-9 w-auto shrink-0 object-contain"
+            />
+            <span className="text-[13px] text-[#c0a98b]">
+              The house always delivers.
+            </span>
+          </div>
+        </div>
+      </footer>
+
+      {/* Quiet Toast Notification */}
+      {toast && (
+        <div
+          key={toast.id}
+          role="status"
+          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-2.5 rounded-none border px-4 py-3 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
+            toast.type === 'error'
+              ? 'border-[rgba(248,113,113,0.28)] bg-[#1A1313] text-[#F87171]'
+              : toast.type === 'warn'
+                ? 'border-[rgba(229,181,103,0.28)] bg-[#211410] text-[#E5B567]'
+                : 'border-[rgba(188,203,148,0.24)] bg-[#28130f] text-[#f3e8d3]'
+          }`}
+        >
+          {toast.type === 'error' ? (
+            <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F87171]" />
+          ) : toast.type === 'warn' ? (
+            <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B567]" />
+          ) : (
+            <FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#bccb94]" />
+          )}
+          <span className="flex-1 leading-snug">{toast.message}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            aria-label="Dismiss notification"
+            className="shrink-0 cursor-pointer text-[#c0a98b] transition-colors hover:text-[#f3e8d3]"
+          >
+            <FiX className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {showCreateStudent && (
         <CreateStudent
