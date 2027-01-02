@@ -46,7 +46,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
     return (
       <div
         onPointerMove={updateReveal}
-        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+        className="glass-panel flex items-center justify-center gap-2.5 rounded-[24px] py-20 text-[13.5px] text-[#8FA399]"
       >
         <Loader size={18} color="#C9A96E" />
         <span>Loading app admins...</span>
@@ -57,7 +57,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
   return (
     <section
       onPointerMove={updateReveal}
-      className="glass-panel overflow-hidden rounded-none"
+      className="glass-panel overflow-hidden rounded-[24px]"
     >
       <div className="relative z-[1] overflow-x-auto">
         <table className="w-full min-w-[680px] border-collapse text-left">
@@ -97,13 +97,13 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
                   </td>
                   <td className="px-5 py-4">
                     {appAdmin.isLoggedIn ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
-                        <span className="h-1.5 w-1.5 rounded-none bg-[#6EE7B7]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7]" aria-hidden="true" />
                         <span>Active</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#8FA399]">
-                        <span className="h-1.5 w-1.5 rounded-none bg-[#5E746A]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#8FA399]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#5E746A]" aria-hidden="true" />
                         <span>Offline</span>
                       </span>
                     )}
@@ -119,7 +119,7 @@ function AppAdminTable({ refreshKey = 0, onNotify }) {
                       onClick={() => handleDelete(appAdmin._id)}
                       title="Delete app admin"
                       aria-label={`Delete ${appAdmin.name}`}
-                      className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
+                      className="ql-icon-btn ql-icon-btn-danger"
                     >
                       <FiTrash2 className="h-4 w-4" />
                     </button>

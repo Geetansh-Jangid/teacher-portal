@@ -17,7 +17,6 @@ function SunburstArch() {
       aria-hidden="true"
       className="pointer-events-none absolute -top-12 left-1/2 hidden h-[540px] w-[500px] -translate-x-1/2 select-none lg:block"
     >
-      {/* Clean static radial rays behind crest */}
       <g>
         {RAYS.map((deg, idx) => (
           <line
@@ -42,7 +41,6 @@ function SunburstArch() {
         />
       </g>
 
-      {/* Stepped cathedral arch frame */}
       <path
         d="M24 524 V224 C24 112 124 24 250 24 C376 24 476 112 476 224 V524"
         stroke="#D1AD62"
@@ -56,7 +54,6 @@ function SunburstArch() {
         strokeWidth="0.9"
       />
 
-      {/* Bottom anchor rule */}
       <line
         x1="10"
         y1="524"
@@ -157,7 +154,7 @@ function Login() {
         >
           <div
             onPointerMove={updateReveal}
-            className="glass-panel rounded-none px-8 py-9 sm:px-10 sm:py-10"
+            className="glass-panel rounded-[28px] px-8 py-9 sm:px-10 sm:py-10"
           >
             <div className="relative z-[1]">
               <div>
@@ -173,7 +170,7 @@ function Login() {
                 {error && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
+                    className="flex items-start gap-2.5 rounded-[14px] border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
                   >
                     <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{error}</span>

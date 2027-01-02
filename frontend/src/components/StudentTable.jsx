@@ -29,7 +29,7 @@ function TicketBadge({ student }) {
 
   if (state === 'processing') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(201,169,110,0.14)] px-2.5 py-0.5 text-[12px] font-medium text-[#C9A96E]">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(201,169,110,0.14)] px-2.5 py-0.5 text-[12px] font-medium text-[#C9A96E]">
         <Loader size={10} color="#C9A96E" />
         <span>Sending</span>
       </span>
@@ -38,8 +38,8 @@ function TicketBadge({ student }) {
 
   if (state === 'sent') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
-        <span className="h-1.5 w-1.5 rounded-none bg-[#6EE7B7]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(110,231,183,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#6EE7B7]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7]" aria-hidden="true" />
         <span>Sent</span>
       </span>
     );
@@ -47,16 +47,16 @@ function TicketBadge({ student }) {
 
   if (state === 'failed') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171]">
-        <span className="h-1.5 w-1.5 rounded-none bg-[#F87171]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" aria-hidden="true" />
         <span>Failed</span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(229,181,103,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#E5B567]">
-      <span className="h-1.5 w-1.5 rounded-none bg-[#E5B567]" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(229,181,103,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#E5B567]">
+      <span className="h-1.5 w-1.5 rounded-full bg-[#E5B567]" aria-hidden="true" />
       <span>Pending</span>
     </span>
   );
@@ -368,7 +368,7 @@ function StudentTable({
     return (
       <div
         onPointerMove={updateReveal}
-        className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+        className="glass-panel flex items-center justify-center gap-2.5 rounded-[24px] py-20 text-[13.5px] text-[#8FA399]"
       >
         <Loader size={18} color="#C9A96E" />
         <span>Loading students...</span>
@@ -379,15 +379,14 @@ function StudentTable({
   return (
     <section
       onPointerMove={updateReveal}
-      className="glass-panel overflow-hidden rounded-none"
+      className="glass-panel overflow-hidden rounded-[24px]"
     >
       {/* Unified Filter & Search Toolbar */}
-      <div className="relative z-[1] flex flex-col gap-2 border-b border-[rgba(214,186,124,0.08)] px-4 py-2.5 lg:flex-row lg:items-center lg:justify-between">
-        {/* Inline Segmented Status Filter Pills */}
+      <div className="relative z-[1] flex flex-col gap-2.5 border-b border-[rgba(214,186,124,0.08)] px-4 py-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="group"
           aria-label="Filter by ticket status"
-          className="flex shrink-0 flex-nowrap items-center gap-0.5 overflow-x-auto rounded-none bg-white/[0.03] p-0.5"
+          className="flex shrink-0 flex-nowrap items-center gap-0.5 overflow-x-auto rounded-full border border-[rgba(214,186,124,0.1)] bg-white/[0.03] p-0.5"
         >
           {statusPills.map((pill) => {
             const active = statusFilter === pill.id;
@@ -397,7 +396,7 @@ function StudentTable({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setStatusFilter(pill.id)}
-                className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap transition-colors ${
+                className={`ql-filter-pill ${
                   active
                     ? 'bg-[#152922] text-[#F3EFE6] shadow-[0_1px_2px_rgba(0,0,0,0.3)]'
                     : 'text-[#8FA399] hover:text-[#F3EFE6]'
@@ -416,7 +415,6 @@ function StudentTable({
           })}
         </div>
 
-        {/* Search + Branch & Year Selects */}
         <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
           <div className="relative min-w-[180px] flex-1 lg:w-[220px] lg:flex-initial">
             <FiSearch className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#5E746A]" />
@@ -427,7 +425,7 @@ function StudentTable({
               onChange={(e) => setSearch(e.target.value)}
               aria-label="Search students"
               placeholder="Search name, email, phone..."
-              className="ql-input h-8 pr-2.5 pl-8 text-[13px]"
+              className="ql-input h-8.5 rounded-full pr-3 pl-8 text-[13px]"
             />
           </div>
 
@@ -436,7 +434,7 @@ function StudentTable({
             aria-label="Filter by branch"
             value={branchFilter}
             onChange={(e) => setBranchFilter(e.target.value)}
-            className="ql-input ql-select h-8 w-auto min-w-[112px] pl-2.5 text-[13px]"
+            className="ql-input ql-select h-8.5 w-auto min-w-[116px] rounded-full pl-3 text-[13px]"
           >
             <option value="all">All branches</option>
             {branchOptions.map((branch) => (
@@ -451,7 +449,7 @@ function StudentTable({
             aria-label="Filter by year"
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="ql-input ql-select h-8 w-auto min-w-[98px] pl-2.5 text-[13px]"
+            className="ql-input ql-select h-8.5 w-auto min-w-[102px] rounded-full pl-3 text-[13px]"
           >
             <option value="all">All years</option>
             {yearOptions.map((year) => (
@@ -465,7 +463,7 @@ function StudentTable({
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-none px-2 text-[12.5px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6]"
+              className="ql-filter-pill h-8 px-2 text-[#8FA399] hover:bg-white/[0.05] hover:text-[#F3EFE6]"
             >
               <FiX className="h-3.5 w-3.5" />
               <span>Reset</span>
@@ -476,7 +474,7 @@ function StudentTable({
 
       {/* Contextual Bulk Action Bar */}
       {validSelectedIds.size > 0 && (
-        <div className="relative z-[1] flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(214,186,124,0.14)] bg-[#152922]/85 px-4 py-2.5">
+        <div className="animate-section-enter relative z-[1] flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(214,186,124,0.14)] bg-[#152922]/85 px-4 py-2.5">
           <p className="text-[13px] font-medium text-[#F3EFE6] tabular-nums">
             <span className="text-[#C9A96E]">{validSelectedIds.size}</span> selected
           </p>
@@ -608,12 +606,12 @@ function StudentTable({
                       {student.studentId}
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB]">
+                      <span className="inline-block rounded-full bg-white/[0.05] px-2.5 py-0.5 text-xs text-[#C5D2CB]">
                         {student.branch}
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="inline-block rounded-none bg-white/[0.04] px-2 py-0.5 text-xs text-[#C5D2CB] tabular-nums">
+                      <span className="inline-block rounded-full bg-white/[0.05] px-2.5 py-0.5 text-xs text-[#C5D2CB] tabular-nums">
                         {student.Year}
                       </span>
                     </td>
@@ -632,7 +630,7 @@ function StudentTable({
                               ? `Resend or toggle ticket for ${student.name}`
                               : `Send ticket to ${student.name}`
                           }
-                          className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="ql-icon-btn"
                         >
                           <FiMail className="h-4 w-4" />
                         </button>
@@ -641,7 +639,7 @@ function StudentTable({
                           onClick={() => handleDelete(student._id)}
                           title="Delete student"
                           aria-label={`Delete ${student.name}`}
-                          className="cursor-pointer rounded-none p-2 text-[#8FA399] transition-colors hover:bg-[rgba(248,113,113,0.10)] hover:text-[#F87171]"
+                          className="ql-icon-btn ql-icon-btn-danger"
                         >
                           <FiTrash2 className="h-4 w-4" />
                         </button>

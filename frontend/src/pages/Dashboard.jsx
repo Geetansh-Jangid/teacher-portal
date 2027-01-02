@@ -61,6 +61,27 @@ function Dashboard() {
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
 
+  // Sliding glass capsule thumb for desktop nav
+  const navRef = useRef(null);
+  const navBtnRefs = useRef({});
+  const [navPill, setNavPill] = useState({ left: 0, width: 0, ready: false });
+
+  useEffect(() => {
+    if (!isSuperAdmin) return undefined;
+    const updatePill = () => {
+      const btn = navBtnRefs.current[activeSection];
+      if (!btn || !navRef.current) return;
+      setNavPill({
+        left: btn.offsetLeft,
+        width: btn.offsetWidth,
+        ready: true,
+      });
+    };
+    updatePill();
+    window.addEventListener('resize', updatePill);
+    return () => window.removeEventListener('resize', updatePill);
+  }, [activeSection, isSuperAdmin]);
+
   const showToast = useCallback((message, type = 'success') => {
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast({ message, type, id: Date.now() });
@@ -219,36 +240,44 @@ function Dashboard() {
             </span>
           </div>
 
-          {/* Center: Navigation (Super Admin only, desktop) */}
+          {/* Center: Glass capsule section switcher (Super Admin only, desktop) */}
           {isSuperAdmin && (
             <nav
+              ref={navRef}
               aria-label="Portal sections"
-              className="hidden h-full items-center gap-7 md:flex"
+              className="ql-nav-track hidden md:inline-flex"
             >
+              {navPill.ready && (
+                <span
+                  aria-hidden="true"
+                  className="ql-nav-glass-thumb"
+                  style={{
+                    width: `${navPill.width}px`,
+                    transform: `translate3d(${navPill.left}px, 0, 0)`,
+                  }}
+                />
+              )}
               {tabs.map((tab) => {
                 const active = activeSection === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      navBtnRefs.current[tab.id] = el;
+                    }}
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => {
                       if (tab.id === 'stats' && !stats) setStatsLoading(true);
                       setActiveSection(tab.id);
                     }}
-                    className={`relative flex h-full cursor-pointer items-center text-[14px] font-medium transition-colors ${
+                    className={`ql-nav-item ${
                       active
                         ? 'text-[#F3EFE6]'
                         : 'text-[#8FA399] hover:text-[#F3EFE6]'
                     }`}
                   >
                     {tab.label}
-                    {active && (
-                      <span
-                        className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
-                        aria-hidden="true"
-                      />
-                    )}
                   </button>
                 );
               })}
@@ -262,14 +291,14 @@ function Dashboard() {
                 {rawName}
               </span>
             )}
-            <span className="hidden rounded-none bg-white/[0.05] px-2.5 py-0.5 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
+            <span className="hidden rounded-full bg-white/[0.05] px-3 py-1 text-[12px] font-medium text-[#C5D2CB] sm:inline-flex">
               {roleLabel}
             </span>
             <button
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-none px-2.5 py-1.5 text-[13px] font-medium text-[#8FA399] transition-colors hover:bg-white/[0.05] hover:text-[#F3EFE6] disabled:opacity-50"
+              className="ql-nav-item inline-flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium text-[#8FA399] hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
             >
               <FiLogOut className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Logout</span>
@@ -277,11 +306,11 @@ function Dashboard() {
           </div>
         </div>
 
-        {/* Mobile Navigation Strip (Super Admin only) */}
+        {/* Mobile Glass Capsule Navigation Strip (Super Admin only) */}
         {isSuperAdmin && (
           <nav
             aria-label="Portal sections"
-            className="flex items-center gap-5 overflow-x-auto border-t border-[rgba(214,186,124,0.08)] px-5 md:hidden"
+            className="flex items-center gap-1.5 overflow-x-auto border-t border-[rgba(214,186,124,0.08)] px-5 py-2 md:hidden"
           >
             {tabs.map((tab) => {
               const active = activeSection === tab.id;
@@ -294,19 +323,13 @@ function Dashboard() {
                     if (tab.id === 'stats' && !stats) setStatsLoading(true);
                     setActiveSection(tab.id);
                   }}
-                  className={`relative shrink-0 cursor-pointer py-2.5 text-[13.5px] font-medium transition-colors ${
+                  className={`ql-nav-item px-3.5 py-1.5 text-[13px] font-medium ${
                     active
-                      ? 'text-[#F3EFE6]'
-                      : 'text-[#8FA399] hover:text-[#F3EFE6]'
+                      ? 'border border-[rgba(214,186,124,0.4)] bg-[rgba(201,169,110,0.18)] text-[#F3EFE6] shadow-[inset_0_1px_0_rgba(243,239,230,0.22)]'
+                      : 'border border-transparent bg-white/[0.03] text-[#8FA399] hover:text-[#F3EFE6]'
                   }`}
                 >
                   {tab.label}
-                  {active && (
-                    <span
-                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#C9A96E]"
-                      aria-hidden="true"
-                    />
-                  )}
                 </button>
               );
             })}
@@ -318,8 +341,7 @@ function Dashboard() {
       <main className="relative z-10 mx-auto w-full max-w-[1320px] flex-1 px-5 py-8 sm:px-8">
         {/* STUDENTS */}
         {activeSection === 'students' && (
-          <div className="space-y-6">
-            {/* Compact Page Header */}
+          <div key="students" className="animate-section-enter space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
@@ -360,7 +382,7 @@ function Dashboard() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div
                 onPointerMove={updateReveal}
-                className="glass-panel overflow-hidden rounded-none p-5"
+                className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
               >
                 <PokerChipMark
                   variant="gold"
@@ -378,7 +400,7 @@ function Dashboard() {
 
               <div
                 onPointerMove={updateReveal}
-                className="glass-panel overflow-hidden rounded-none p-5"
+                className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
               >
                 <CasinoMark
                   variant="spade"
@@ -392,9 +414,9 @@ function Dashboard() {
                   <p className="mt-2 text-[32px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                     {studentStats.sent.toLocaleString()}
                   </p>
-                  <div className="mt-3.5 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                  <div className="mt-3.5 h-[4px] w-full overflow-hidden rounded-full bg-white/[0.06]">
                     <div
-                      className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                      className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
                       style={{ width: `${sentPct}%` }}
                     />
                   </div>
@@ -412,7 +434,7 @@ function Dashboard() {
 
               <div
                 onPointerMove={updateReveal}
-                className="glass-panel overflow-hidden rounded-none p-5"
+                className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
               >
                 <CasinoMark
                   variant="heart"
@@ -428,8 +450,8 @@ function Dashboard() {
                       {studentStats.pending.toLocaleString()}
                     </p>
                     {studentStats.failed > 0 && (
-                      <span className="inline-flex items-center gap-1.5 rounded-none bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
-                        <span className="h-1.5 w-1.5 rounded-none bg-[#F87171]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(248,113,113,0.10)] px-2.5 py-0.5 text-[12px] font-medium text-[#F87171] tabular-nums">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F87171]" aria-hidden="true" />
                         <span>{studentStats.failed} failed</span>
                       </span>
                     )}
@@ -451,7 +473,7 @@ function Dashboard() {
 
         {/* ADMINS (Super Admin only) */}
         {activeSection === 'admins' && isSuperAdmin && (
-          <div className="space-y-6">
+          <div key="admins" className="animate-section-enter space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
@@ -478,7 +500,7 @@ function Dashboard() {
 
         {/* APP ADMINS (Super Admin only) */}
         {activeSection === 'appAdmins' && isSuperAdmin && (
-          <div className="space-y-6">
+          <div key="appAdmins" className="animate-section-enter space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
@@ -505,7 +527,7 @@ function Dashboard() {
 
         {/* STATS (Super Admin only) */}
         {activeSection === 'stats' && isSuperAdmin && (
-          <div className="space-y-6">
+          <div key="stats" className="animate-section-enter space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h1 className="font-serif text-[30px] leading-[1.15] font-semibold tracking-[-0.015em] text-[#F3EFE6]">
@@ -532,7 +554,7 @@ function Dashboard() {
             {statsLoading ? (
               <div
                 onPointerMove={updateReveal}
-                className="glass-panel flex items-center justify-center gap-2.5 rounded-none py-20 text-[13.5px] text-[#8FA399]"
+                className="glass-panel flex items-center justify-center gap-2.5 rounded-[24px] py-20 text-[13.5px] text-[#8FA399]"
               >
                 <Loader size={18} color="#C9A96E" />
                 <span>Loading statistics...</span>
@@ -540,7 +562,7 @@ function Dashboard() {
             ) : statsError ? (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
+                className="flex items-start gap-2.5 rounded-[16px] border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-5 py-3.5 text-[13.5px] font-medium text-[#F87171]"
               >
                 <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{statsError}</span>
@@ -550,7 +572,7 @@ function Dashboard() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <CasinoMark
                       variant="card"
@@ -569,7 +591,7 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <PokerChipMark
                       variant="emerald"
@@ -587,7 +609,7 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <CasinoMark
                       variant="diamond"
@@ -612,7 +634,7 @@ function Dashboard() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <CasinoMark
                       variant="spade"
@@ -631,7 +653,7 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <CasinoMark
                       variant="club"
@@ -650,7 +672,7 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <PokerChipMark
                       variant="gold"
@@ -663,9 +685,9 @@ function Dashboard() {
                       <p className="mt-2 text-[28px] leading-none font-semibold tracking-[-0.02em] text-[#F3EFE6] tabular-nums">
                         {stats.entryRate ?? 0}%
                       </p>
-                      <div className="mt-3 h-[3px] w-full overflow-hidden rounded-none bg-white/[0.06]">
+                      <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-white/[0.06]">
                         <div
-                          className="h-full rounded-none bg-[#C9A96E] transition-[width] duration-300"
+                          className="h-full rounded-full bg-[#C9A96E] transition-[width] duration-300"
                           style={{
                             width: `${Math.min(100, Number(stats.entryRate) || 0)}%`,
                           }}
@@ -676,7 +698,7 @@ function Dashboard() {
 
                   <div
                     onPointerMove={updateReveal}
-                    className="glass-panel overflow-hidden rounded-none p-5"
+                    className="glass-panel glass-panel-hover overflow-hidden rounded-[24px] p-5"
                   >
                     <CasinoMark
                       variant="heart"
@@ -689,7 +711,7 @@ function Dashboard() {
                       </p>
                       <div className="mt-2 flex items-center gap-2.5">
                         <span
-                          className={`h-2 w-2 rounded-none ${
+                          className={`h-2 w-2 rounded-full ${
                             (stats.activeScanners ?? 0) > 0
                               ? 'bg-[#6EE7B7]'
                               : 'bg-[#F87171]'
@@ -719,6 +741,7 @@ function Dashboard() {
             <img
               src="/logo-f.png"
               alt="JECRC Student Council"
+              decoding="async"
               className="h-9 w-auto shrink-0 object-contain"
             />
             <span className="text-[13px] text-[#8FA399]">
@@ -728,12 +751,12 @@ function Dashboard() {
         </div>
       </footer>
 
-      {/* Quiet Toast Notification */}
+      {/* Quiet Pill Toast Notification */}
       {toast && (
         <div
           key={toast.id}
           role="status"
-          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-start gap-2.5 rounded-none border px-4 py-3 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
+          className={`animate-toast-enter fixed right-5 bottom-5 z-50 flex max-w-md items-center gap-2.5 rounded-full border px-4 py-2.5 text-[13px] font-medium shadow-[0_14px_36px_rgba(0,0,0,0.45)] ${
             toast.type === 'error'
               ? 'border-[rgba(248,113,113,0.28)] bg-[#1A1313] text-[#F87171]'
               : toast.type === 'warn'
@@ -753,7 +776,7 @@ function Dashboard() {
             type="button"
             onClick={() => setToast(null)}
             aria-label="Dismiss notification"
-            className="shrink-0 cursor-pointer text-[#8FA399] transition-colors hover:text-[#F3EFE6]"
+            className="ql-icon-btn -m-1.5 shrink-0 p-1.5"
           >
             <FiX className="h-4 w-4" />
           </button>

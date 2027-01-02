@@ -36,9 +36,10 @@ export default function AdminProtectWrapper({ children }) {
         <img
           src="/logo-f.png"
           alt="Student Council"
+          decoding="async"
           className="h-16 w-auto object-contain opacity-95"
         />
-        <div className="flex items-center gap-2.5 text-[13px] text-[#8FA399]">
+        <div className="flex items-center gap-2.5 rounded-full bg-white/[0.04] border border-[rgba(214,186,124,0.14)] px-4 py-2 text-[13px] text-[#8FA399]">
           <Loader size={15} color="#C9A96E" />
           <span>Loading portal...</span>
         </div>

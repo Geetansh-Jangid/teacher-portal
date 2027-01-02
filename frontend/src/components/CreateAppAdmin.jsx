@@ -57,13 +57,13 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/80 p-4 md:backdrop-blur-[4px]">
+    <div className="animate-scrim-enter fixed inset-0 z-50 flex items-center justify-center bg-[#040A08]/80 p-4 md:backdrop-blur-[4px]">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-app-admin-title"
         onPointerMove={updateReveal}
-        className="animate-modal-enter glass-panel w-full max-w-[440px] overflow-hidden rounded-none shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+        className="animate-modal-enter glass-panel w-full max-w-[440px] overflow-hidden rounded-[28px] shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
       >
         <div className="relative z-[1] flex items-start justify-between gap-4 border-b border-[rgba(214,186,124,0.08)] px-6 py-5">
           <div>
@@ -82,7 +82,7 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
             onClick={onClose}
             disabled={loading}
             aria-label="Close"
-            className="shrink-0 cursor-pointer rounded-none p-1.5 text-[#8FA399] transition-colors hover:bg-white/[0.06] hover:text-[#F3EFE6] disabled:opacity-50"
+            className="ql-icon-btn -m-1 shrink-0 p-1.5"
           >
             <FiX className="h-4 w-4" />
           </button>
@@ -149,7 +149,7 @@ function CreateAppAdmin({ onClose, onAppAdminCreated }) {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-none border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
+              className="flex items-start gap-2 rounded-[14px] border border-[rgba(248,113,113,0.22)] bg-[rgba(248,113,113,0.10)] px-3.5 py-2.5 text-[13px] leading-snug text-[#F87171]"
             >
               <FiAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
